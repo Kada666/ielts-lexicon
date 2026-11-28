@@ -180,6 +180,7 @@ for (const {list, total, unfamiliar, first, cue} of [
  {list:14,total:42,unfamiliar:25,first:'accreditation',cue:'一再地相信他'},
  {list:15,total:46,unfamiliar:25,first:'amass',cue:'越攒越多'},
  {list:16,total:39,unfamiliar:17,first:'beforehand',cue:'先把东西备好'},
+ {list:17,total:36,unfamiliar:24,first:'ailment',cue:'一个病（ill），哎呦'},
 ]) {
  test(`List ${list} 可单独导入，原有复习记录和手写联想保留`, async ({page})=>{
   await seed(page);

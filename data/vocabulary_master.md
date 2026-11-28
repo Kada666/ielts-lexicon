@@ -658,6 +658,42 @@
 | 16 | stem | uncertain | △ | 茎；词干；阻止；起源于 |   | needs_review | needs_review |
 | 16 | stern | uncertain | △ | 严厉的；严肃的；船尾 |   | needs_review | needs_review |
 | 16 | interrelationship | uncertain | △ | 相互关系；相互联系 |   | needs_review | needs_review |
+| 17 | wax | unknown | ○ | 逐渐增大（强）；蜡 |   | needs_review | needs_review |
+| 17 | incapacitate | unknown | ○ | 使丧失能力 |   | needs_review | needs_review |
+| 17 | chunk | unknown | ○ | 相当大的部分；大块；块 |   | needs_review | needs_review |
+| 17 | match | unknown | ○ | 火柴；比赛；匹配 |   | needs_review | needs_review |
+| 17 | pedal | unknown | ○ | 骑车；踏板 |   | needs_review | needs_review |
+| 17 | optometrist | unknown | ○ | 验光师 |   | needs_review | needs_review |
+| 17 | degrade | unknown | ○ | 降级；降解；退化 |   | needs_review | needs_review |
+| 17 | particle | unknown | ○ | 微粒；颗粒 | 首页写作 particle，第 4 页笔记标题写作 partical，沿用首页拼写。 | needs_review | needs_review |
+| 17 | gorge | unknown | ○ | 峡谷；狼吞虎咽 |   | needs_review | needs_review |
+| 17 | subtropical | unknown | ○ | 亚热带的 |   | needs_review | needs_review |
+| 17 | detract | unknown | ○ | 拉低；使大打折扣 |   | needs_review | needs_review |
+| 17 | seal | unknown | ○ | 密封；印章；海豹 |   | needs_review | needs_review |
+| 17 | scarce | unknown | ○ | 稀缺的；不足的 |   | needs_review | needs_review |
+| 17 | waterproof | unknown | ○ | 防水的 |   | needs_review | needs_review |
+| 17 | branch | unknown | ○ | 树枝；分枝；分部 |   | needs_review | needs_review |
+| 17 | chancellor | unknown | ○ | 大学校长；总理 | 沿用手写义项。不同国家或机构的职衔译法会不同。 | needs_review | needs_review |
+| 17 | herbivore | unknown | ○ | 食草动物 |   | needs_review | needs_review |
+| 17 | static | unknown | ○ | 静止（态）的 |   | needs_review | needs_review |
+| 17 | section | unknown | ○ | 部分；区域；截面 |   | needs_review | needs_review |
+| 17 | scale | unknown | ○ | 规模；尺度 |   | needs_review | needs_review |
+| 17 | ailment | unknown | ○ | 疾病；小病 |   | needs_review | needs_review |
+| 17 | extracurricular | unknown | ○ | 课外的 |   | needs_review | needs_review |
+| 17 | mechanic | unknown | ○ | 机械师；维修工 |   | needs_review | needs_review |
+| 17 | fracture | unknown | ○ | 骨折；断裂 |   | needs_review | needs_review |
+| 17 | impulse | uncertain | △ | 冲动；一时的念头；脉冲 |   | needs_review | needs_review |
+| 17 | agency | uncertain | △ | 机构；代理机构；能动性 |   | needs_review | needs_review |
+| 17 | blend | uncertain | △ | 混合；融合；混合物 |   | needs_review | needs_review |
+| 17 | deliver | uncertain | △ | 递送；交付；发表；兑现 |   | needs_review | needs_review |
+| 17 | course | uncertain | △ | 课程；过程；路线；一道菜 |   | needs_review | needs_review |
+| 17 | employ | uncertain | △ | 雇用；使用；采用 |   | needs_review | needs_review |
+| 17 | registration | uncertain | △ | 登记；注册；报名 |   | needs_review | needs_review |
+| 17 | chaos | uncertain | △ | 混乱；无秩序 |   | needs_review | needs_review |
+| 17 | majority | uncertain | △ | 大多数；多数票；法定成年年龄 |   | needs_review | needs_review |
+| 17 | dissolve | uncertain | △ | 溶解；（使组织）解散；消散 |   | needs_review | needs_review |
+| 17 | vertical | uncertain | △ | 垂直的；竖直的；垂直位置 |   | needs_review | needs_review |
+| 17 | empire | uncertain | △ | 帝国；庞大的企业集团 |   | needs_review | needs_review |
 
 ## 词条补充资料
 
@@ -5375,6 +5411,42 @@
   {"word":"contrast","phonetic":"/ˈkɒn.trɑːst/","part_of_speech":["noun","verb"],"collocations":["in contrast to","contrast A with B"]},
   {"word":"stem","phonetic":"/stem/","part_of_speech":["noun","verb"],"collocations":["a flower stem","stem the flow","stem from"]},
   {"word":"stern","phonetic":"/stɜːn/","part_of_speech":["adjective","noun"],"collocations":["a stern warning","at the stern"]},
-  {"word":"interrelationship","phonetic":"/ˌɪn.tə.rɪˈleɪ.ʃən.ʃɪp/","part_of_speech":["noun"],"collocations":["the interrelationship between A and B"]}
+  {"word":"interrelationship","phonetic":"/ˌɪn.tə.rɪˈleɪ.ʃən.ʃɪp/","part_of_speech":["noun"],"collocations":["the interrelationship between A and B"]},
+  {"word":"wax","phonetic":"/wæks/","part_of_speech":["verb","noun"],"collocations":["the moon waxes","beeswax"]},
+  {"word":"incapacitate","phonetic":"/ˌɪn.kəˈpæs.ɪ.teɪt/","part_of_speech":["verb"],"collocations":["be incapacitated by illness"]},
+  {"word":"chunk","phonetic":"/tʃʌŋk/","part_of_speech":["noun"],"collocations":["a chunk of meat","data chunk","text chunk"]},
+  {"word":"match","phonetic":"/mætʃ/","part_of_speech":["noun","verb"],"collocations":["a box of matches","a football match","match A with B"]},
+  {"word":"pedal","phonetic":"/ˈped.əl/","part_of_speech":["verb","noun"],"collocations":["pedal uphill","the pedal of a bicycle"]},
+  {"word":"optometrist","phonetic":"/ɒpˈtɒm.ə.trɪst/","part_of_speech":["noun"],"collocations":["see an optometrist"]},
+  {"word":"degrade","phonetic":"/dɪˈɡreɪd/","part_of_speech":["verb"],"collocations":["degrade over time","degrade the soil"]},
+  {"word":"particle","phonetic":"/ˈpɑː.tɪ.kəl/","part_of_speech":["noun"],"collocations":["dust particles","fine particles"]},
+  {"word":"gorge","phonetic":"/ɡɔːdʒ/","part_of_speech":["noun","verb"],"collocations":["a deep gorge","gorge on food"]},
+  {"word":"subtropical","phonetic":"/ˌsʌbˈtrɒp.ɪ.kəl/","part_of_speech":["adjective"],"collocations":["a subtropical climate"]},
+  {"word":"detract","phonetic":"/dɪˈtrækt/","part_of_speech":["verb"],"collocations":["detract from the overall quality"],"example":"Minor grammatical errors may detract from the overall quality of an essay.","example_zh":"一些小的语法错误可能会降低文章的整体质量。"},
+  {"word":"seal","phonetic":"/siːl/","part_of_speech":["verb","noun"],"collocations":["seal an envelope","a wax seal"]},
+  {"word":"scarce","phonetic":"/skeəs/","part_of_speech":["adjective"],"collocations":["scarce resources"]},
+  {"word":"waterproof","phonetic":"/ˈwɔː.tə.pruːf/","part_of_speech":["adjective"],"collocations":["a waterproof jacket"]},
+  {"word":"branch","phonetic":"/brɑːntʃ/","part_of_speech":["noun"],"collocations":["a tree branch","a local branch","branch out into something"]},
+  {"word":"chancellor","phonetic":"/ˈtʃɑːn.səl.ə/","part_of_speech":["noun"],"collocations":["a university chancellor","the German chancellor"]},
+  {"word":"herbivore","phonetic":"/ˈhɜː.bɪ.vɔː/","part_of_speech":["noun"],"collocations":["large herbivores"]},
+  {"word":"static","phonetic":"/ˈstæt.ɪk/","part_of_speech":["adjective"],"collocations":["remain static"]},
+  {"word":"section","phonetic":"/ˈsek.ʃən/","part_of_speech":["noun"],"collocations":["a section of the report","a cross-section"]},
+  {"word":"scale","phonetic":"/skeɪl/","part_of_speech":["noun"],"collocations":["on a large scale","scale up production"]},
+  {"word":"ailment","phonetic":"/ˈeɪl.mənt/","part_of_speech":["noun"],"collocations":["a minor ailment"]},
+  {"word":"extracurricular","phonetic":"/ˌek.strə.kəˈrɪk.jə.lə/","part_of_speech":["adjective"],"collocations":["extracurricular activities"]},
+  {"word":"mechanic","phonetic":"/məˈkæn.ɪk/","part_of_speech":["noun"],"collocations":["a car mechanic"]},
+  {"word":"fracture","phonetic":"/ˈfræk.tʃə/","part_of_speech":["noun","verb"],"collocations":["a bone fracture","a stress fracture"]},
+  {"word":"impulse","phonetic":"/ˈɪm.pʌls/","part_of_speech":["noun"],"collocations":["act on impulse","nerve impulses"]},
+  {"word":"agency","phonetic":"/ˈeɪ.dʒən.si/","part_of_speech":["noun"],"collocations":["a travel agency","a government agency","a sense of agency"]},
+  {"word":"blend","phonetic":"/blend/","part_of_speech":["verb","noun"],"collocations":["blend in with","a blend of flavours"]},
+  {"word":"deliver","phonetic":"/dɪˈlɪv.ə/","part_of_speech":["verb"],"collocations":["deliver a package","deliver a speech","deliver on a promise"]},
+  {"word":"course","phonetic":"/kɔːs/","part_of_speech":["noun"],"collocations":["take a course","change course","in the course of a year"]},
+  {"word":"employ","phonetic":"/ɪmˈplɔɪ/","part_of_speech":["verb"],"collocations":["employ local workers","employ a method"]},
+  {"word":"registration","phonetic":"/ˌredʒ.ɪˈstreɪ.ʃən/","part_of_speech":["noun"],"collocations":["online registration","a registration form"]},
+  {"word":"chaos","phonetic":"/ˈkeɪ.ɒs/","part_of_speech":["noun"],"collocations":["cause chaos","in chaos"]},
+  {"word":"majority","phonetic":"/məˈdʒɒr.ə.ti/","part_of_speech":["noun"],"collocations":["the vast majority","a clear majority","age of majority"]},
+  {"word":"dissolve","phonetic":"/dɪˈzɒlv/","part_of_speech":["verb"],"collocations":["dissolve in water","dissolve parliament"]},
+  {"word":"vertical","phonetic":"/ˈvɜː.tɪ.kəl/","part_of_speech":["adjective","noun"],"collocations":["a vertical line","in a vertical position"]},
+  {"word":"empire","phonetic":"/ˈem.paɪə/","part_of_speech":["noun"],"collocations":["build a business empire","the Roman Empire"]}
 ]
 ```

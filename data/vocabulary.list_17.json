@@ -1,0 +1,1991 @@
+{
+  "format": "ielts-lexicon-vocabulary",
+  "schema_version": 1,
+  "words": [
+    {
+      "id": "word_wax",
+      "word": "wax",
+      "list_ids": [
+        17
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 17,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-17",
+          "raw": "wax"
+        }
+      ],
+      "meaning": [
+        "逐渐增大（强）",
+        "蜡"
+      ],
+      "phonetic": "/wæks/",
+      "part_of_speech": [
+        "verb",
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "the moon waxes",
+        "beeswax"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_wax",
+          "type": "association",
+          "title": "max 的感觉",
+          "content": "笔记用月亮越来越圆的图记「逐渐增大（强）」，再用蜂蜡和蜡烛的图记「蜡」。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List17.pdf · 第 2 页",
+          "cue": "max 的感觉",
+          "related": [
+            {
+              "term": "wane",
+              "meaning": "逐渐减弱"
+            },
+            {
+              "term": "beeswax",
+              "meaning": "蜂蜡"
+            },
+            {
+              "term": "waxing moon",
+              "meaning": "渐盈的月亮"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_incapacitate",
+      "word": "incapacitate",
+      "list_ids": [
+        17
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 17,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-17",
+          "raw": "incapacitate"
+        }
+      ],
+      "meaning": [
+        "使丧失能力"
+      ],
+      "phonetic": "/ˌɪn.kəˈpæs.ɪ.teɪt/",
+      "part_of_speech": [
+        "verb"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "be incapacitated by illness"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_incapacitate",
+          "type": "morphology",
+          "title": "使人没有能力",
+          "content": "用 capable 和 incapable 对照，再把「使……」接上，联想到使丧失能力。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List17.pdf · 第 2 页",
+          "segments": [
+            {
+              "part": "in-",
+              "meaning": "不、否定"
+            },
+            {
+              "part": "capac-",
+              "meaning": "能力、容纳"
+            },
+            {
+              "part": "-itate",
+              "meaning": "笔记里用来联想使……"
+            }
+          ],
+          "related": [
+            {
+              "term": "capable",
+              "meaning": "有能力的"
+            },
+            {
+              "term": "incapable",
+              "meaning": "无能的"
+            },
+            {
+              "term": "capacity",
+              "meaning": "能力、容量"
+            },
+            {
+              "term": "capability",
+              "meaning": "能力"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_chunk",
+      "word": "chunk",
+      "list_ids": [
+        17
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 17,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-17",
+          "raw": "chunk"
+        }
+      ],
+      "meaning": [
+        "相当大的部分",
+        "大块",
+        "块"
+      ],
+      "phonetic": "/tʃʌŋk/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "a chunk of meat",
+        "data chunk",
+        "text chunk"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_chunk",
+          "type": "association",
+          "title": "敦实的一大块",
+          "content": "用大块巧克力记「相当大的部分、大块、块」，再把同样的分块画面用到数据和文本上。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List17.pdf · 第 2 页",
+          "cue": "敦实",
+          "related": [
+            {
+              "term": "a chunk of meat",
+              "meaning": "一大块肉"
+            },
+            {
+              "term": "data chunk",
+              "meaning": "数据块"
+            },
+            {
+              "term": "text chunk",
+              "meaning": "文本块"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_match",
+      "word": "match",
+      "list_ids": [
+        17
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 17,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-17",
+          "raw": "match"
+        }
+      ],
+      "meaning": [
+        "火柴",
+        "比赛",
+        "匹配"
+      ],
+      "phonetic": "/mætʃ/",
+      "part_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "a box of matches",
+        "a football match",
+        "match A with B"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_match",
+          "type": "association",
+          "title": "把东西配成一对",
+          "content": "用笔记的配对画面联想到「匹配」，再用足球比赛和一盒火柴分别记另外两个义项。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List17.pdf · 第 3 页",
+          "related": [
+            {
+              "term": "a football match",
+              "meaning": "足球比赛"
+            },
+            {
+              "term": "match A with B",
+              "meaning": "将 A 与 B 配对"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_pedal",
+      "word": "pedal",
+      "list_ids": [
+        17
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 17,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-17",
+          "raw": "pedal"
+        }
+      ],
+      "meaning": [
+        "骑车",
+        "踏板"
+      ],
+      "phonetic": "/ˈped.əl/",
+      "part_of_speech": [
+        "verb",
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "pedal uphill",
+        "the pedal of a bicycle"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_pedal",
+          "type": "morphology",
+          "title": "用脚踩自行车踏板",
+          "content": "从脚踩在地上的画面联想到脚，再看自行车图，记「骑车、踏板」。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List17.pdf · 第 3 页",
+          "segments": [
+            {
+              "part": "ped-",
+              "meaning": "脚（foot）"
+            },
+            {
+              "part": "-al",
+              "meaning": "笔记里提示与……有关"
+            }
+          ],
+          "related": [
+            {
+              "term": "pedestrian",
+              "meaning": "行人"
+            },
+            {
+              "term": "impede",
+              "meaning": "阻碍"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_optometrist",
+      "word": "optometrist",
+      "list_ids": [
+        17
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 17,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-17",
+          "raw": "optometrist"
+        }
+      ],
+      "meaning": [
+        "验光师"
+      ],
+      "phonetic": "/ɒpˈtɒm.ə.trɪst/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "see an optometrist"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_optometrist",
+          "type": "morphology",
+          "title": "测量视力的专业人员",
+          "content": "把视觉、测量和专业人员连起来，记住验光师。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List17.pdf · 第 3 页",
+          "segments": [
+            {
+              "part": "opto-",
+              "meaning": "光学、视觉"
+            },
+            {
+              "part": "metr-",
+              "meaning": "测量"
+            },
+            {
+              "part": "-ist",
+              "meaning": "专业人员"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_degrade",
+      "word": "degrade",
+      "list_ids": [
+        17
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 17,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-17",
+          "raw": "degrade"
+        }
+      ],
+      "meaning": [
+        "降级",
+        "降解",
+        "退化"
+      ],
+      "phonetic": "/dɪˈɡreɪd/",
+      "part_of_speech": [
+        "verb"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "degrade over time",
+        "degrade the soil"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_degrade",
+          "type": "morphology",
+          "title": "等级向下走",
+          "content": "从 grade 的等级联想到降级，再把向下变化的画面用到「降解、退化」。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List17.pdf · 第 4 页",
+          "segments": [
+            {
+              "part": "de-",
+              "meaning": "向下、减损"
+            },
+            {
+              "part": "grade",
+              "meaning": "等级、年级"
+            }
+          ],
+          "related": [
+            {
+              "term": "grade",
+              "meaning": "等级、年级"
+            },
+            {
+              "term": "bio-",
+              "meaning": "生命、生物"
+            },
+            {
+              "term": "biodegradable",
+              "meaning": "可生物降解的"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_particle",
+      "word": "particle",
+      "list_ids": [
+        17
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 17,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-17",
+          "raw": "particle"
+        }
+      ],
+      "meaning": [
+        "微粒",
+        "颗粒"
+      ],
+      "phonetic": "/ˈpɑː.tɪ.kəl/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "dust particles",
+        "fine particles"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_particle",
+          "type": "morphology",
+          "title": "把一部分再缩小",
+          "content": "把 part 的一部分想成很小的一点，记「微粒、颗粒」。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List17.pdf · 第 4 页",
+          "segments": [
+            {
+              "part": "part-",
+              "meaning": "部分"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": "首页写作 particle，第 4 页笔记标题写作 partical，沿用首页拼写。"
+    },
+    {
+      "id": "word_gorge",
+      "word": "gorge",
+      "list_ids": [
+        17
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 17,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-17",
+          "raw": "gorge"
+        }
+      ],
+      "meaning": [
+        "峡谷",
+        "狼吞虎咽"
+      ],
+      "phonetic": "/ɡɔːdʒ/",
+      "part_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "a deep gorge",
+        "gorge on food"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_gorge",
+          "type": "association",
+          "title": "狭窄的峡谷和大口吃东西",
+          "content": "先用深而窄的峡谷图记名词，再用自助餐的画面记「狼吞虎咽」。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List17.pdf · 第 4 页",
+          "cue": "只让一人过",
+          "related": [
+            {
+              "term": "a deep gorge",
+              "meaning": "深谷"
+            },
+            {
+              "term": "gorge on food",
+              "meaning": "大吃、狼吞虎咽"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_subtropical",
+      "word": "subtropical",
+      "list_ids": [
+        17
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 17,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-17",
+          "raw": "subtropical"
+        }
+      ],
+      "meaning": [
+        "亚热带的"
+      ],
+      "phonetic": "/ˌsʌbˈtrɒp.ɪ.kəl/",
+      "part_of_speech": [
+        "adjective"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "a subtropical climate"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_subtropical",
+          "type": "morphology",
+          "title": "热带和温带之间",
+          "content": "借笔记里「在热带下面的」辨认词形，再看气候带图记亚热带位于热带和温带之间。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List17.pdf · 第 5 页",
+          "segments": [
+            {
+              "part": "sub-",
+              "meaning": "次、在……下"
+            },
+            {
+              "part": "tropical",
+              "meaning": "热带的"
+            }
+          ],
+          "related": [
+            {
+              "term": "submarine",
+              "meaning": "潜艇、水下的"
+            },
+            {
+              "term": "subliminal",
+              "meaning": "潜意识的；低于意识觉察阈限的"
+            },
+            {
+              "term": "subsidiary",
+              "meaning": "子公司、附属的"
+            },
+            {
+              "term": "subsoil",
+              "meaning": "底土"
+            },
+            {
+              "term": "subconscious",
+              "meaning": "潜意识的"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_detract",
+      "word": "detract",
+      "list_ids": [
+        17
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 17,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-17",
+          "raw": "detract"
+        }
+      ],
+      "meaning": [
+        "拉低",
+        "使大打折扣"
+      ],
+      "phonetic": "/dɪˈtrækt/",
+      "part_of_speech": [
+        "verb"
+      ],
+      "example": "Minor grammatical errors may detract from the overall quality of an essay.",
+      "example_zh": "一些小的语法错误可能会降低文章的整体质量。",
+      "collocations": [
+        "detract from the overall quality"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_detract",
+          "type": "morphology",
+          "title": "往下拿走",
+          "content": "想象把品质向下拉，记「拉低、使大打折扣」。笔记用小语法错误拉低文章整体质量来练 detract from。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List17.pdf · 第 5 页",
+          "segments": [
+            {
+              "part": "de-",
+              "meaning": "向下、拿走"
+            },
+            {
+              "part": "tract",
+              "meaning": "拉、拖（pull）"
+            }
+          ],
+          "related": [
+            {
+              "term": "detract from",
+              "meaning": "削弱、降低"
+            },
+            {
+              "term": "attract",
+              "meaning": "吸引"
+            },
+            {
+              "term": "distract",
+              "meaning": "分散注意力"
+            },
+            {
+              "term": "extract",
+              "meaning": "提取、抽取"
+            },
+            {
+              "term": "contract",
+              "meaning": "收缩、合同"
+            },
+            {
+              "term": "subtract",
+              "meaning": "减去"
+            },
+            {
+              "term": "traction",
+              "meaning": "牵引力"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_seal",
+      "word": "seal",
+      "list_ids": [
+        17
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 17,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-17",
+          "raw": "seal"
+        }
+      ],
+      "meaning": [
+        "密封",
+        "印章",
+        "海豹"
+      ],
+      "phonetic": "/siːl/",
+      "part_of_speech": [
+        "verb",
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "seal an envelope",
+        "a wax seal"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_seal",
+          "type": "association",
+          "title": "用火漆密封信封，再看海豹",
+          "content": "笔记把火漆封印和海豹放在一张图里。用信封记「密封、印章」，用动物的画面记「海豹」。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List17.pdf · 第 6 页",
+          "cue": "海的一切",
+          "related": [
+            {
+              "term": "wax seal",
+              "meaning": "火漆封印"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_scarce",
+      "word": "scarce",
+      "list_ids": [
+        17
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 17,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-17",
+          "raw": "scarce"
+        }
+      ],
+      "meaning": [
+        "稀缺的",
+        "不足的"
+      ],
+      "phonetic": "/skeəs/",
+      "part_of_speech": [
+        "adjective"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "scarce resources"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_scarce",
+          "type": "phonetic",
+          "title": "害怕了快跑",
+          "content": "用手写联想记住 scarce。再看两组圆点，用只有几个圆点的一组记「稀缺的、不足的」。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List17.pdf · 第 6 页",
+          "cue": "害怕了快跑",
+          "related": [
+            {
+              "term": "abundant",
+              "meaning": "大量的、充足的"
+            },
+            {
+              "term": "scarce resources",
+              "meaning": "稀缺的资源"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_waterproof",
+      "word": "waterproof",
+      "list_ids": [
+        17
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 17,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-17",
+          "raw": "waterproof"
+        }
+      ],
+      "meaning": [
+        "防水的"
+      ],
+      "phonetic": "/ˈwɔː.tə.pruːf/",
+      "part_of_speech": [
+        "adjective"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "a waterproof jacket"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_waterproof",
+          "type": "morphology",
+          "title": "能抵御水的",
+          "content": "在复合词中，用 -proof 联想能抵御前面提到的东西。waterproof 就记「防水的」。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List17.pdf · 第 6 页",
+          "segments": [
+            {
+              "part": "water",
+              "meaning": "水"
+            },
+            {
+              "part": "-proof",
+              "meaning": "防……的、抵御……的"
+            }
+          ],
+          "related": [
+            {
+              "term": "fireproof",
+              "meaning": "防火的"
+            },
+            {
+              "term": "soundproof",
+              "meaning": "隔音的"
+            },
+            {
+              "term": "dustproof",
+              "meaning": "防尘的"
+            },
+            {
+              "term": "bulletproof",
+              "meaning": "防弹的"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_branch",
+      "word": "branch",
+      "list_ids": [
+        17
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 17,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-17",
+          "raw": "branch"
+        }
+      ],
+      "meaning": [
+        "树枝",
+        "分枝",
+        "分部"
+      ],
+      "phonetic": "/brɑːntʃ/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "a tree branch",
+        "a local branch",
+        "branch out into something"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_branch",
+          "type": "association",
+          "title": "从树干伸出去的一枝",
+          "content": "从主干伸出的树枝，联想到分枝、组织的分部，也可以用 branch out 说拓展到新的领域。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List17.pdf · 第 7 页",
+          "related": [
+            {
+              "term": "branch out into something",
+              "meaning": "拓展至新的领域"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_chancellor",
+      "word": "chancellor",
+      "list_ids": [
+        17
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 17,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-17",
+          "raw": "chancellor"
+        }
+      ],
+      "meaning": [
+        "大学校长",
+        "总理"
+      ],
+      "phonetic": "/ˈtʃɑːn.səl.ə/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "a university chancellor",
+        "the German chancellor"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_chancellor",
+          "type": "phonetic",
+          "title": "颁奖时绕圈的人",
+          "content": "用笔记里的颁奖场景记住「大学校长、总理」两个职衔。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List17.pdf · 第 7 页",
+          "related": [
+            {
+              "term": "regent",
+              "meaning": "摄政者"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": "沿用手写义项。不同国家或机构的职衔译法会不同。"
+    },
+    {
+      "id": "word_herbivore",
+      "word": "herbivore",
+      "list_ids": [
+        17
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 17,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-17",
+          "raw": "herbivore"
+        }
+      ],
+      "meaning": [
+        "食草动物"
+      ],
+      "phonetic": "/ˈhɜː.bɪ.vɔː/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "large herbivores"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_herbivore",
+          "type": "morphology",
+          "title": "吃植物的动物",
+          "content": "用牛、狮子和熊的图对照食草、食肉和杂食三类。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List17.pdf · 第 7 页",
+          "segments": [
+            {
+              "part": "herb",
+              "meaning": "草本植物"
+            },
+            {
+              "part": "vor- / vour-",
+              "meaning": "吃、吞食"
+            }
+          ],
+          "related": [
+            {
+              "term": "devour",
+              "meaning": "吞噬"
+            },
+            {
+              "term": "voracious",
+              "meaning": "贪吃的"
+            },
+            {
+              "term": "carnivore",
+              "meaning": "食肉动物（carni 表肉）"
+            },
+            {
+              "term": "omnivore",
+              "meaning": "杂食动物（omni 表全部）"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_static",
+      "word": "static",
+      "list_ids": [
+        17
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 17,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-17",
+          "raw": "static"
+        }
+      ],
+      "meaning": [
+        "静止（态）的"
+      ],
+      "phonetic": "/ˈstæt.ɪk/",
+      "part_of_speech": [
+        "adjective"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "remain static"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_static",
+          "type": "morphology",
+          "title": "站着不动",
+          "content": "从 stand 的站立、保持静止，记「静止（态）的」，再和 dynamic 对照。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List17.pdf · 第 8 页",
+          "segments": [
+            {
+              "part": "stat-",
+              "meaning": "站立、保持静止"
+            },
+            {
+              "part": "-ic",
+              "meaning": "……的"
+            }
+          ],
+          "related": [
+            {
+              "term": "dynamic",
+              "meaning": "动态的"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_section",
+      "word": "section",
+      "list_ids": [
+        17
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 17,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-17",
+          "raw": "section"
+        }
+      ],
+      "meaning": [
+        "部分",
+        "区域",
+        "截面"
+      ],
+      "phonetic": "/ˈsek.ʃən/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "a section of the report",
+        "a cross-section"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_section",
+          "type": "morphology",
+          "title": "切出来的一块",
+          "content": "想象横切笔记里的圆柱体，看到一个截面。也可以把切出来的一块当作整体中的部分、区域。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List17.pdf · 第 8 页",
+          "segments": [
+            {
+              "part": "sect",
+              "meaning": "切"
+            }
+          ],
+          "related": [
+            {
+              "term": "cross-section",
+              "meaning": "横截面"
+            },
+            {
+              "term": "intersect",
+              "meaning": "相交"
+            },
+            {
+              "term": "intersection",
+              "meaning": "十字路口"
+            },
+            {
+              "term": "anatomy",
+              "meaning": "解剖学（笔记里用 tom 联想切）"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_scale",
+      "word": "scale",
+      "list_ids": [
+        17
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 17,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-17",
+          "raw": "scale"
+        }
+      ],
+      "meaning": [
+        "规模",
+        "尺度"
+      ],
+      "phonetic": "/skeɪl/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "on a large scale",
+        "scale up production"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_scale",
+          "type": "association",
+          "title": "扩大规模",
+          "content": "记「规模、尺度」，用 scale up 连着练「扩大规模」。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List17.pdf · 第 8 页",
+          "related": [
+            {
+              "term": "scale up",
+              "meaning": "扩大规模"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_ailment",
+      "word": "ailment",
+      "list_ids": [
+        17
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 17,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-17",
+          "raw": "ailment"
+        }
+      ],
+      "meaning": [
+        "疾病",
+        "小病"
+      ],
+      "phonetic": "/ˈeɪl.mənt/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "a minor ailment"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_ailment",
+          "type": "phonetic",
+          "title": "哎呦，生了个小病",
+          "content": "用笔记的语音联想记「疾病、小病」。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List17.pdf · 第 8 页",
+          "cue": "一个病（ill），哎呦",
+          "related": [
+            {
+              "term": "stagnant",
+              "meaning": "停滞的（笔记对照）"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_extracurricular",
+      "word": "extracurricular",
+      "list_ids": [
+        17
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 17,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-17",
+          "raw": "extracurricular"
+        }
+      ],
+      "meaning": [
+        "课外的"
+      ],
+      "phonetic": "/ˌek.strə.kəˈrɪk.jə.lə/",
+      "part_of_speech": [
+        "adjective"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "extracurricular activities"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_extracurricular",
+          "type": "morphology",
+          "title": "课程之外的",
+          "content": "把 extra 的「额外」和 curricular 的「课程的」连起来，记「课外的」。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List17.pdf · 第 9 页",
+          "segments": [
+            {
+              "part": "extra-",
+              "meaning": "额外的"
+            },
+            {
+              "part": "curricular",
+              "meaning": "课程的"
+            }
+          ],
+          "related": [
+            {
+              "term": "curricular",
+              "meaning": "课程的"
+            },
+            {
+              "term": "curriculum",
+              "meaning": "课程"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_mechanic",
+      "word": "mechanic",
+      "list_ids": [
+        17
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 17,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-17",
+          "raw": "mechanic"
+        }
+      ],
+      "meaning": [
+        "机械师",
+        "维修工"
+      ],
+      "phonetic": "/məˈkæn.ɪk/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "a car mechanic"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_mechanic",
+          "type": "word_family",
+          "title": "修机器的人",
+          "content": "从 mechan 联想到机械和装置，再用 mechanic 与 mechanical、mechanics 区分人、形容词和学科。笔记还用 -ics 联想学科，用 -ery / -ry 联想场所或同类事物的总称，用 -ism 联想体系或机制。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List17.pdf · 第 9 页",
+          "segments": [
+            {
+              "part": "mechan-",
+              "meaning": "机械、机械装置"
+            },
+            {
+              "part": "-ic",
+              "meaning": "笔记以 mechanic 和 critic 联想人的词尾"
+            }
+          ],
+          "related": [
+            {
+              "term": "mechanical",
+              "meaning": "机械的"
+            },
+            {
+              "term": "mechanics",
+              "meaning": "力学"
+            },
+            {
+              "term": "critic",
+              "meaning": "批评家"
+            },
+            {
+              "term": "statistic",
+              "meaning": "一项统计数据"
+            },
+            {
+              "term": "statistics",
+              "meaning": "统计学、统计数据"
+            },
+            {
+              "term": "statistical",
+              "meaning": "统计的"
+            },
+            {
+              "term": "machine",
+              "meaning": "单台机器"
+            },
+            {
+              "term": "machinery",
+              "meaning": "机械设备总称"
+            },
+            {
+              "term": "bakery",
+              "meaning": "面包房"
+            },
+            {
+              "term": "factory",
+              "meaning": "工厂"
+            },
+            {
+              "term": "stationery",
+              "meaning": "文具"
+            },
+            {
+              "term": "mechanism",
+              "meaning": "机制"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_fracture",
+      "word": "fracture",
+      "list_ids": [
+        17
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 17,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-17",
+          "raw": "fracture"
+        }
+      ],
+      "meaning": [
+        "骨折",
+        "断裂"
+      ],
+      "phonetic": "/ˈfræk.tʃə/",
+      "part_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "a bone fracture",
+        "a stress fracture"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_fracture",
+          "type": "morphology",
+          "title": "打破、打碎，留下断裂",
+          "content": "借笔记提到的「芙蓉的哥哥」联想到打破、打碎，记「骨折、断裂」。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List17.pdf · 第 10 页",
+          "segments": [
+            {
+              "part": "fract- / frag-",
+              "meaning": "打破、打碎（break）"
+            },
+            {
+              "part": "-ure",
+              "meaning": "这里提示动作或结果的名词词尾"
+            }
+          ],
+          "related": [
+            {
+              "term": "fragment",
+              "meaning": "碎片"
+            },
+            {
+              "term": "fragile",
+              "meaning": "易碎的、脆弱的"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_impulse",
+      "word": "impulse",
+      "list_ids": [
+        17
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 17,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-17",
+          "raw": "impulse"
+        }
+      ],
+      "meaning": [
+        "冲动",
+        "一时的念头",
+        "脉冲"
+      ],
+      "phonetic": "/ˈɪm.pʌls/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "act on impulse",
+        "nerve impulses"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_agency",
+      "word": "agency",
+      "list_ids": [
+        17
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 17,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-17",
+          "raw": "agency"
+        }
+      ],
+      "meaning": [
+        "机构",
+        "代理机构",
+        "能动性"
+      ],
+      "phonetic": "/ˈeɪ.dʒən.si/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "a travel agency",
+        "a government agency",
+        "a sense of agency"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_blend",
+      "word": "blend",
+      "list_ids": [
+        17
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 17,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-17",
+          "raw": "blend"
+        }
+      ],
+      "meaning": [
+        "混合",
+        "融合",
+        "混合物"
+      ],
+      "phonetic": "/blend/",
+      "part_of_speech": [
+        "verb",
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "blend in with",
+        "a blend of flavours"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_deliver",
+      "word": "deliver",
+      "list_ids": [
+        17
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 17,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-17",
+          "raw": "deliver"
+        }
+      ],
+      "meaning": [
+        "递送",
+        "交付",
+        "发表",
+        "兑现"
+      ],
+      "phonetic": "/dɪˈlɪv.ə/",
+      "part_of_speech": [
+        "verb"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "deliver a package",
+        "deliver a speech",
+        "deliver on a promise"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_course",
+      "word": "course",
+      "list_ids": [
+        17
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 17,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-17",
+          "raw": "course"
+        }
+      ],
+      "meaning": [
+        "课程",
+        "过程",
+        "路线",
+        "一道菜"
+      ],
+      "phonetic": "/kɔːs/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "take a course",
+        "change course",
+        "in the course of a year"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_employ",
+      "word": "employ",
+      "list_ids": [
+        17
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 17,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-17",
+          "raw": "employ"
+        }
+      ],
+      "meaning": [
+        "雇用",
+        "使用",
+        "采用"
+      ],
+      "phonetic": "/ɪmˈplɔɪ/",
+      "part_of_speech": [
+        "verb"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "employ local workers",
+        "employ a method"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_registration",
+      "word": "registration",
+      "list_ids": [
+        17
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 17,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-17",
+          "raw": "registration"
+        }
+      ],
+      "meaning": [
+        "登记",
+        "注册",
+        "报名"
+      ],
+      "phonetic": "/ˌredʒ.ɪˈstreɪ.ʃən/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "online registration",
+        "a registration form"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_chaos",
+      "word": "chaos",
+      "list_ids": [
+        17
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 17,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-17",
+          "raw": "chaos"
+        }
+      ],
+      "meaning": [
+        "混乱",
+        "无秩序"
+      ],
+      "phonetic": "/ˈkeɪ.ɒs/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "cause chaos",
+        "in chaos"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_majority",
+      "word": "majority",
+      "list_ids": [
+        17
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 17,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-17",
+          "raw": "majority"
+        }
+      ],
+      "meaning": [
+        "大多数",
+        "多数票",
+        "法定成年年龄"
+      ],
+      "phonetic": "/məˈdʒɒr.ə.ti/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "the vast majority",
+        "a clear majority",
+        "age of majority"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_dissolve",
+      "word": "dissolve",
+      "list_ids": [
+        17
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 17,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-17",
+          "raw": "dissolve"
+        }
+      ],
+      "meaning": [
+        "溶解",
+        "（使组织）解散",
+        "消散"
+      ],
+      "phonetic": "/dɪˈzɒlv/",
+      "part_of_speech": [
+        "verb"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "dissolve in water",
+        "dissolve parliament"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_vertical",
+      "word": "vertical",
+      "list_ids": [
+        17
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 17,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-17",
+          "raw": "vertical"
+        }
+      ],
+      "meaning": [
+        "垂直的",
+        "竖直的",
+        "垂直位置"
+      ],
+      "phonetic": "/ˈvɜː.tɪ.kəl/",
+      "part_of_speech": [
+        "adjective",
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "a vertical line",
+        "in a vertical position"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_empire",
+      "word": "empire",
+      "list_ids": [
+        17
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 17,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-17",
+          "raw": "empire"
+        }
+      ],
+      "meaning": [
+        "帝国",
+        "庞大的企业集团"
+      ],
+      "phonetic": "/ˈem.paɪə/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "build a business empire",
+        "the Roman Empire"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    }
+  ]
+}

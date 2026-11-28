@@ -103,6 +103,10 @@ apparently 以「看来、似乎、据说」为常用义。fragrance 的「打�
 
 第 1 页转录 ○ 不会 17 个、△ 模糊 22 个，共 39 词，与 List 1～15 无重复词形。○ 词释义沿用第 2～7 页手写内容，△ 词补写常用义项并标为待核验。原稿的 institude 保存在原始写法栏，词条按 [institute](https://dictionary.cambridge.org/dictionary/english/institute) 整理，待核对。17 条助记见 [List 16 文字笔记](notes/list_16.md)。
 
+## List 17 核对
+
+第 1 页转录 ○ 不会 24 个、△ 模糊 12 个，共 36 词，与 List 1～16 无重复词形。○ 词沿用第 2～10 页的手写释义及义项顺序，△ 词补写常用义项并标为待核验。第 4 页笔记标题 partical 记入备注，词条采用第 1 页的拼写 [particle](https://dictionary.cambridge.org/dictionary/english/particle)。24 条联想见 [List 17 文字笔记](notes/list_17.md)。
+
 ## 确认方法
 
 - 仅核对图片：修改主表 Transcription 为 reviewed，或在应用预览中确认导入。

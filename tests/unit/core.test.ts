@@ -210,6 +210,20 @@ describe('图片转录与 Markdown',()=>{
   expect(list16.find(w=>w.word==='institute')).toMatchObject({transcription_status:'needs_review',origins:[{raw:'institude',symbol:'△'}]});
   expect(parseVocabulary(JSON.parse(readFileSync('data/vocabulary.list_16.json','utf8'))).words).toEqual(list16);
  });
+ it('List 17 保留手写释义、助记和粒子词形核对备注',()=>{
+  const list17=words.filter(w=>w.list_ids.includes(17));
+  const unfamiliar=list17.filter(w=>w.origins[0].symbol==='○');
+  expect(list17).toHaveLength(36);
+  expect(unfamiliar).toHaveLength(24);
+  expect(list17.filter(w=>w.origins[0].symbol==='△')).toHaveLength(12);
+  expect(list17.every(w=>w.list_ids.length===1&&w.content_status==='needs_review')).toBe(true);
+  expect(unfamiliar.every(w=>w.mnemonics.length===1&&w.mnemonics[0].status==='needs_review')).toBe(true);
+  expect(list17.find(w=>w.word==='wax')?.meaning).toEqual(['逐渐增大（强）','蜡']);
+  expect(list17.find(w=>w.word==='detract')?.meaning).toEqual(['拉低','使大打折扣']);
+  expect(list17.find(w=>w.word==='seal')?.meaning).toEqual(['密封','印章','海豹']);
+  expect(list17.find(w=>w.word==='particle')).toMatchObject({meaning:['微粒','颗粒'],origins:[{raw:'particle',symbol:'○'}],notes:expect.stringContaining('partical')});
+  expect(parseVocabulary(JSON.parse(readFileSync('data/vocabulary.list_17.json','utf8'))).words).toEqual(list17);
+ });
 });
 describe('复习调度',()=>{
  it('陌生词首轮间隔更短，模糊与遗忘各有独立规则',()=>{
