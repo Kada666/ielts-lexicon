@@ -5,6 +5,7 @@ import type { ReviewEvent } from '../types';
 import { parseSyncEvent } from '../utils/validation';
 import { importRefId, parseImportRef, type ImportRef } from './imports';
 import { compareMnemonicEdits, decodeMnemonicRecord, type MnemonicRecord } from './mnemonics';
+import { compareCardRounds, parseCardRound, type CardRound } from '../review/cardRound';
 
 export function createCloud(config: FirebaseOptions) {
  const app=getApps().find(entry=>entry.name==='lexicon-sync')??initializeApp(config,'lexicon-sync');
@@ -12,6 +13,7 @@ export function createCloud(config: FirebaseOptions) {
  const reviews=(uid:string)=>collection(db,'users',uid,'reviews');
  const imports=(uid:string)=>collection(db,'users',uid,'imports');
  const mnemonics=(uid:string)=>collection(db,'users',uid,'mnemonics');
+ const round=(uid:string)=>doc(db,'users',uid,'study','flashcards');
  return {
   watchUser:(callback:(user:User|null)=>void)=>onAuthStateChanged(auth,callback),
   signIn:(email:string,password:string)=>signInWithEmailAndPassword(auth,email,password),
@@ -49,6 +51,19 @@ export function createCloud(config: FirebaseOptions) {
     });
     update(events);
    },fail),
+  watchCardRound:(uid:string,update:(value:CardRound|null)=>void,fail:(error:Error)=>void)=>
+   onSnapshot(round(uid),{includeMetadataChanges:true},snapshot=>{
+    if(!snapshot.metadata.fromCache&&!snapshot.metadata.hasPendingWrites)update(parseCardRound(snapshot.data()));
+   },fail),
+  async uploadCardRound(uid:string,value:CardRound){
+   const ref=round(uid);
+   await runTransaction(db,async tx=>{
+    if(auth.currentUser?.uid!==uid)throw new Error('同步账号已退出。');
+    const other=parseCardRound((await tx.get(ref)).data());
+    if(auth.currentUser?.uid!==uid)throw new Error('同步账号已退出。');
+    if(!other||compareCardRounds(value,other)>0)tx.set(ref,value);
+   });
+  },
   watchImports:(uid:string,update:(refs:ImportRef[])=>void,fail:(error:Error)=>void)=>
    onSnapshot(imports(uid),{includeMetadataChanges:true},snapshot=>{
     if(snapshot.metadata.fromCache||snapshot.metadata.hasPendingWrites)return;

@@ -18,6 +18,8 @@ import MnemonicFields, { incompleteMnemonicDetails } from './components/Mnemonic
 import VocabularyRows from './components/VocabularyRows';
 import StudyDashboard from './components/StudyDashboard';
 import { stopSpeech } from './utils/speech';
+import { newCardRound, resumeCursor, updateCardRound } from './review/cardRound';
+import type { CardRoundSyncState } from './sync/useCardRoundSync';
 
 type Page = 'home' | 'review' | 'library' | 'import' | 'settings';
 const repo = new Repository();
@@ -35,10 +37,11 @@ export default function App() {
  const [snapshot,setSnapshot]=useState<Snapshot>(empty),[loading,setLoading]=useState(true),[fatal,setFatal]=useState('');
  const [page,setPage]=useState<Page>('home'),[toast,setToast]=useState(''),[busy,setBusy]=useState(false),[online,setOnline]=useState(navigator.onLine),[offlineReady,setOfflineReady]=useState(false),[updateReady,setUpdateReady]=useState(false);
  useEffect(()=>{window.scrollTo({top:0,behavior:'auto'});},[page]);
- const [clock,setClock]=useState(Date.now()),[session,setSession]=useState<string[]>([]),[sessionTotal,setSessionTotal]=useState(0),[flipped,setFlipped]=useState(false),[started,setStarted]=useState(false);
+ const [clock,setClock]=useState(Date.now()),[revealed,setRevealed]=useState<string>(),[enteredRound,setEnteredRound]=useState<string>();
+ const [cardSync,setCardSync]=useState<CardRoundSyncState>({status:''});
  const [quiz,setQuiz]=useState<Question[]|null>(null);
  const [dailyMode,setDailyMode]=useState<'quiz'|'cards'>('quiz');
- const [cursor,setCursor]=useState(0),[completed,setCompleted]=useState<Set<string>>(()=>new Set()),[quickEdit,setQuickEdit]=useState<Word|null>(null);
+ const [quickEdit,setQuickEdit]=useState<Word|null>(null);
  const [compact,setCompact]=useState(()=>window.matchMedia('(max-width:760px)').matches);
  useEffect(()=>{const media=window.matchMedia('(max-width:760px)');const update=()=>setCompact(media.matches);media.addEventListener('change',update);return()=>media.removeEventListener('change',update);},[]);
  const [list,setList]=useState('all'),[level,setLevel]=useState('all'),[state,setState]=useState('all'),[query,setQuery]=useState(''),[limit,setLimit]=useState(30),[edit,setEdit]=useState<Word|null>(null);
@@ -93,21 +96,34 @@ export default function App() {
  const libraryList=lists.includes(+list)?list:'all';
  const filtered=words.filter(w=>(libraryList==='all'||w.list_ids.includes(+libraryList))&&(level==='all'||initialMark(w)===level)&&(compact||state==='all'||pFor(w).state===state)&&w.word.toLowerCase().includes(query.trim().toLowerCase()));
  const reviewEligible=[...due,...newWords].filter(w=>list==='all'||w.list_ids.includes(+list));
- const current=words.find(w=>w.id===session[cursor]);
+ const cardRound=snapshot.card_round;
+ const activeRound=cardRound?.status==='active'?cardRound:undefined;
+ const started=!!cardRound&&enteredRound===cardRound.id&&cardRound.status!=='ended';
+ const session=cardRound?.word_ids??[];
+ const sessionTotal=session.length;
+ const cursor=cardRound?.cursor??0;
+ const completed=useMemo(()=>new Set(Object.keys(cardRound?.scores??{})),[cardRound?.scores]);
+ const current=activeRound&&started?words.find(w=>w.id===session[cursor]):undefined;
+ const localRoundMissing=activeRound?.word_ids.some(id=>!words.some(word=>word.id===id));
+ const flipped=!!current&&revealed===activeRound?.change_id;
+ function toggleCard(){if(!busy&&current)setRevealed(flipped?undefined:activeRound?.change_id);}
  async function run(action:()=>Promise<void>,message?:string) { if(busy)return;setBusy(true);try{await action();await refresh();if(message)setToast(message);}catch(e){setToast(e instanceof Error?e.message:'操作失败，请重试');}finally{setBusy(false);} }
- function startCards(queue: Word[]){
+ async function startCards(queue: Word[]){
+   if(busy||cardSync.blocking||activeRound)return;
    const ids=queue.slice(0,snapshot.settings.daily_limit).map(w=>w.id);
-   setQuiz(null);setSession(ids);setSessionTotal(ids.length);setCursor(0);setCompleted(new Set());setStarted(true);setFlipped(false);
+   const next=newCardRound(ids,cardRound);
+   await run(async()=>{await repo.saveCardRound(next,cardRound);setQuiz(null);setEnteredRound(next.id);setRevealed(undefined);});
  }
  function startDaily(){
-   if(!dailyQueue.length)return;
+   if(activeRound){go('review');return;}
+   if(!dailyQueue.length||cardSync.blocking)return;
    go('review');
    if(dailyMode==='quiz'){
      const questions=makeQuestions(dailyQueue,words,dailyQueue.length);
-     if(questions.length===dailyQueue.length){setStarted(false);setQuiz(questions);return;}
+     if(questions.length===dailyQueue.length){setEnteredRound(undefined);setQuiz(questions);return;}
      setToast('部分词还无法生成四选一，今天这轮使用闪卡。');
    }
-   startCards(dailyQueue);
+   void startCards(dailyQueue);
  }
  function beginQuiz(){
   const questions=makeQuestions(reviewEligible,words,snapshot.settings.daily_limit);
@@ -119,10 +135,39 @@ export default function App() {
   setClock(Date.now());
   void refresh().catch(()=>setToast('答题已保存。请刷新查看最新进度。'));
  },[refresh]);
- function moveCard(direction:number){if(busy)return;stopSpeech();setCursor(n=>Math.max(0,Math.min(session.length-1,n+direction)));setFlipped(false);}
- async function grade(g:Grade){if(!current||!flipped||busy||completed.has(current.id))return;await run(async()=>{await repo.grade(current.id,g);const nextCompleted=new Set(completed).add(current.id);setCompleted(nextCompleted);const after=session.findIndex((id,index)=>index>cursor&&!nextCompleted.has(id));const next=after>=0?after:session.findIndex(id=>!nextCompleted.has(id));setCursor(next>=0?next:session.length);setFlipped(false);setClock(Date.now());});}
- useEffect(()=>{const key=(e:KeyboardEvent)=>{const target=e.target as HTMLElement;if(page!=='review'||edit||quickEdit||['INPUT','TEXTAREA','SELECT','BUTTON'].includes(target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='ArrowLeft'&&current){e.preventDefault();moveCard(-1);}if(e.key==='ArrowRight'&&current){e.preventDefault();moveCard(1);}if(e.code==='Space'&&current){e.preventDefault();setFlipped(f=>!f);}if(flipped&&['1','2','3'].includes(e.key))void grade((['again','hard','good'] as const)[+e.key-1]);};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);});
- const go=(next:Page)=>{stopSpeech();if(next!=='review')setQuiz(null);setPage(next);setLimit(30);};
+ async function moveCard(direction:number){
+   if(busy||!activeRound)return;
+   const next=Math.max(0,Math.min(session.length-1,cursor+direction));
+   if(next===cursor)return;
+   stopSpeech();
+   await run(async()=>{await repo.saveCardRound(updateCardRound(activeRound,{cursor:next}),activeRound);setRevealed(undefined);});
+ }
+ async function resumeRound(){
+   if(busy||!activeRound||localRoundMissing||cardSync.blocking)return;
+   const next=resumeCursor(activeRound);
+   await run(async()=>{
+     if(next!==cursor)await repo.saveCardRound(updateCardRound(activeRound,{cursor:next}),activeRound);
+     setRevealed(undefined);setEnteredRound(activeRound.id);
+   });
+ }
+ function pauseRound(){stopSpeech();setEnteredRound(undefined);setRevealed(undefined);}
+ async function endRound(){
+   if(busy||!activeRound)return;
+   await run(async()=>{
+     await repo.saveCardRound(updateCardRound(activeRound,{status:'ended'}),activeRound);
+     pauseRound();
+   });
+ }
+ async function grade(g:Grade){
+   if(!current||!activeRound||!flipped||busy||completed.has(current.id))return;
+   await run(async()=>{
+     try{await repo.grade(current.id,g,Date.now(),undefined,activeRound);}
+     catch(error){await refresh();throw error;}
+     setRevealed(undefined);setClock(Date.now());
+   });
+ }
+ useEffect(()=>{const key=(e:KeyboardEvent)=>{const target=e.target as HTMLElement;if(page!=='review'||edit||quickEdit||['INPUT','TEXTAREA','SELECT','BUTTON'].includes(target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='ArrowLeft'&&current){e.preventDefault();moveCard(-1);}if(e.key==='ArrowRight'&&current){e.preventDefault();moveCard(1);}if(e.code==='Space'&&current){e.preventDefault();toggleCard();}if(flipped&&['1','2','3'].includes(e.key))void grade((['again','hard','good'] as const)[+e.key-1]);};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);});
+ const go=(next:Page)=>{stopSpeech();if(next!=='review'){setQuiz(null);pauseRound();}setPage(next);setLimit(30);};
  function openImport(range: string){setImportData(parseVocabulary(pendingFile));setImportName(content.importTitle);setRestoreData(null);setImportList(range);setAccepted(false);go('import');}
  function openStarter(){openImport('all');}
  const previewWords=importData?.words??[];
@@ -149,20 +194,26 @@ export default function App() {
   <div className="main-shell"><header className="topbar"><div className="breadcrumb">个人词汇空间 <ChevronRight size={14}/><strong>{nav.find(n=>n.id===page)?.label}</strong></div><div className={`connection ${!online?'is-offline':''}`}>{online?<span className="dot"/>:<WifiOff size={14}/>}<span>{!online?'当前离线':offlineReady?'离线可用':'本地存储'}{!import.meta.env.PROD?' · 开发模式':''}</span></div></header>
   {updateReady&&<div className="update-banner">新版本已就绪。<button onClick={()=>location.reload()}>刷新页面</button>（学习记录会保留）</div>}
   <main>
-   <CloudSync repo={repo} snapshot={snapshot} bundled={bundledWords} online={online} visible={page==='settings'} refresh={refresh}/>
+   <CloudSync repo={repo} snapshot={snapshot} bundled={bundledWords} online={online} visible={page==='settings'} refresh={refresh} onCardSync={setCardSync}/>
    {page==='home'&&<>
     <StudyDashboard now={clock} progress={snapshot.progress} due={dueToday} dueNow={due.length}
       done={new Set(todayReviews.map(r=>r.word_id)).size} mastered={mastered}
       newWords={newWords.length} newToday={Math.min(newWords.length,newSlots)} total={words.length}
-      canStart={!!dailyQueue.length} onStart={startDaily} onImport={openStarter}/>
+      canStart={!!activeRound||!!dailyQueue.length} onStart={startDaily} onImport={openStarter}/>
     {words.length>0&&hasNotebookUpdate&&<section className="supplement-banner"><div><strong>有新的词汇或手写笔记</strong><p>核对后可增量导入，保留复习记录与个人修改。</p></div><button className="secondary" onClick={openStarter}>更新词库与笔记 <Plus size={16}/></button></section>}
    </>}
    {page==='review'&&<><div className="review-page-heading"><PageTitle eyebrow="RECALL, REVEAL, REMEMBER" title="复习" description="先回忆，再翻开；长按联想可快速编辑。点击音标听英式发音。"/></div>
-    {quiz?<TimedQuiz questions={quiz} settings={snapshot.settings} record={recordQuiz} onEdit={setQuickEdit} onClose={()=>{stopSpeech();setQuiz(null);}}/>:!started?<section className="panel review-start"><div className="round-icon"><Layers3 size={30}/></div><h2>选择练习方式</h2><div className="daily-review-controls"><label>每日背诵方式 <select value={dailyMode} onChange={e=>setDailyMode(e.target.value==='cards'?'cards':'quiz')}><option value="quiz">计时快测</option><option value="cards">普通闪卡</option></select></label><button className="primary" disabled={!dailyQueue.length} onClick={startDaily}>开始今日背诵 <ArrowRight size={18}/></button></div><p>自由练习可选 {reviewEligible.length} 词 · 每轮最多 {snapshot.settings.daily_limit} 词</p>
+    {!quiz&&cardSync.status&&<div className="round-sync-bar"><span role="status">{cardSync.status}</span>{cardSync.retry&&<button className="secondary" onClick={cardSync.retry}>立即同步</button>}</div>}
+    {quiz?<TimedQuiz questions={quiz} settings={snapshot.settings} record={recordQuiz} onEdit={setQuickEdit} onClose={()=>{stopSpeech();setQuiz(null);}}/>:activeRound&&(!started||localRoundMissing)?<section className="panel review-start">
+      <h2>继续上次复习</h2><p>已评分 {completed.size} / {sessionTotal} 词 · 下一张是第 {resumeCursor(activeRound)+1} 张</p>
+      {localRoundMissing&&<p>请先导入本轮缺少的词汇。</p>}
+      <div className="review-mode-buttons"><button className="primary" disabled={busy||localRoundMissing||cardSync.blocking} onClick={resumeRound}>继续本轮 <ArrowRight size={18}/></button>
+      <button className="secondary" disabled={busy||cardSync.blocking} onClick={endRound}>结束本轮</button></div>
+    </section>:!started?<section className="panel review-start"><div className="round-icon"><Layers3 size={30}/></div><h2>选择练习方式</h2><div className="daily-review-controls"><label>每日背诵方式 <select value={dailyMode} onChange={e=>setDailyMode(e.target.value==='cards'?'cards':'quiz')}><option value="quiz">计时快测</option><option value="cards">普通闪卡</option></select></label><button className="primary" disabled={!dailyQueue.length||cardSync.blocking} onClick={startDaily}>开始今日背诵 <ArrowRight size={18}/></button></div><p>自由练习可选 {reviewEligible.length} 词 · 每轮最多 {snapshot.settings.daily_limit} 词</p>
       <ListDial label="学习范围" lists={lists} unavailableLabel="未入库" value={list} onChange={setList} shortcuts={[{value:'all',label:'所有 List'}]}/>
-      <div className="review-mode-buttons"><button className="secondary" disabled={!reviewEligible.length||words.length<4} onClick={beginQuiz}>开始计时快测 <ArrowRight size={17}/></button><button className="secondary" disabled={!reviewEligible.length} onClick={()=>startCards(reviewEligible)}>开始复习</button></div><p className="fine-print">快测自动判定。不到 5 秒答对算快速认出，10 秒未答算超时。</p>{!words.length&&<button className="text-button" onClick={openStarter}>先核对并导入词库</button>}{words.length>0&&!reviewEligible.length&&(list==='all'||lists.includes(+list))&&<p className="muted">当前范围没有到期词，下一次到期后会重新出现。</p>}</section>:!current?<section className="panel review-start"><div className="round-icon"><CheckCheck size={32}/></div><h2>这一轮，完成了。</h2><p>本轮复习 {sessionTotal} 词，所有评分已存到本地。</p><p className="muted">遗忘词 10 分钟后重新到期；“已掌握”需要连续多次记住。</p><button className="primary" onClick={()=>setStarted(false)}>查看下一轮 <ArrowRight size={16}/></button></section>:<div className="study-workspace"><div className="study-top"><button className="study-exit" disabled={busy} onClick={()=>{setStarted(false);setFlipped(false);stopSpeech();}}><ArrowLeft size={18}/> 结束本轮</button><span>第 <strong>{cursor+1}</strong> / {sessionTotal}</span></div><div className="study-progress"><i style={{width:(completed.size/sessionTotal*100)+'%'}}/></div>
-     <RecallCard key={current.id} word={current} flipped={flipped} onFlip={()=>setFlipped(f=>!f)} onEditMnemonic={()=>setQuickEdit(current)} settings={snapshot.settings}/>
-     <div className="study-actions"><div className="card-navigation"><button className="secondary" aria-label="上一个单词" disabled={busy||cursor===0} onClick={()=>moveCard(-1)}><ArrowLeft size={20}/> 上一个</button><span>{completed.has(current.id)?'本轮已评分':'切换不计评分'}</span><button className="secondary" aria-label="下一个单词" disabled={busy||cursor===session.length-1} onClick={()=>moveCard(1)}>下一个 <ArrowRight size={20}/></button></div><div className="rating-area" aria-live="polite">{flipped?<div className="rating-buttons"><button disabled={busy||completed.has(current.id)} className="again" onClick={()=>grade('again')}><span><b>1</b> 忘记了</span><small>10 分钟后</small></button><button disabled={busy||completed.has(current.id)} className="hard" onClick={()=>grade('hard')}><span><b>2</b> 模糊</span><small>缩短间隔</small></button><button disabled={busy||completed.has(current.id)} className="good" onClick={()=>grade('good')}><span><b>3</b> 记住了</span><small>延长间隔</small></button></div>:<button className="primary reveal" onClick={()=>setFlipped(true)}>查看答案 <FlipHorizontal2 size={20}/></button>}</div></div></div>}
+      <div className="review-mode-buttons"><button className="secondary" disabled={!reviewEligible.length||words.length<4} onClick={beginQuiz}>开始计时快测 <ArrowRight size={17}/></button><button className="secondary" disabled={busy||cardSync.blocking||!reviewEligible.length} onClick={()=>startCards(reviewEligible)}>开始复习</button></div><p className="fine-print">快测自动判定。不到 5 秒答对算快速认出，10 秒未答算超时。</p>{!words.length&&<button className="text-button" onClick={openStarter}>先核对并导入词库</button>}{words.length>0&&!reviewEligible.length&&(list==='all'||lists.includes(+list))&&<p className="muted">当前范围没有到期词，下一次到期后会重新出现。</p>}</section>:!current?<section className="panel review-start"><div className="round-icon"><CheckCheck size={32}/></div><h2>这一轮，完成了。</h2><p>本轮复习 {sessionTotal} 词，所有评分已存到本地。</p><p className="muted">遗忘词 10 分钟后重新到期；“已掌握”需要连续多次记住。</p><button className="primary" onClick={pauseRound}>查看下一轮 <ArrowRight size={16}/></button></section>:<div className="study-workspace"><div className="study-top"><div className="round-exit-actions"><button className="study-exit" disabled={busy} onClick={pauseRound}><ArrowLeft size={18}/> 暂停本轮</button><button className="study-exit" disabled={busy} onClick={endRound}>结束本轮</button></div><span>第 <strong>{cursor+1}</strong> / {sessionTotal}</span></div><div className="study-progress"><i style={{width:(completed.size/sessionTotal*100)+'%'}}/></div>
+     <RecallCard key={current.id} word={current} flipped={flipped} onFlip={toggleCard} onEditMnemonic={()=>setQuickEdit(current)} settings={snapshot.settings}/>
+     <div className="study-actions"><div className="card-navigation"><button className="secondary" aria-label="上一个单词" disabled={busy||cursor===0} onClick={()=>moveCard(-1)}><ArrowLeft size={20}/> 上一个</button><span>{completed.has(current.id)?'本轮已评分':'切换不计评分'}</span><button className="secondary" aria-label="下一个单词" disabled={busy||cursor===session.length-1} onClick={()=>moveCard(1)}>下一个 <ArrowRight size={20}/></button></div><div className="rating-area" aria-live="polite">{flipped?<div className="rating-buttons"><button disabled={busy||completed.has(current.id)} className="again" onClick={()=>grade('again')}><span><b>1</b> 忘记了</span><small>10 分钟后</small></button><button disabled={busy||completed.has(current.id)} className="hard" onClick={()=>grade('hard')}><span><b>2</b> 模糊</span><small>缩短间隔</small></button><button disabled={busy||completed.has(current.id)} className="good" onClick={()=>grade('good')}><span><b>3</b> 记住了</span><small>延长间隔</small></button></div>:<button className="primary reveal" disabled={busy} onClick={toggleCard}>查看答案 <FlipHorizontal2 size={20}/></button>}</div></div></div>}
 
    </>}
    {page==='library'&&<><div className="library-page-heading"><PageTitle eyebrow="YOUR PERSONAL WORD COLLECTION" title="我的词库" description={`共 ${words.length} 词 · ${lists.length} 个 List`} action={<button className="primary" onClick={openStarter}><Plus size={17}/> 添加词汇</button>}/></div>
@@ -182,7 +233,7 @@ export default function App() {
          onChange={scope=>{if(scope!==importList){setImportList(scope);setAccepted(false);}}}/>
      </div>
      <div className="preview-toolbar"><Badge>{importWords.length} 词 · {duplicates} 词将合并</Badge><span>○ {importWords.filter(w=>initialMark(w)==='○').length} · △ {importWords.filter(w=>initialMark(w)==='△').length}{importWords.some(w=>initialMark(w)==='练')&&` · 练 ${importWords.filter(w=>initialMark(w)==='练').length}`}</span></div><div className="callout"><FileCheck2 size={18}/><p>{content.reviewNotice}</p></div><SourceReferences lists={[...new Set(importWords.flatMap(w=>w.list_ids))]}/><div className="table-scroll preview-table"><table><thead><tr><th>单词</th><th>List / 标记</th><th>核心义候选</th><th>核对备注</th></tr></thead><tbody>{importWords.map(w=><tr key={w.id}><td><strong>{w.word}</strong></td><td>{w.list_ids.join(', ')} · {initialMark(w)}</td><td>{w.meaning.join('；')}</td><td className="muted">{w.notes||'—'}</td></tr>)}</tbody></table></div><label className="confirm-check"><input type="checkbox" disabled={!importWords.length} checked={accepted} onChange={e=>setAccepted(e.target.checked)}/>{content.confirmationLabel}</label><div className="action-row"><button className="primary" disabled={busy||!accepted||!importWords.length} onClick={doImport}><Check size={17}/> 确认导入 {importWords.length} 词</button><button className="secondary" onClick={()=>setImportData(null)}>取消</button></div></section>}
-    {restoreData&&<section className="panel import-preview"><h3>恢复完整备份</h3><p>{importName} · 备份时间 {new Date(restoreData.exported_at).toLocaleString('zh-CN')}</p><div className="restore-summary"><Badge>{restoreData.words.length} 词汇</Badge><Badge>{restoreData.reviews.length} 条复习历史</Badge><Badge>{restoreData.overrides.length} 条个人修改</Badge></div><div className="callout"><ShieldCheck/><p>恢复会替换此设备的当前词库、学习记录和设置。执行时会先自动下载当前完整备份，请保存该文件。</p></div><label className="confirm-check"><input type="checkbox" checked={accepted} onChange={e=>setAccepted(e.target.checked)}/>我确认用这份备份替换当前数据。</label><div className="action-row"><button className="primary" disabled={busy||!accepted} onClick={()=>run(async()=>{download(`lexicon-before-restore-${Date.now()}.json`,JSON.stringify(await repo.backup(),null,2));await repo.restore(restoreData);setRestoreData(null);setSession([]);setStarted(false);},'备份恢复完成，词库、复习历史和个人修改已恢复。')}>备份当前数据并恢复</button><button className="secondary" onClick={()=>setRestoreData(null)}>取消</button></div></section>}
+    {restoreData&&<section className="panel import-preview"><h3>恢复完整备份</h3><p>{importName} · 备份时间 {new Date(restoreData.exported_at).toLocaleString('zh-CN')}</p><div className="restore-summary"><Badge>{restoreData.words.length} 词汇</Badge><Badge>{restoreData.reviews.length} 条复习历史</Badge><Badge>{restoreData.overrides.length} 条个人修改</Badge></div><div className="callout"><ShieldCheck/><p>恢复会替换此设备的当前词库、学习记录和设置。执行时会先自动下载当前完整备份，请保存该文件。</p></div><label className="confirm-check"><input type="checkbox" checked={accepted} onChange={e=>setAccepted(e.target.checked)}/>我确认用这份备份替换当前数据。</label><div className="action-row"><button className="primary" disabled={busy||!accepted} onClick={()=>run(async()=>{download(`lexicon-before-restore-${Date.now()}.json`,JSON.stringify(await repo.backup(),null,2));await repo.restore(restoreData);setRestoreData(null);pauseRound();},'备份恢复完成，词库、复习历史和个人修改已恢复。')}>备份当前数据并恢复</button><button className="secondary" onClick={()=>setRestoreData(null)}>取消</button></div></section>}
     <section className="panel backup-panel"><div className="section-title"><div><h3>给积累留一份备份</h3><p>换设备、换浏览器时，用完整 JSON 迁移。</p></div><ShieldCheck size={23}/></div><div className="backup-actions"><button onClick={exportBackup} disabled={busy}><Download/><strong>完整 JSON 备份</strong><span>词库 + 个人修改 + 全部复习历史 + 设置</span><ArrowDownToLine size={17}/></button><button onClick={()=>download(`lexicon-vocabulary-${today}.csv`,csv(words),'text/csv;charset=utf-8')}><BookOpen/><strong>CSV 词库</strong><span>方便查阅、整理，不包含学习历史</span><ArrowDownToLine size={17}/></button><button onClick={()=>download(`lexicon-vocabulary-${today}.json`,JSON.stringify({format:'ielts-lexicon-vocabulary',schema_version:1,words},null,2))}><Database/><strong>JSON 词库</strong><span>含当前个人记忆法，可增量合并</span><ArrowDownToLine size={17}/></button></div></section><div className="workflow-note"><h3>下一批词汇怎么来？</h3><p>将笔记整理为 Markdown → 核对待审核词条 → 核对原图与内容 → 运行 <code>npm run build:data</code> → 在这里导入 JSON。日常背词无需 OCR、API 或云数据库。</p></div>
    </>}
    {page==='settings'&&<><PageTitle eyebrow="A LEARNING SPACE THAT FITS YOU" title="用你喜欢的方式，记得更久。" description="显示偏好只影响呈现；个人记忆内容在词库中逐词编辑。"/><section className="panel settings-panel"><h3>页面与闪卡显示</h3><label className="setting-row"><div><strong>全局字号</strong><p>适用于首页、复习、导航和设置等页面。</p></div><select aria-label="全局字号" value={snapshot.settings.text_size??'standard'} disabled={busy} onChange={e=>{const text_size=e.target.value as Settings['text_size'];void run(()=>repo.saveSettings({...snapshot.settings,text_size}));}}><option value="standard">标准</option><option value="large">大</option><option value="extra-large">特大</option></select></label>{([['phonetic','显示音标','仅在词条已提供音标时显示。'],['mnemonics','默认显示记忆方法','背面优先展示首选记忆线索。']] as const).map(([key,label,note])=><label className="setting-row" key={key}><div><strong>{label}</strong><p>{note}</p></div><input type="checkbox" checked={snapshot.settings[key]} disabled={busy} onChange={e=>{const value=e.target.checked;void run(()=>repo.saveSettings({...snapshot.settings,[key]:value}));}}/></label>)}<label className="setting-row"><div><strong>每轮复习上限</strong><p>建议少量多次；未完成的词会留在到期队列中。</p></div><select aria-label="每轮复习上限" value={snapshot.settings.daily_limit} disabled={busy} onChange={e=>{const value=+e.target.value;void run(()=>repo.saveSettings({...snapshot.settings,daily_limit:value}));}}>{[10,20,30,50,100,200,500].map(n=><option key={n} value={n}>{n} 词</option>)}</select></label><h3 className="setting-subhead">单词发音</h3><p>点击音标或喇叭听英式英语。优先使用设备本地 English (UK) 语音；没有音标的词也可点“听英式发音”。</p><p className="muted">离线朗读需要系统已安装英国英语语音。设备只提供网络语音时，断网会提示；词卡和评分仍可离线使用。切换词汇会停止上一词的朗读。</p><h3 className="setting-subhead">本地与离线</h3><p>{offlineReady?'离线缓存已就绪，可断网复习。':import.meta.env.DEV?'开发模式不注册离线缓存。使用 npm run build 后 npm run preview 验证离线。':'离线缓存尚未就绪，请联网打开并等待。'}</p><p className="muted">首次安装需要联网或能连接本地服务器。桌面使用 HTTPS 或 localhost；iPad 通过 HTTPS 访问后，在 Safari 中“添加到主屏幕”。普通局域网 HTTP 不支持离线安装。</p><button className="secondary" disabled={busy} onClick={()=>run(async()=>{const granted=await navigator.storage?.persist?.();setToast(granted?'已获得持久存储许可':'浏览器未授予持久存储，请定期导出完整备份。');})}><ShieldCheck size={16}/> 请求持久存储</button><p className="fine-print">数据属于当前浏览器与站点地址。清理站点数据、无痕模式或存储回收可能移除记录；请定期备份。可在本页开启复习进度同步。</p><h3 className="setting-subhead">每日背诵</h3><p>优先练到期词，之后每天最多安排 {DAILY_NEW_LIMIT} 个新词。快测正误、用时和两次练习的间隔都会影响下一次到期时间。忘记的词 10 分钟后再练。</p></section></>}

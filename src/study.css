@@ -88,6 +88,18 @@
   .app-shell .sidebar nav button { font-size: var(--ui-caption); padding-inline: 2px; }
   .app-shell .sidebar nav button span { font-size: inherit; }
 }
+.round-sync-bar {
+  max-width: 780px;
+  margin: 0 auto 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  font-size: var(--ui-caption);
+}
+.round-exit-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.round-sync-bar .secondary, .round-exit-actions .study-exit { min-height: 44px; }
 @media (max-width: 560px) {
   .daily-heading { align-items: stretch; flex-direction: column; }
   .daily-metrics { gap: 6px; }

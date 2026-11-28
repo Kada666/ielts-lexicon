@@ -1,6 +1,7 @@
 import { openDB, type DBSchema } from 'idb';
 import { defaults, type Backup, type Grade, type Override, type Progress, type Review, type ReviewEvent, type Settings, type Snapshot, type TimedAttempt, type Word } from '../types';
 import { ALGORITHM, freshProgress, replayReviews, schedule, upgradeProgress } from '../review/scheduler';
+import { compareCardRounds, parseCardRound, scoreCardRound, type CardRound } from '../review/cardRound';
 import { mergeNotebookOverride, mergeWords, notebookChanges, parseBackup, parseSyncEvent, validateWords } from '../utils/validation';
 import { correctContinuationOrigins } from '../utils/originCorrections';
 import { importRefId, parseImportRef, type ImportRef } from '../sync/imports';
@@ -10,7 +11,7 @@ export const DATABASE_NAME = edition.database_name;
 interface Schema extends DBSchema {
   words: { key: string; value: Word }; progress: { key: string; value: Progress };
   reviews: { key: string; value: Review }; overrides: { key: string; value: Override };
-  meta: { key: string; value: Settings | string };
+  meta: { key: string; value: Settings | string | CardRound };
 }
 export function connect(name = DATABASE_NAME) {
   // Version 3 prevents older open clients from writing the previous scheduling rules.
@@ -41,7 +42,7 @@ export class Repository {
   constructor(public name = DATABASE_NAME) {}
   async snapshot(): Promise<Snapshot> {
     const db = await connect(this.name); const tx = db.transaction(['words','progress','reviews','overrides','meta'], 'readonly');
-    const [words,progress,reviews,overrides,settings] = await Promise.all([tx.objectStore('words').getAll(),tx.objectStore('progress').getAll(),tx.objectStore('reviews').getAll(),tx.objectStore('overrides').getAll(),tx.objectStore('meta').get('settings')]);
+    const [words,progress,reviews,overrides,settings,storedRound] = await Promise.all([tx.objectStore('words').getAll(),tx.objectStore('progress').getAll(),tx.objectStore('reviews').getAll(),tx.objectStore('overrides').getAll(),tx.objectStore('meta').get('settings'),tx.objectStore('meta').get('card-round')]);
     await tx.done;
     const misclassified = words.filter(word => correctContinuationOrigins(word) !== word);
     if (misclassified.length) {
@@ -73,7 +74,7 @@ export class Repository {
       return this.snapshot();
     }
     db.close();
-    return { words, progress, reviews, overrides, settings: { ...defaults, ...(typeof settings === 'object' ? settings : {}) } };
+    return { words, progress, reviews, overrides, settings: { ...defaults, ...(typeof settings === 'object' ? settings : {}) }, card_round: parseCardRound(storedRound) ?? undefined };
   }
   async importWords(words: Word[]) {
     validateWords(words); const db = await connect(this.name); const tx = db.transaction(['words','progress','overrides'], 'readwrite');
@@ -111,16 +112,26 @@ export class Repository {
       db.close();
     }
   }
-  async grade(wordId: string, grade: Grade, now = Date.now(), attempt?: TimedAttempt) {
+  async grade(wordId: string, grade: Grade, now = Date.now(), attempt?: TimedAttempt, round?: CardRound) {
     const db = await connect(this.name);
     try {
-      const tx = db.transaction(['words','progress','reviews'], 'readwrite');
+      const tx = db.transaction(['words','progress','reviews','meta'], 'readwrite');
       const word = await tx.objectStore('words').get(wordId);
       if (!word) { await tx.done; throw new Error('单词不存在，请刷新后重试'); }
       const progressStore = tx.objectStore('progress');
       const reviewStore = tx.objectStore('reviews');
       const before = await progressStore.get(wordId) ?? freshProgress(word);
       const event = { id: crypto.randomUUID(), word_id: wordId, at: now, grade, initial_level: word.initial_level, ...(attempt ? { attempt } : {}) };
+      if (round) {
+        const meta = tx.objectStore('meta');
+        const stored = parseCardRound(await meta.get('card-round'));
+        if (!stored || stored.change_id !== round.change_id || stored.status !== 'active'
+          || stored.word_ids[stored.cursor] !== wordId || Object.hasOwn(stored.scores, wordId)) {
+          await tx.done;
+          throw new Error('本轮进度已更新，请在当前卡片重新作答。');
+        }
+        await meta.put(scoreCardRound(stored, wordId, event.id), 'card-round');
+      }
       if (before.last_review !== null && (before.last_review >= now || before.algorithm !== ALGORITHM)) {
         const history = (await reviewStore.getAll()).filter(review => review.word_id === wordId);
         const replayed = replayReviews(word, [...history, event]);
@@ -135,6 +146,42 @@ export class Repository {
       await reviewStore.put({ ...event, before, after });
       await progressStore.put(after);
       await tx.done;
+    } finally { db.close(); }
+  }
+  async saveCardRound(round: CardRound, expected?: CardRound) {
+    const db = await connect(this.name);
+    try {
+      if (!parseCardRound(round)) throw new Error('本轮复习进度无效。');
+      const tx = db.transaction('meta', 'readwrite');
+      const local = parseCardRound(await tx.store.get('card-round'));
+      const matches = local?.change_id === expected?.change_id;
+      if (matches) await tx.store.put(round, 'card-round');
+      await tx.done;
+      if (!matches) throw new Error('本轮进度已更新，请重试。');
+    } finally { db.close(); }
+  }
+  async receiveCardRound(owner: string, round: CardRound) {
+    const db = await connect(this.name);
+    try {
+      const tx = db.transaction(['meta', 'reviews', 'words'], 'readwrite');
+      const meta = tx.objectStore('meta');
+      const local = parseCardRound(await meta.get('card-round'));
+      if (await meta.get('sync-owner') !== owner || (local && compareCardRounds(round, local) <= 0)) {
+        await tx.done;
+        return false;
+      }
+      if (round.status === 'active') {
+        const ratings = await Promise.all(Object.entries(round.scores).map(async ([id, event]) =>
+          (await tx.objectStore('reviews').get(event))?.word_id === id));
+        const words = await Promise.all(round.word_ids.map(id => tx.objectStore('words').getKey(id)));
+        if (ratings.includes(false) || words.includes(undefined)) {
+          await tx.done;
+          return false;
+        }
+      }
+      await meta.put(round, 'card-round');
+      await tx.done;
+      return true;
     } finally { db.close(); }
   }
   async claimSyncOwner(owner: string) {
@@ -285,7 +332,10 @@ export class Repository {
     } finally {db.close();}
   }
   async saveSettings(value: Settings) { const db = await connect(this.name); await db.put('meta',value,'settings'); db.close(); }
-  async backup(): Promise<Backup> { return {format:'ielts-lexicon-backup',schema_version:2,exported_at:new Date().toISOString(),...await this.snapshot()}; }
+  async backup(): Promise<Backup> {
+    const { words, progress, reviews, overrides, settings } = await this.snapshot();
+    return {format:'ielts-lexicon-backup',schema_version:2,exported_at:new Date().toISOString(),words,progress,reviews,overrides,settings};
+  }
   async restore(input: unknown) {
     const backup = parseBackup(input); // 任何验证失败均发生在事务之前。
     const db = await connect(this.name); const tx = db.transaction(['words','progress','reviews','overrides','meta'],'readwrite');
@@ -294,6 +344,7 @@ export class Repository {
     for (const p of backup.progress) await tx.objectStore('progress').put(p);
     for (const r of backup.reviews) await tx.objectStore('reviews').put(r);
     for (const o of backup.overrides) await tx.objectStore('overrides').put(o);
+    await tx.objectStore('meta').delete('card-round');
     await tx.objectStore('meta').put(backup.settings,'settings'); await tx.done; db.close();
   }
 }

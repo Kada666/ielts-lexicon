@@ -65,5 +65,22 @@ service cloud.firestore {
           || (request.resource.data.at == resource.data.at
             && request.resource.data.edit_id > resource.data.edit_id));
     }
+    function validCardRound(data) {
+      return data.keys().hasOnly(['id','started_at','updated_at','change_id','word_ids','cursor','scores','status'])
+        && data.id is string && data.id.matches('^[a-f0-9-]{36}$')
+        && data.change_id is string && data.change_id.matches('^[a-f0-9-]{36}$')
+        && data.started_at is int && data.started_at >= 0
+        && data.updated_at is int && data.updated_at >= data.started_at && data.updated_at <= 253402300799999
+        && data.word_ids is list && data.word_ids.size() >= 1 && data.word_ids.size() <= 500
+        && data.cursor is int && data.cursor >= 0 && data.cursor < data.word_ids.size()
+        && data.scores is map && data.scores.keys().hasOnly(data.word_ids)
+        && data.status in ['active','finished','ended']
+        && (data.status != 'active' || data.scores.size() < data.word_ids.size())
+        && (data.status != 'finished' || data.scores.size() == data.word_ids.size());
+    }
+    match /users/{uid}/study/flashcards {
+      allow read: if own(uid);
+      allow create, update: if own(uid) && validCardRound(request.resource.data);
+    }
   }
 }

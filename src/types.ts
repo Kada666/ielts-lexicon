@@ -1,3 +1,5 @@
+import type { CardRound } from './review/cardRound';
+
 export type Level = 'unknown' | 'uncertain';
 export type Status = 'needs_review' | 'reviewed';
 export type MnemonicType = 'etymology' | 'morphology' | 'phonetic' | 'onomatopoeia' | 'association' | 'word_family';
@@ -27,8 +29,8 @@ export interface Review extends ReviewEvent { before: Progress; after: Progress 
 export interface MnemonicEdit { at: number; id: string }
 export interface Override { word_id: string; meaning: string[]; example: string; example_zh: string; collocations: string[]; mnemonics: Mnemonic[]; updated_at: number; mnemonic_edit?: MnemonicEdit; mnemonics_only?: boolean }
 export interface Settings { phonetic: boolean; mnemonics: boolean; example: boolean; daily_limit: number; text_size?: 'standard' | 'large' | 'extra-large' }
-export interface Snapshot { words: Word[]; progress: Progress[]; reviews: Review[]; overrides: Override[]; settings: Settings }
-export interface Backup extends Snapshot { format: 'ielts-lexicon-backup'; schema_version: 2; exported_at: string }
+export interface Snapshot { words: Word[]; progress: Progress[]; reviews: Review[]; overrides: Override[]; settings: Settings; card_round?: CardRound }
+export interface Backup extends Omit<Snapshot, 'card_round'> { format: 'ielts-lexicon-backup'; schema_version: 2; exported_at: string }
 export const defaults: Settings = { phonetic: true, mnemonics: true, example: true, daily_limit: 20 };
 export function initialMark(word: Word) {
   if (word.initial_level === 'unknown') return '○';

@@ -58,11 +58,14 @@ test('触屏前后切换不评分、收起、大按钮、长按编辑持久化�
  await expect(page.locator('.collocations')).toHaveCount(0);await expect(page.locator('blockquote')).toHaveCount(0);
  for(const name of ['上一个单词','下一个单词','收起答案']){const button=page.getByRole('button',{name,exact:true}).first();const box=await button.boundingBox();expect(box!.height).toBeGreaterThanOrEqual(44);}
  await page.screenshot({path:info.outputPath('mobile-study-back-390.png'),fullPage:false});
- const cue=page.locator('.quick-memory'),text=cue.locator(':scope > p');await text.scrollIntoViewIfNeeded();const box=await text.boundingBox();const x=box!.x+10,y=box!.y+10;
+ const cue=page.locator('.quick-memory'),text=cue.locator(':scope > p');
+ // Center the target so the bottom navigation cannot intercept raw touch coordinates.
+ await text.evaluate(element=>element.scrollIntoView({block:'center',behavior:'instant'}));
+ const box=await text.boundingBox();const x=box!.x+10,y=box!.y+10;
  const cdp=await context.newCDPSession(page);
  // 滚动位移必须取消长按，避免快速浏览时误弹编辑器。
  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:y-30}]});await page.waitForTimeout(650);await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await expect(page.getByRole('dialog')).toHaveCount(0);
- await text.scrollIntoViewIfNeeded();const held=await text.boundingBox();
+ await text.evaluate(element=>element.scrollIntoView({block:'center',behavior:'instant'}));const held=await text.boundingBox();
  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:held!.x+10,y:held!.y+10}]});await page.waitForTimeout(650);await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
  await expect(page.getByRole('dialog',{name:'apace'})).toBeVisible();await page.getByRole('textbox',{name:'联想内容'}).fill('手机长按写下的新联想；前后切换后仍然保留。');await page.screenshot({path:info.outputPath('mobile-mnemonic-editor-390.png'),fullPage:false});await page.getByRole('button',{name:'保存联想'}).tap();
  await expect(cue).toContainText('手机长按写下的新联想');
