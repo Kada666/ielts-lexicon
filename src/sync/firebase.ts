@@ -1,11 +1,12 @@
 import { getApps, initializeApp, type FirebaseOptions } from 'firebase/app';
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, type User } from 'firebase/auth';
-import { collection, doc, initializeFirestore, onSnapshot, persistentLocalCache, persistentMultipleTabManager, runTransaction, writeBatch } from 'firebase/firestore';
+import { collection, doc, initializeFirestore, onSnapshot, persistentLocalCache, persistentMultipleTabManager, runTransaction, serverTimestamp, writeBatch } from 'firebase/firestore';
+import type { Repository } from '../db/database';
 import type { ReviewEvent } from '../types';
-import { parseSyncEvent } from '../utils/validation';
 import { importRefId, parseImportRef, type ImportRef } from './imports';
 import { compareMnemonicEdits, decodeMnemonicRecord, type MnemonicRecord } from './mnemonics';
 import { compareCardRounds, parseCardRound, type CardRound } from '../review/cardRound';
+import { supportsReviewHistoryCursor, watchCloudReviewHistory } from './cloudReviewHistory';
 
 let database: ReturnType<typeof initializeFirestore> | undefined;
 
@@ -45,15 +46,9 @@ export function createCloud(config: FirebaseOptions) {
     },{maxAttempts:2});
    }
   },
-  watchReviews:(uid:string,update:(events:ReviewEvent[])=>void,fail:(error:Error)=>void)=>
-   onSnapshot(reviews(uid),{includeMetadataChanges:true},snapshot=>{
-    if(snapshot.metadata.fromCache||snapshot.metadata.hasPendingWrites)return;
-    const events=snapshot.docs.flatMap(row=>{
-     const event=parseSyncEvent(row.data());
-     return event?.id===row.id?[event]:[];
-    });
-    update(events);
-   },fail),
+  supportsReviewHistoryCursor:(uid:string)=>supportsReviewHistoryCursor(db,uid),
+  watchReviews:(uid:string,update:(events:ReviewEvent[],incremental:boolean)=>void,fail:(error:unknown)=>void,repo:Repository,epoch:string|undefined)=>
+   watchCloudReviewHistory(db,reviews(uid),uid,repo,epoch,update,fail),
   watchCardRound:(uid:string,update:(value:CardRound|null)=>void,fail:(error:Error)=>void)=>
    onSnapshot(round(uid),{includeMetadataChanges:true},snapshot=>{
     if(!snapshot.metadata.fromCache&&!snapshot.metadata.hasPendingWrites)update(parseCardRound(snapshot.data()));
@@ -83,11 +78,13 @@ export function createCloud(config: FirebaseOptions) {
     await batch.commit();
    }
   },
-  async upload(uid:string,events:ReviewEvent[]){
+  async upload(uid:string,events:ReviewEvent[],incremental:boolean){
    for(let i=0;i<events.length;i+=200){
     if(auth.currentUser?.uid!==uid)throw new Error('同步账号已退出。');
     const batch=writeBatch(db);
-    for(const event of events.slice(i,i+200))batch.set(doc(reviews(uid),event.id),event);
+    for(const event of events.slice(i,i+200)) {
+     batch.set(doc(reviews(uid),event.id),incremental?{...event,received_at:serverTimestamp()}:event);
+    }
     await batch.commit();
    }
   }

@@ -22,7 +22,7 @@ service cloud.firestore {
         );
     }
     function validReview(data, reviewId) {
-      return data.keys().hasOnly(['id','word_id','at','grade','initial_level','attempt'])
+      return data.keys().hasOnly(['id','word_id','at','grade','initial_level','attempt','received_at'])
         && data.id == reviewId && reviewId.matches('^[A-Za-z0-9_-]{1,128}$')
         && data.word_id is string && data.word_id.size() <= 180
         && data.word_id.matches("^word_[a-z]+([_'-][a-z]+)*$")
@@ -33,8 +33,14 @@ service cloud.firestore {
     }
     match /users/{uid}/reviews/{reviewId} {
       allow read: if own(uid);
-      allow create: if own(uid) && validReview(request.resource.data, reviewId);
-      allow update: if own(uid) && request.resource.data == resource.data;
+      allow create: if own(uid) && validReview(request.resource.data, reviewId)
+        && request.resource.data.received_at == request.time;
+      allow update: if own(uid) && (request.resource.data == resource.data
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['received_at'])
+          && request.resource.data.received_at == request.time));
+    }
+    match /users/{uid}/sync_meta/review_history {
+      allow get: if own(uid);
     }
     match /users/{uid}/imports/{importId} {
       allow read: if own(uid);

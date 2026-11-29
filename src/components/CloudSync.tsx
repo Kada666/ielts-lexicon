@@ -23,7 +23,7 @@ type Cloud = ReturnType<typeof createCloud>;
 export default function CloudSync({repo,snapshot,bundled,online,visible,refresh,onCardSync}:{repo:Repository;snapshot:Snapshot;bundled:Word[];online:boolean;visible:boolean;refresh:()=>Promise<void>;onCardSync:(state:CardRoundSyncState)=>void}){
  const [cloud,setCloud]=useState<Cloud|null>(null);
  const [session,setSession]=useState<{user:User;linked:boolean;conflict:boolean}|null>(null);
- const [cloudSnapshot,setCloudSnapshot]=useState<{uid:string;events:ReviewEvent[]}|null>(null);
+ const [cloudSnapshot,setCloudSnapshot]=useState<{uid:string;events:ReviewEvent[];incremental:boolean}|null>(null);
  const [importSnapshot,setImportSnapshot]=useState<{uid:string;refs:ImportRef[]}|null>(null);
  const [error,setError]=useState('');
  const [importError,setImportError]=useState('');
@@ -73,6 +73,8 @@ export default function CloudSync({repo,snapshot,bundled,online,visible,refresh,
  const uid=session?.linked?session.user.uid:null;
  const mnemonicSync=useMnemonicSync({repo,cloud,uid,snapshot,online,retry,refresh});
  const remote=cloudSnapshot?.uid===uid?cloudSnapshot.events:null;
+ const incremental=cloudSnapshot?.uid===uid&&cloudSnapshot.incremental;
+ const reviewEpoch=snapshot.review_cloud_epoch;
  const cardRoundSync=useCardRoundSync({repo,cloud,uid,snapshot,reviewEvents:remote,online,retry,refresh});
  const remoteImports=importSnapshot?.uid===uid?importSnapshot.refs:null;
  const pendingImports=useMemo(()=>{
@@ -95,19 +97,26 @@ export default function CloudSync({repo,snapshot,bundled,online,visible,refresh,
  useEffect(()=>{
   setCloudSnapshot(null);
   setUploading(false);
+  if(uid)setError('');
   sent.current=new Set();
   reviewListenerFailed.current=false;
   if(!uid||!cloud)return;
   let active=true;
-  const stop=cloud.watchReviews(uid,events=>{if(active)setCloudSnapshot({uid,events});},cause=>{
+  const stop=cloud.watchReviews(uid,(events,incremental)=>{if(active)setCloudSnapshot({uid,events,incremental});},cause=>{
    if(!active)return;
    reviewListenerFailed.current=true;
    setError(firestoreCode(cause)==='resource-exhausted'
     ?'Firestore 读取额度已用尽或请求受限，评分已保存在本机。'
     :'无法读取云端进度，请检查网络或同步权限。');
-  });
+  },repo,reviewEpoch);
   return ()=>{active=false;stop();};
- },[cloud,uid,reviewReconnect]);
+ },[cloud,uid,reviewReconnect,repo,reviewEpoch]);
+ useEffect(()=>{
+  if(online&&reviewListenerFailed.current){
+   setError('');
+   setReviewReconnect(value=>value+1);
+  }
+ },[online]);
  useEffect(()=>{
   setImportSnapshot(null);
   setUploadingImports(false);
@@ -136,14 +145,14 @@ export default function CloudSync({repo,snapshot,bundled,online,visible,refresh,
     catch{if(active)setImportError('本机暂时无法合并云端词库。');}
    }
    if(active&&downloads.length&&!error){
-    try{changed=await repo.mergeReviewEvents(downloads,bundled,owner)||changed;}
+    try{changed=await repo.mergeReviewEvents(downloads,bundled,owner,reviewEpoch??null)||changed;}
     catch{if(active)setError('本机暂时无法合并云端进度。');}
    }
    if(changed)await refresh();
   }
   void merge(uid).catch(()=>{if(active)setError('本机数据已写入，刷新页面后可查看。');});
   return ()=>{active=false;};
- },[downloads,importDownloads,canDownloadImports,uid,repo,bundled,importCatalog,refresh,error]);
+ },[downloads,importDownloads,canDownloadImports,uid,repo,bundled,importCatalog,refresh,error,reviewEpoch]);
  useEffect(()=>{
   if(!remoteImports||!uid||!cloud||!online||uploadingImports||importError)return;
   const queue=sentImports.current;
@@ -169,7 +178,7 @@ export default function CloudSync({repo,snapshot,bundled,online,visible,refresh,
   if(!pending.length)return;
   for(const event of pending)queue.add(event.id);
   setUploading(true);
-  void cloud.upload(uid,pending).then(()=>{
+  void cloud.upload(uid,pending,incremental).then(()=>{
    if(sent.current===queue)setUploading(false);
   }).catch(cause=>{
    if(sent.current!==queue)return;
@@ -179,7 +188,7 @@ export default function CloudSync({repo,snapshot,bundled,online,visible,refresh,
     :'进度已保存在本机。云端上传失败，可重试。');
    setUploading(false);
   });
- },[remote,uid,cloud,online,uploads,uploading,error]);
+ },[remote,uid,cloud,online,uploads,uploading,error,incremental]);
  async function login(event:FormEvent<HTMLFormElement>){
   event.preventDefault();
   if(!cloud||action)return;
@@ -207,9 +216,14 @@ export default function CloudSync({repo,snapshot,bundled,online,visible,refresh,
   setError('');
   setImportError('');
   if(reviewListenerFailed.current)setReviewReconnect(value=>value+1);
+  else if(cloud&&uid&&remote&&!incremental){
+   void cloud.supportsReviewHistoryCursor(uid).then(enabled=>{
+    if(enabled)setReviewReconnect(value=>value+1);
+   }).catch(()=>{/* The existing listener stays active during a failed capability check. */});
+  }
   if(importListenerFailed.current)setImportsReconnect(value=>value+1);
   setRetry(value=>value+1);
- },[]);
+ },[cloud,uid,!!remote,incremental]);
  useEffect(()=>{
   onCardSync({status:cardRoundSync.status,blocking:cardRoundSync.blocking,
    retry:uid&&online&&cardRoundSync.canRetry&&!uploading?syncNow:undefined});
@@ -220,7 +234,7 @@ export default function CloudSync({repo,snapshot,bundled,online,visible,refresh,
  else if(uploading)status='正在上传进度…';
  else if(downloads.length)status='正在合并云端进度…';
  else if(uploads.length)status='等待云端确认…';
- else if(remote)status=`已同步 ${remote.length-missing.length} 条复习记录`;
+ else if(remote)status=`已同步 ${remote.length-missing.length} 条复习记录${incremental?' · 增量同步':''}`;
  let importStatus='等待连接云端…';
  if(!online)importStatus='离线 · 词库保存在本机';
  else if(importError)importStatus='词库同步未完成';

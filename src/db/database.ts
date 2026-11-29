@@ -6,13 +6,15 @@ import { mergeNotebookOverride, mergeWords, notebookChanges, parseBackup, parseS
 import { correctContinuationOrigins } from '../utils/originCorrections';
 import { importRefId, parseImportRef, type ImportRef } from '../sync/imports';
 import { compareMnemonicEdits, decodeMnemonicRecord, encodeMnemonics, localMnemonicRecord, type MnemonicRecord } from '../sync/mnemonics';
+import { laterReceipt, REVIEW_HISTORY_CURSOR, REVIEW_HISTORY_EPOCH, REVIEW_HISTORY_PREFIX, type CloudReviewRow, type ReviewHistoryCursor } from '../sync/reviewHistory';
 import edition from '../../edition.json';
 export const DATABASE_NAME = edition.database_name;
 interface Schema extends DBSchema {
   words: { key: string; value: Word }; progress: { key: string; value: Progress };
   reviews: { key: string; value: Review }; overrides: { key: string; value: Override };
-  meta: { key: string; value: Settings | string | CardRound };
+  meta: { key: string; value: Settings | string | CardRound | ReviewEvent | ReviewHistoryCursor };
 }
+const reviewCloudKeys = () => IDBKeyRange.bound(REVIEW_HISTORY_PREFIX, REVIEW_HISTORY_PREFIX + '\uffff');
 export function connect(name = DATABASE_NAME) {
   // Version 3 prevents older open clients from writing the previous scheduling rules.
   return openDB<Schema>(name, 3, { upgrade(db, old) {
@@ -42,7 +44,7 @@ export class Repository {
   constructor(public name = DATABASE_NAME) {}
   async snapshot(): Promise<Snapshot> {
     const db = await connect(this.name); const tx = db.transaction(['words','progress','reviews','overrides','meta'], 'readonly');
-    const [words,progress,reviews,overrides,settings,storedRound] = await Promise.all([tx.objectStore('words').getAll(),tx.objectStore('progress').getAll(),tx.objectStore('reviews').getAll(),tx.objectStore('overrides').getAll(),tx.objectStore('meta').get('settings'),tx.objectStore('meta').get('card-round')]);
+    const [words,progress,reviews,overrides,settings,storedRound,reviewCloudEpoch] = await Promise.all([tx.objectStore('words').getAll(),tx.objectStore('progress').getAll(),tx.objectStore('reviews').getAll(),tx.objectStore('overrides').getAll(),tx.objectStore('meta').get('settings'),tx.objectStore('meta').get('card-round'),tx.objectStore('meta').get(REVIEW_HISTORY_EPOCH)]);
     await tx.done;
     const misclassified = words.filter(word => correctContinuationOrigins(word) !== word);
     if (misclassified.length) {
@@ -74,7 +76,8 @@ export class Repository {
       return this.snapshot();
     }
     db.close();
-    return { words, progress, reviews, overrides, settings: { ...defaults, ...(typeof settings === 'object' ? settings : {}) }, card_round: parseCardRound(storedRound) ?? undefined };
+    return { words, progress, reviews, overrides, settings: { ...defaults, ...(typeof settings === 'object' ? settings : {}) },
+      card_round: parseCardRound(storedRound) ?? undefined, review_cloud_epoch: typeof reviewCloudEpoch === 'string' ? reviewCloudEpoch : undefined };
   }
   async importWords(words: Word[]) {
     validateWords(words); const db = await connect(this.name); const tx = db.transaction(['words','progress','overrides'], 'readwrite');
@@ -226,11 +229,50 @@ export class Repository {
       return changed;
     } finally {db.close();}
   }
-  async mergeReviewEvents(events: ReviewEvent[], bundled: Word[], owner?: string) {
+  async readCloudReviewHistory(owner: string, epoch: string | undefined) {
+    const db = await connect(this.name);
+    try {
+      const tx = db.transaction('meta', 'readonly');
+      if (await tx.store.get('sync-owner') !== owner || await tx.store.get(REVIEW_HISTORY_EPOCH) !== epoch) {
+        await tx.done;
+        return null;
+      }
+      const cursor = await tx.store.get(REVIEW_HISTORY_CURSOR) as ReviewHistoryCursor | undefined;
+      const values = await tx.store.getAll(reviewCloudKeys());
+      await tx.done;
+      const events = values.flatMap(value => {
+        const event = parseSyncEvent(value);
+        return event ? [event] : [];
+      });
+      return { cursor, events };
+    } finally { db.close(); }
+  }
+  async saveCloudReviewHistory(owner: string, epoch: string | undefined, rows: CloudReviewRow[]) {
+    const db = await connect(this.name);
+    try {
+      const tx = db.transaction('meta', 'readwrite');
+      if (await tx.store.get('sync-owner') !== owner || await tx.store.get(REVIEW_HISTORY_EPOCH) !== epoch) {
+        await tx.done;
+        return false;
+      }
+      const previous = await tx.store.get(REVIEW_HISTORY_CURSOR) as ReviewHistoryCursor | undefined;
+      let received = previous?.received;
+      for (const row of rows) {
+        await tx.store.put(row.event, REVIEW_HISTORY_PREFIX + row.event.id);
+        received = laterReceipt(received, row.received);
+      }
+      // A missing cursor record means bootstrapping is required. An empty object represents a completed legacy-only bootstrap.
+      await tx.store.put(received ? { received } : {}, REVIEW_HISTORY_CURSOR);
+      await tx.done;
+      return true;
+    } finally { db.close(); }
+  }
+  async mergeReviewEvents(events: ReviewEvent[], bundled: Word[], owner?: string, epoch?: string | null) {
     const db=await connect(this.name);
     try {
       const tx=db.transaction(['words','reviews','progress','meta'],'readwrite');
       if(owner!==undefined&&await tx.objectStore('meta').get('sync-owner')!==owner){await tx.done;return false;}
+      if(epoch!==undefined&&await tx.objectStore('meta').get(REVIEW_HISTORY_EPOCH)!==(epoch??undefined)){await tx.done;return false;}
       const wordStore=tx.objectStore('words'),reviewStore=tx.objectStore('reviews');
       const [localWords,localReviews]=await Promise.all([wordStore.getAll(),reviewStore.getAll()]);
       const words=new Map(localWords.map(word=>[word.id,word]));
@@ -345,6 +387,9 @@ export class Repository {
     for (const r of backup.reviews) await tx.objectStore('reviews').put(r);
     for (const o of backup.overrides) await tx.objectStore('overrides').put(o);
     await tx.objectStore('meta').delete('card-round');
+    await tx.objectStore('meta').delete(reviewCloudKeys());
+    await tx.objectStore('meta').delete(REVIEW_HISTORY_CURSOR);
+    await tx.objectStore('meta').put(crypto.randomUUID(),REVIEW_HISTORY_EPOCH);
     await tx.objectStore('meta').put(backup.settings,'settings'); await tx.done; db.close();
   }
 }

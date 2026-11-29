@@ -335,7 +335,9 @@ describe('IndexedDB 持久化与备份',()=>{
  });
  it('完整往返恢复保留全部内容；坏备份原子拒绝',async()=>{
   await repo.importWords(words.slice(0,49));await repo.grade(word.id,'hard',1234000);await repo.saveSettings({...defaults,example:false});const backup=await repo.backup();
-  await repo.importWords(words.slice(49));await repo.restore(backup);expect(await repo.snapshot()).toEqual({words:backup.words,progress:backup.progress,reviews:backup.reviews,overrides:backup.overrides,settings:backup.settings});
+  await repo.importWords(words.slice(49));await repo.restore(backup);
+  const restored=await repo.backup();
+  expect(restored).toEqual({...backup,exported_at:restored.exported_at});
   const bad=structuredClone(backup);bad.progress[0].due=NaN;await expect(repo.restore(bad)).rejects.toThrow();expect((await repo.backup()).reviews).toEqual(backup.reviews);
   expect(()=>parseBackup({...backup,schema_version:999})).toThrow();
   expect(()=>parseBackup({...backup,progress:[]})).toThrow();
