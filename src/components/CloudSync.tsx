@@ -8,6 +8,7 @@ import { parseSyncEvent } from '../utils/validation';
 import { bundledImports, importRefId, type ImportRef } from '../sync/imports';
 import { useMnemonicSync } from '../sync/useMnemonicSync';
 import { useCardRoundSync, type CardRoundSyncState } from '../sync/useCardRoundSync';
+import { firestoreCode } from '../sync/retry';
 
 function loadConfig():FirebaseOptions|null{
  try{
@@ -22,12 +23,16 @@ type Cloud = ReturnType<typeof createCloud>;
 export default function CloudSync({repo,snapshot,bundled,online,visible,refresh,onCardSync}:{repo:Repository;snapshot:Snapshot;bundled:Word[];online:boolean;visible:boolean;refresh:()=>Promise<void>;onCardSync:(state:CardRoundSyncState)=>void}){
  const [cloud,setCloud]=useState<Cloud|null>(null);
  const [session,setSession]=useState<{user:User;linked:boolean;conflict:boolean}|null>(null);
- const [cloudSnapshot,setCloudSnapshot]=useState<{uid:string;retry:number;events:ReviewEvent[]}|null>(null);
- const [importSnapshot,setImportSnapshot]=useState<{uid:string;retry:number;refs:ImportRef[]}|null>(null);
+ const [cloudSnapshot,setCloudSnapshot]=useState<{uid:string;events:ReviewEvent[]}|null>(null);
+ const [importSnapshot,setImportSnapshot]=useState<{uid:string;refs:ImportRef[]}|null>(null);
  const [error,setError]=useState('');
  const [importError,setImportError]=useState('');
  const [action,setAction]=useState(false);
  const [retry,setRetry]=useState(0);
+ const [reviewReconnect,setReviewReconnect]=useState(0);
+ const [importsReconnect,setImportsReconnect]=useState(0);
+ const reviewListenerFailed=useRef(false);
+ const importListenerFailed=useRef(false);
  const [uploading,setUploading]=useState(false);
  const [uploadingImports,setUploadingImports]=useState(false);
  const sent=useRef(new Set<string>());
@@ -67,9 +72,9 @@ export default function CloudSync({repo,snapshot,bundled,online,visible,refresh,
  },[repo]);
  const uid=session?.linked?session.user.uid:null;
  const mnemonicSync=useMnemonicSync({repo,cloud,uid,snapshot,online,retry,refresh});
- const remote=cloudSnapshot?.uid===uid&&cloudSnapshot.retry===retry?cloudSnapshot.events:null;
+ const remote=cloudSnapshot?.uid===uid?cloudSnapshot.events:null;
  const cardRoundSync=useCardRoundSync({repo,cloud,uid,snapshot,reviewEvents:remote,online,retry,refresh});
- const remoteImports=importSnapshot?.uid===uid&&importSnapshot.retry===retry?importSnapshot.refs:null;
+ const remoteImports=importSnapshot?.uid===uid?importSnapshot.refs:null;
  const pendingImports=useMemo(()=>{
   if(!remoteImports)return [];
   const ids=new Set(remoteImports.map(importRefId));
@@ -91,27 +96,35 @@ export default function CloudSync({repo,snapshot,bundled,online,visible,refresh,
   setCloudSnapshot(null);
   setUploading(false);
   sent.current=new Set();
+  reviewListenerFailed.current=false;
   if(!uid||!cloud)return;
   let active=true;
-  const stop=cloud.watchReviews(uid,events=>{if(active)setCloudSnapshot({uid,retry,events});},()=>{
-   if(active)setError('无法读取云端进度，请检查网络或同步权限。');
+  const stop=cloud.watchReviews(uid,events=>{if(active)setCloudSnapshot({uid,events});},cause=>{
+   if(!active)return;
+   reviewListenerFailed.current=true;
+   setError(firestoreCode(cause)==='resource-exhausted'
+    ?'Firestore 读取额度已用尽或请求受限，评分已保存在本机。'
+    :'无法读取云端进度，请检查网络或同步权限。');
   });
   return ()=>{active=false;stop();};
- },[cloud,uid,retry]);
+ },[cloud,uid,reviewReconnect]);
  useEffect(()=>{
   setImportSnapshot(null);
   setUploadingImports(false);
   setImportError('');
   sentImports.current=new Set();
+  importListenerFailed.current=false;
   if(!uid||!cloud)return;
   let active=true;
-  const stop=cloud.watchImports(uid,refs=>{if(active)setImportSnapshot({uid,retry,refs});},(cause)=>{
-   if(active)setImportError('code' in cause&&cause.code==='permission-denied'
+  const stop=cloud.watchImports(uid,refs=>{if(active)setImportSnapshot({uid,refs});},(cause)=>{
+   if(!active)return;
+   importListenerFailed.current=true;
+   setImportError(firestoreCode(cause)==='permission-denied'
     ?'云端尚未授权词库同步。站点管理员发布新版 Firebase 规则后，请重试。'
     :'无法读取云端词库，请检查网络后重试。');
   });
   return ()=>{active=false;stop();};
- },[cloud,uid,retry]);
+ },[cloud,uid,importsReconnect]);
  const canDownloadImports=!!importDownloads.length&&!importError;
  useEffect(()=>{
   if(!uid||(!canDownloadImports&&(!downloads.length||error)))return;
@@ -140,10 +153,12 @@ export default function CloudSync({repo,snapshot,bundled,online,visible,refresh,
   setUploadingImports(true);
   void cloud.uploadImports(uid,pending).then(()=>{
    if(sentImports.current===queue)setUploadingImports(false);
-  }).catch(()=>{
+  }).catch(cause=>{
    if(sentImports.current!==queue)return;
    for(const ref of pending)queue.delete(importRefId(ref));
-   setImportError('词库已保存在本机。云端上传失败，可重试。');
+   setImportError(firestoreCode(cause)==='resource-exhausted'
+    ?'Firestore 额度已用尽或请求受限，词库仍保存在本机。'
+    :'词库已保存在本机。云端上传失败，可重试。');
    setUploadingImports(false);
   });
  },[remoteImports,uid,cloud,online,pendingImports,uploadingImports,importError]);
@@ -156,10 +171,12 @@ export default function CloudSync({repo,snapshot,bundled,online,visible,refresh,
   setUploading(true);
   void cloud.upload(uid,pending).then(()=>{
    if(sent.current===queue)setUploading(false);
-  }).catch(()=>{
+  }).catch(cause=>{
    if(sent.current!==queue)return;
    for(const event of pending)queue.delete(event.id);
-   setError('进度已保存在本机。云端上传失败，可重试。');
+   setError(firestoreCode(cause)==='resource-exhausted'
+    ?'Firestore 额度已用尽或请求受限，评分仍保存在本机。'
+    :'进度已保存在本机。云端上传失败，可重试。');
    setUploading(false);
   });
  },[remote,uid,cloud,online,uploads,uploading,error]);
@@ -188,11 +205,15 @@ export default function CloudSync({repo,snapshot,bundled,online,visible,refresh,
  }
  const syncNow=useCallback(()=>{
   setError('');
+  setImportError('');
+  if(reviewListenerFailed.current)setReviewReconnect(value=>value+1);
+  if(importListenerFailed.current)setImportsReconnect(value=>value+1);
   setRetry(value=>value+1);
  },[]);
  useEffect(()=>{
-  onCardSync({status:cardRoundSync.status,blocking:cardRoundSync.blocking,retry:uid&&online?syncNow:undefined});
- },[onCardSync,cardRoundSync.status,cardRoundSync.blocking,uid,online,syncNow]);
+  onCardSync({status:cardRoundSync.status,blocking:cardRoundSync.blocking,
+   retry:uid&&online&&cardRoundSync.canRetry&&!uploading?syncNow:undefined});
+ },[onCardSync,cardRoundSync.status,cardRoundSync.blocking,cardRoundSync.canRetry,uid,online,syncNow,uploading]);
  let status='等待连接云端…';
  if(!online)status='离线 · 记录保存在本机';
  else if(error)status='同步未完成';
@@ -231,7 +252,7 @@ export default function CloudSync({repo,snapshot,bundled,online,visible,refresh,
       {mnemonicSync.enabled&&<p role="status">{mnemonicSync.status}</p>}
       {mnemonicSync.enabled&&mnemonicSync.missing>0&&<p>有 {mnemonicSync.missing} 个词的联想等待对应词条。内置词会随词库同步，自建词需先在本机导入。</p>}
       {mnemonicSync.enabled&&mnemonicSync.oversized>0&&<p>有 {mnemonicSync.oversized} 个词的联想无法上传，内容仍保存在本机，可导出备份。</p>}
-      <button className="primary" disabled={!online||uploading||uploadingImports||mnemonicSync.uploading} onClick={syncNow}>{error||importError||mnemonicSync.error||cardRoundSync.error?'重试同步':'立即同步'}</button>
+      <button className="primary" disabled={!online||uploading||uploadingImports||mnemonicSync.uploading||!cardRoundSync.canRetry} onClick={syncNow}>{error||importError||mnemonicSync.error||cardRoundSync.error?'重试同步':'立即同步'}</button>
      </>:
      <><p>此设备尚未启用同步。启用后会把已导入的内置词汇与复习历史合并到此账号。</p><button className="primary" disabled={action} onClick={()=>void link()}>同步本机进度</button></>}
     <button className="secondary" disabled={action} onClick={()=>void logout()}>退出登录</button>

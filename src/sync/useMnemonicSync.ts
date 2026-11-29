@@ -13,6 +13,9 @@ export function useMnemonicSync({repo,cloud,uid,snapshot,online,retry,refresh}:{
  const [remoteState,setRemote]=useState<{uid:string;retry:number;records:MnemonicRecord[]}|null>(null);
  const [error,setError]=useState('');
  const [uploading,setUploading]=useState(false);
+ const [watchVersion,setWatchVersion]=useState(0);
+ const listenerFailed=useRef(false);
+ const lastRetry=useRef(retry);
  const sent=useRef(new Set<string>());
  const enabled=!!uid&&enabledFor===uid;
  useEffect(()=>{
@@ -26,18 +29,27 @@ export function useMnemonicSync({repo,cloud,uid,snapshot,online,retry,refresh}:{
   setRemote(null);
   setError('');
   setUploading(false);
+  listenerFailed.current=false;
   const queue=new Set<string>();
   sent.current=queue;
   if(!uid||!cloud||!enabled||!online)return;
   let active=true;
-  const stop=cloud.watchMnemonics(uid,records=>{if(active)setRemote({uid,retry,records});},cause=>{
-   if(active)setError('code' in cause&&cause.code==='permission-denied'
+  const stop=cloud.watchMnemonics(uid,records=>{if(active)setRemote({uid,retry:watchVersion,records});},cause=>{
+   if(!active)return;
+   listenerFailed.current=true;
+   setError('code' in cause&&cause.code==='permission-denied'
     ?'云端尚未启用联想同步，请在新版 Firebase 规则发布后重试。'
     :'无法读取云端联想，请检查网络后重试。');
   });
   return ()=>{active=false;sent.current=new Set();stop();};
- },[cloud,uid,enabled,online,retry]);
- const remote=enabled&&online&&remoteState?.uid===uid&&remoteState.retry===retry?remoteState.records:null;
+ },[cloud,uid,enabled,online,watchVersion]);
+ useEffect(()=>{
+  if(lastRetry.current===retry)return;
+  lastRetry.current=retry;
+  setError('');
+  if(listenerFailed.current)setWatchVersion(value=>value+1);
+ },[retry]);
+ const remote=enabled&&online&&remoteState?.uid===uid&&remoteState.retry===watchVersion?remoteState.records:null;
  const plan=useMemo(()=>{
   const words=new Map(snapshot.words.map(word=>[word.id,word]));
   const local=new Map<string,MnemonicRecord>();
@@ -75,6 +87,7 @@ export function useMnemonicSync({repo,cloud,uid,snapshot,online,retry,refresh}:{
    if(sent.current===queue)setUploading(false);
   }).catch(()=>{
    if(sent.current!==queue)return;
+   for(const note of pending)queue.delete(key(note));
    setUploading(false);
    setError('联想已保存在本机，云端上传失败，可重试。');
   });

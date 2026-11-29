@@ -1,15 +1,18 @@
 import { getApps, initializeApp, type FirebaseOptions } from 'firebase/app';
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, type User } from 'firebase/auth';
-import { collection, doc, getFirestore, onSnapshot, runTransaction, writeBatch } from 'firebase/firestore';
+import { collection, doc, initializeFirestore, onSnapshot, persistentLocalCache, persistentMultipleTabManager, runTransaction, writeBatch } from 'firebase/firestore';
 import type { ReviewEvent } from '../types';
 import { parseSyncEvent } from '../utils/validation';
 import { importRefId, parseImportRef, type ImportRef } from './imports';
 import { compareMnemonicEdits, decodeMnemonicRecord, type MnemonicRecord } from './mnemonics';
 import { compareCardRounds, parseCardRound, type CardRound } from '../review/cardRound';
 
+let database: ReturnType<typeof initializeFirestore> | undefined;
+
 export function createCloud(config: FirebaseOptions) {
  const app=getApps().find(entry=>entry.name==='lexicon-sync')??initializeApp(config,'lexicon-sync');
- const auth=getAuth(app),db=getFirestore(app);
+ const auth=getAuth(app);
+ const db=database??=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
  const reviews=(uid:string)=>collection(db,'users',uid,'reviews');
  const imports=(uid:string)=>collection(db,'users',uid,'imports');
  const mnemonics=(uid:string)=>collection(db,'users',uid,'mnemonics');
@@ -27,9 +30,9 @@ export function createCloud(config: FirebaseOptions) {
     }));
    },fail),
   async uploadMnemonics(uid:string,notes:MnemonicRecord[],active:()=>boolean){
-   for(let offset=0;offset<notes.length;offset+=20){
+   for(let offset=0;offset<notes.length;offset+=5){
     if(!active()||auth.currentUser?.uid!==uid)return;
-    const group=notes.slice(offset,offset+20);
+    const group=notes.slice(offset,offset+5);
     await runTransaction(db,async tx=>{
      if(!active()||auth.currentUser?.uid!==uid)return;
      const rows=group.map(note=>({note,ref:doc(mnemonics(uid),note.word_id)}));
@@ -39,7 +42,7 @@ export function createCloud(config: FirebaseOptions) {
       const other=decodeMnemonicRecord(stored[index].data(),note.word_id)?.record;
       if(!other||compareMnemonicEdits(note,other)>0)tx.set(ref,note);
      });
-    });
+    },{maxAttempts:2});
    }
   },
   watchReviews:(uid:string,update:(events:ReviewEvent[])=>void,fail:(error:Error)=>void)=>
@@ -62,7 +65,7 @@ export function createCloud(config: FirebaseOptions) {
     const other=parseCardRound((await tx.get(ref)).data());
     if(auth.currentUser?.uid!==uid)throw new Error('同步账号已退出。');
     if(!other||compareCardRounds(value,other)>0)tx.set(ref,value);
-   });
+   },{maxAttempts:1});
   },
   watchImports:(uid:string,update:(refs:ImportRef[])=>void,fail:(error:Error)=>void)=>
    onSnapshot(imports(uid),{includeMetadataChanges:true},snapshot=>{

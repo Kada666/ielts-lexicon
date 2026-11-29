@@ -4,9 +4,19 @@ import candidates from '../../data/vocabulary.pending.json';
 import { Repository } from '../../src/db/database';
 import { compareCardRounds, newCardRound, parseCardRound, resumeCursor, updateCardRound } from '../../src/review/cardRound';
 import { parseSyncEvent, parseVocabulary } from '../../src/utils/validation';
+import { cardUploadDelay, firestoreCode, QUOTA_COOLDOWN_MS } from '../../src/sync/retry';
 
 const catalog = parseVocabulary(candidates).words.slice(0, 20);
 const wordIds = catalog.map(word => word.id);
+
+it('gives Firestore quota errors a long cooldown and bounds transient network retries', () => {
+  const quotaCode = firestoreCode({ code: 'firestore/resource-exhausted' });
+  expect(cardUploadDelay(quotaCode, 1)).toBe(QUOTA_COOLDOWN_MS);
+  expect(cardUploadDelay(quotaCode, 10)).toBe(QUOTA_COOLDOWN_MS);
+  expect(cardUploadDelay('unavailable', 1)).toBe(4000);
+  expect(cardUploadDelay('unavailable', 4)).toBeNull();
+  expect(cardUploadDelay('permission-denied', 1)).toBeNull();
+});
 
 it('hands off card 19 only once the 18 ratings and remaining vocabulary are available', async () => {
   const desktop = new Repository('round-desktop');
