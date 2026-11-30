@@ -224,10 +224,6 @@ export default function CloudSync({repo,snapshot,bundled,online,visible,refresh,
   if(importListenerFailed.current)setImportsReconnect(value=>value+1);
   setRetry(value=>value+1);
  },[cloud,uid,!!remote,incremental]);
- useEffect(()=>{
-  onCardSync({status:cardRoundSync.status,blocking:cardRoundSync.blocking,
-   retry:uid&&online&&cardRoundSync.canRetry&&!uploading?syncNow:undefined});
- },[onCardSync,cardRoundSync.status,cardRoundSync.blocking,cardRoundSync.canRetry,uid,online,syncNow,uploading]);
  let status='等待连接云端…';
  if(!online)status='离线 · 记录保存在本机';
  else if(error)status='同步未完成';
@@ -235,6 +231,14 @@ export default function CloudSync({repo,snapshot,bundled,online,visible,refresh,
  else if(downloads.length)status='正在合并云端进度…';
  else if(uploads.length)status='等待云端确认…';
  else if(remote)status=`已同步 ${remote.length-missing.length} 条复习记录${incremental?' · 增量同步':''}`;
+ const {phase:roundPhase,status:roundStatus,blocking}=cardRoundSync;
+ const reviewPending=!!uid&&(!remote||uploading||!!uploads.length||!!downloads.length);
+ const indicatorPhase=uid&&online&&error?'error':roundPhase==='synced'&&reviewPending?'syncing':roundPhase;
+ const indicatorDetail=uid&&online&&error?error:
+  indicatorPhase==='syncing'&&roundPhase==='synced'?status:roundStatus;
+ useEffect(()=>{
+  onCardSync({phase:indicatorPhase,status:indicatorDetail,blocking});
+ },[onCardSync,indicatorPhase,indicatorDetail,blocking]);
  let importStatus='等待连接云端…';
  if(!online)importStatus='离线 · 词库保存在本机';
  else if(importError)importStatus='词库同步未完成';

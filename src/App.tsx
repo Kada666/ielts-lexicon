@@ -31,6 +31,17 @@ const empty: Snapshot = {words:[],progress:[],reviews:[],overrides:[],settings:d
 const stateLabel = {new:'未学习',learning:'巩固中',review:'复习中',mastered:'已掌握'};
 const nav = [{id:'home',label:'学习概览',icon:LayoutDashboard},{id:'review',label:'闪卡复习',icon:Layers3},{id:'library',label:'我的词库',icon:BookOpen},{id:'import',label:'导入与备份',icon:Database},{id:'settings',label:'学习设置',icon:Settings2}] as const;
 const DAILY_NEW_LIMIT = 5;
+const reviewSyncLabels = {
+ local:'本机保存',offline:'当前离线',syncing:'同步中',synced:'已同步',error:'同步异常',
+};
+function ReviewSyncIndicator({state,online}:{state:CardRoundSyncState;online:boolean}) {
+ const phase=online?state.phase:'offline';
+ const detail=!online?'当前离线，复习进度保存在本机。':state.status;
+ return <div className="connection review-sync-indicator" data-state={phase} role="status" title={detail||undefined}>
+  <span className="review-sync-light" aria-hidden="true"/>
+  <span>{reviewSyncLabels[phase]}</span>
+ </div>;
+}
 function SourceReferences({lists}:{lists:number[]}) { const images=content.images.filter(image=>lists.includes(image.list));if(!images.length)return null;return <details className="source-references"><summary>展开原图，对照转录 <ChevronDown size={14}/></summary><div>{images.map(image=><a key={image.list} href={image.url} target="_blank" rel="noreferrer"><img src={image.url} alt={`List ${image.list} 手写原图`}/><span>List {image.list} · 点击放大原图</span></a>)}</div></details>;}
 function Badge({children,kind=''}:{children:ReactNode;kind?:string}) {return <span className={`badge ${kind}`}>{children}</span>;}
 export default function App() {
@@ -38,7 +49,7 @@ export default function App() {
  const [page,setPage]=useState<Page>('home'),[toast,setToast]=useState(''),[busy,setBusy]=useState(false),[online,setOnline]=useState(navigator.onLine),[offlineReady,setOfflineReady]=useState(false),[updateReady,setUpdateReady]=useState(false);
  useEffect(()=>{window.scrollTo({top:0,behavior:'auto'});},[page]);
  const [clock,setClock]=useState(Date.now()),[revealed,setRevealed]=useState<string>(),[enteredRound,setEnteredRound]=useState<string>();
- const [cardSync,setCardSync]=useState<CardRoundSyncState>({status:''});
+ const [cardSync,setCardSync]=useState<CardRoundSyncState>({phase:'local',status:''});
  const [quiz,setQuiz]=useState<Question[]|null>(null);
  const [dailyMode,setDailyMode]=useState<'quiz'|'cards'>('quiz');
  const [quickEdit,setQuickEdit]=useState<Word|null>(null);
@@ -191,7 +202,9 @@ export default function App() {
    <div className="sidebar-label">我的学习空间</div><nav>{nav.map(n=><button key={n.id} aria-label={n.label} className={page===n.id?'active':''} onClick={()=>go(n.id)}><n.icon size={19}/><span>{n.label}</span>{n.id==='review'&&due.length>0&&<b>{due.length}</b>}</button>)}</nav>
    <div className="sidebar-bottom"><ShieldCheck size={17}/><div>学习数据本地优先<span>无需账号 · 同步可选</span></div></div>
   </aside>
-  <div className="main-shell"><header className="topbar"><div className="breadcrumb">个人词汇空间 <ChevronRight size={14}/><strong>{nav.find(n=>n.id===page)?.label}</strong></div><div className={`connection ${!online?'is-offline':''}`}>{online?<span className="dot"/>:<WifiOff size={14}/>}<span>{!online?'当前离线':offlineReady?'离线可用':'本地存储'}{!import.meta.env.PROD?' · 开发模式':''}</span></div></header>
+  <div className="main-shell"><header className="topbar"><div className="breadcrumb">个人词汇空间 <ChevronRight size={14}/><strong>{nav.find(n=>n.id===page)?.label}</strong></div>{page==='review'
+   ?<ReviewSyncIndicator state={cardSync} online={online}/>
+   :<div className={`connection ${!online?'is-offline':''}`}>{online?<span className="dot"/>:<WifiOff size={14}/>}<span>{!online?'当前离线':offlineReady?'离线可用':'本地存储'}{!import.meta.env.PROD?' · 开发模式':''}</span></div>}</header>
   {updateReady&&<div className="update-banner">新版本已就绪。<button onClick={()=>location.reload()}>刷新页面</button>（学习记录会保留）</div>}
   <main>
    <CloudSync repo={repo} snapshot={snapshot} bundled={bundledWords} online={online} visible={page==='settings'} refresh={refresh} onCardSync={setCardSync}/>
@@ -203,7 +216,6 @@ export default function App() {
     {words.length>0&&hasNotebookUpdate&&<section className="supplement-banner"><div><strong>有新的词汇或手写笔记</strong><p>核对后可增量导入，保留复习记录与个人修改。</p></div><button className="secondary" onClick={openStarter}>更新词库与笔记 <Plus size={16}/></button></section>}
    </>}
    {page==='review'&&<><div className="review-page-heading"><PageTitle eyebrow="RECALL, REVEAL, REMEMBER" title="复习" description="先回忆，再翻开；长按联想可快速编辑。点击音标听英式发音。"/></div>
-    {!quiz&&cardSync.status&&<div className="round-sync-bar"><span role="status">{cardSync.status}</span>{cardSync.retry&&<button className="secondary" onClick={cardSync.retry}>立即同步</button>}</div>}
     {quiz?<TimedQuiz questions={quiz} settings={snapshot.settings} record={recordQuiz} onEdit={setQuickEdit} onClose={()=>{stopSpeech();setQuiz(null);}}/>:activeRound&&(!started||localRoundMissing)?<section className="panel review-start">
       <h2>继续上次复习</h2><p>已评分 {completed.size} / {sessionTotal} 词 · 下一张是第 {resumeCursor(activeRound)+1} 张</p>
       {localRoundMissing&&<p>请先导入本轮缺少的词汇。</p>}

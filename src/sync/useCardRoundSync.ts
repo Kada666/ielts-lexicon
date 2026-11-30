@@ -6,9 +6,9 @@ import type { createCloud } from './firebase';
 import { cardUploadDelay, firestoreCode } from './retry';
 
 export interface CardRoundSyncState {
+  phase: 'local' | 'offline' | 'syncing' | 'synced' | 'error';
   status: string;
   blocking?: boolean;
-  retry?: () => void;
 }
 
 export function useCardRoundSync({ repo, cloud, uid, snapshot, reviewEvents, online, retry, refresh }: {
@@ -124,22 +124,28 @@ export function useCardRoundSync({ repo, cloud, uid, snapshot, reviewEvents, onl
     return () => clearTimeout(timer);
   }, [online, uid, cloud, local, remote, incoming, ratingsAcknowledged, error, tooLong, writeProblem, uploading, submitted]);
 
-  let status = '';
+  let indicator: Pick<CardRoundSyncState, 'phase' | 'status'> = { phase: 'local', status: '' };
   if (uid) {
-    if (!online) status = '本轮进度已存到本机，联网后同步';
-    else if (error) status = error;
-    else if (writeProblem?.code === 'resource-exhausted') status = 'Firestore 读取额度已用尽或请求受限。本轮已存到本机，稍后自动重试。';
-    else if (writeProblem?.code === 'permission-denied') status = '云端拒绝写入续接进度，请检查 Firestore 规则。本轮已存到本机。';
-    else if (writeProblem?.retryAt) status = '云端暂时无法连接。本轮已存到本机，稍后自动重试。';
-    else if (writeProblem) status = '本轮已存到本机，云端续接同步失败，请重试。';
-    else if (missingWords) status = '正在等候本轮词汇同步。自建词需要先在本机导入。';
-    else if (incoming) status = '正在接收本轮进度…';
-    else if (!remote) status = waitingExpired ? '云端尚未响应，可以先在本机复习' : '正在查询云端续接进度…';
-    else if (tooLong) status = '本轮包含超长词条，仅支持在本机继续';
-    else if (local && remote?.round?.change_id === local.change_id) status = local.status === 'active'
-      ? '本轮已同步，可换设备继续' : '本轮进度已同步';
-    else if (local) status = '已存到本机，正在同步本轮进度…';
-  } else if (local?.status === 'active') status = '本轮已存到本机';
-  return { status, error: error || (writeProblem ? status : ''), canRetry: !writeProblem?.retryAt && !uploading,
+    if (!online) indicator = { phase: 'offline', status: '本轮进度已存到本机，联网后同步' };
+    else if (error) indicator = { phase: 'error', status: error };
+    else if (writeProblem) {
+      const messages: Record<string, string> = {
+        'resource-exhausted': 'Firestore 读取额度已用尽或请求受限。本轮已存到本机，稍后自动重试。',
+        'permission-denied': '云端拒绝写入续接进度，请检查 Firestore 规则。本轮已存到本机。',
+      };
+      indicator = { phase: 'error', status: messages[writeProblem.code] ?? (writeProblem.retryAt
+        ? '云端暂时无法连接。本轮已存到本机，稍后自动重试。'
+        : '本轮已存到本机，云端续接同步失败，请重试。') };
+    } else if (missingWords) indicator = { phase: 'syncing', status: '正在等候本轮词汇同步。自建词需要先在本机导入。' };
+    else if (incoming) indicator = { phase: 'syncing', status: '正在接收本轮进度…' };
+    else if (!remote) indicator = { phase: 'syncing', status: waitingExpired ? '云端尚未响应，可以先在本机复习' : '正在查询云端续接进度…' };
+    else if (tooLong) indicator = { phase: 'local', status: '本轮包含超长词条，仅支持在本机继续' };
+    else if (!local) indicator = { phase: 'synced', status: '' };
+    else if (remote.round?.change_id === local.change_id) indicator = {
+      phase: 'synced', status: local.status === 'active' ? '本轮已同步，可换设备继续' : '本轮进度已同步',
+    };
+    else indicator = { phase: 'syncing', status: '已存到本机，正在同步本轮进度…' };
+  } else if (local?.status === 'active') indicator.status = '本轮已存到本机';
+  return { ...indicator, error: error || (writeProblem ? indicator.status : ''), canRetry: !writeProblem?.retryAt && !uploading,
     blocking: !!uid && online && !error && ((!remote && !waitingExpired) || !!incoming) };
 }

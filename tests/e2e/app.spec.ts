@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import candidates from '../../data/vocabulary.pending.json' with { type: 'json' };
 async function seed(page:Page){await page.goto('/');await page.getByRole('button',{name:'核对并导入初始词库'}).click();await page.getByRole('button',{name:'List 1 + List 2',exact:true}).click();await expect(page.getByRole('button',{name:'确认导入 49 词'})).toBeDisabled();await page.getByRole('checkbox',{name:'我已核对以上词形'}).check();await page.getByRole('button',{name:'确认导入 49 词'}).click();await expect(page.getByRole('status')).toContainText('已合并 49');}
-test('普通闪卡评分到第 19 张，暂停并刷新后续接', async ({page}) => {
+test('普通闪卡评分到第 19 张，暂停并刷新后续接', async ({page,context}) => {
  await page.setViewportSize({width:390,height:844});
  await seed(page);
  const review = page.getByRole('button',{name:'闪卡复习',exact:true});
@@ -22,6 +22,18 @@ test('普通闪卡评分到第 19 张，暂停并刷新后续接', async ({page}
  await expect(page.locator('.study-top strong')).toHaveText('19');
  await expect(page.locator('.recall-card h2')).toHaveText(nextWord);
  await expect(page.getByRole('button',{name:'查看答案',exact:true})).toBeVisible();
+ const statusLight = page.getByRole('banner').getByRole('status');
+ const card = page.locator('.recall-card');
+ await expect(statusLight).toHaveText('本机保存');
+ const lightBox = await statusLight.boundingBox();
+ const cardBox = await card.boundingBox();
+ await context.setOffline(true);
+ await expect(statusLight).toHaveText('当前离线');
+ expect(await statusLight.boundingBox()).toEqual(lightBox);
+ expect(await card.boundingBox()).toEqual(cardBox);
+ await context.setOffline(false);
+ await expect(statusLight).toHaveText('本机保存');
+ expect(await card.boundingBox()).toEqual(cardBox);
  await page.getByRole('button',{name:'结束本轮',exact:true}).click();
  await page.reload();
  await review.click();
