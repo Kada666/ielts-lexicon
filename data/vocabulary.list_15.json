@@ -1620,7 +1620,8 @@
       "id": "word_succession",
       "word": "succession",
       "list_ids": [
-        15
+        15,
+        18
       ],
       "initial_level": "uncertain",
       "origins": [
@@ -1628,6 +1629,12 @@
           "list": 15,
           "symbol": "△",
           "source": "data/vocabulary_master.md#list-15",
+          "raw": "succession"
+        },
+        {
+          "list": 18,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-18",
           "raw": "succession"
         }
       ],

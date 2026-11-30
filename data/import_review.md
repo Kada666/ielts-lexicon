@@ -107,6 +107,12 @@ apparently 以「看来、似乎、据说」为常用义。fragrance 的「打�
 
 第 1 页转录 ○ 不会 24 个、△ 模糊 12 个，共 36 词，与 List 1～16 无重复词形。○ 词沿用第 2～10 页的手写释义及义项顺序，△ 词补写常用义项并标为待核验。第 4 页笔记标题 partical 记入备注，词条采用第 1 页的拼写 [particle](https://dictionary.cambridge.org/dictionary/english/particle)。24 条联想见 [List 17 文字笔记](notes/list_17.md)。
 
+## List 18 核对
+
+第 1 页共 51 个条目，其中 ○ 不会 29 个、△ 模糊 22 个。左侧下方的中间短列（haul 至 frock）延续 ○ 组，由第 9～10 页详注印证。○ 词沿用第 2～10 页手写释义和联想，△ 词整理常用义项。已在 List 15 收录的 succession 沿用同一词条，新增 List 18 的 △ 来源。因此全库增加 50 个独立词条。overlapping 是首页单列的形容词用法，保留并提示与 List 3 的 overlap 对照。
+
+首页 constitude 转写为 [constitute](https://dictionary.cambridge.org/dictionary/english/constitute)，原写法保留。glamor 沿用详注的英式拼写 glamour，troupe 采用首页拼写并保留详注差异。个别手写口诀中不清晰的字采用可辨认的核心短语或原图的场景。29 条联想见 [List 18 文字笔记](notes/list_18.md)。
+
 ## 确认方法
 
 - 仅核对图片：修改主表 Transcription 为 reviewed，或在应用预览中确认导入。

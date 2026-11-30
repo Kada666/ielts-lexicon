@@ -694,6 +694,57 @@
 | 17 | dissolve | uncertain | △ | 溶解；（使组织）解散；消散 |   | needs_review | needs_review |
 | 17 | vertical | uncertain | △ | 垂直的；竖直的；垂直位置 |   | needs_review | needs_review |
 | 17 | empire | uncertain | △ | 帝国；庞大的企业集团 |   | needs_review | needs_review |
+| 18 | plummet | unknown | ○ | 暴跌；骤降 |    | needs_review | needs_review |
+| 18 | glacial | unknown | ○ | 冰川的；冰冷的 |    | needs_review | needs_review |
+| 18 | dock | unknown | ○ | 停靠；码头；扩展坞 |    | needs_review | needs_review |
+| 18 | brochure | unknown | ○ | 小册子；宣传手册 |    | needs_review | needs_review |
+| 18 | teem | unknown | ○ | 充满；遍布 |    | needs_review | needs_review |
+| 18 | poultry | unknown | ○ | 家禽 |    | needs_review | needs_review |
+| 18 | unquote | unknown | ○ | 结束引用 |    | needs_review | needs_review |
+| 18 | embezzlement | unknown | ○ | 贪污；盗用 |    | needs_review | needs_review |
+| 18 | balcony | unknown | ○ | 阳台 |    | needs_review | needs_review |
+| 18 | well-being | unknown | ○ | 幸福；健康 |    | needs_review | needs_review |
+| 18 | fallow | unknown | ○ | 不耕种的；闲置的 |    | needs_review | needs_review |
+| 18 | troupe | unknown | ○ | 剧团；演出团体 | 首页写作 troupe，第 5 页笔记标题写作 troup，词条沿用首页拼写。 | needs_review | needs_review |
+| 18 | discerning | unknown | ○ | 有辨别能力的 |    | needs_review | needs_review |
+| 18 | niggle | unknown | ○ | 磨人；膈应人 |    | needs_review | needs_review |
+| 18 | prospectus | unknown | ○ | 招生简章；手册 |    | needs_review | needs_review |
+| 18 | liaise | unknown | ○ | 沟通；联络；协调 |    | needs_review | needs_review |
+| 18 | modernism | unknown | ○ | 现代主义 |    | needs_review | needs_review |
+| 18 | artery | unknown | ○ | 动脉；主干道 |    | needs_review | needs_review |
+| 18 | premium | unknown | ○ | 高端的；溢价；保险费 |    | needs_review | needs_review |
+| 18 | glamour | unknown | ○ | 魅力；迷人的特质 | 首页写作 glamor，第 7 页笔记写作 glamour，词条沿用笔记的英式拼写。 | needs_review | needs_review |
+| 18 | barbecue | unknown | ○ | 烧烤 |    | needs_review | needs_review |
+| 18 | gullibly | unknown | ○ | 易受骗地 |    | needs_review | needs_review |
+| 18 | sift | unknown | ○ | 筛；过滤 |    | needs_review | needs_review |
+| 18 | haul | unknown | ○ | 拖；拉；搬运 |    | needs_review | needs_review |
+| 18 | emission | unknown | ○ | 排放 |    | needs_review | needs_review |
+| 18 | bistro | unknown | ○ | 小餐馆；小酒馆 |    | needs_review | needs_review |
+| 18 | workforce | unknown | ○ | 劳动力；劳动人口 |    | needs_review | needs_review |
+| 18 | surpass | unknown | ○ | 超越；超过 |    | needs_review | needs_review |
+| 18 | frock | unknown | ○ | 连衣裙 |    | needs_review | needs_review |
+| 18 | exhibition | uncertain | △ | 展览；展出 |    | needs_review | needs_review |
+| 18 | whereas | uncertain | △ | 然而；而；反之 |    | needs_review | needs_review |
+| 18 | overlapping | uncertain | △ | 相互重叠的；部分交叉的 | 首页单列的形容词用法，可与 List 3 的 overlap 对照。 | needs_review | needs_review |
+| 18 | pregnancy | uncertain | △ | 怀孕；妊娠；孕期 |    | needs_review | needs_review |
+| 18 | confirmation | uncertain | △ | 确认；证实；确认通知 |    | needs_review | needs_review |
+| 18 | premise | uncertain | △ | 前提；假定 |    | needs_review | needs_review |
+| 18 | succession | uncertain | △ | 一连串；连续；继承；接任 |    | needs_review | needs_review |
+| 18 | sympathy | uncertain | △ | 同情；慰问；赞同 |    | needs_review | needs_review |
+| 18 | multinational | uncertain | △ | 跨国的；跨国公司 |    | needs_review | needs_review |
+| 18 | constitute | uncertain | △ | 构成；组成；被视为；算作 | 首页写作 constitude，规范词形为 constitute，保留原写法供核对。 | needs_review | needs_review |
+| 18 | deceive | uncertain | △ | 欺骗；蒙骗 |    | needs_review | needs_review |
+| 18 | procession | uncertain | △ | 行进的队列；游行队伍 |    | needs_review | needs_review |
+| 18 | crash | uncertain | △ | 碰撞；坠毁；暴跌；崩溃 |    | needs_review | needs_review |
+| 18 | sociology | uncertain | △ | 社会学 |    | needs_review | needs_review |
+| 18 | violent | uncertain | △ | 暴力的；剧烈的；猛烈的 |    | needs_review | needs_review |
+| 18 | violence | uncertain | △ | 暴力；暴行 |    | needs_review | needs_review |
+| 18 | violate | uncertain | △ | 违反；侵犯 |    | needs_review | needs_review |
+| 18 | epidemic | uncertain | △ | 流行病；（尤指坏事的）泛滥 |    | needs_review | needs_review |
+| 18 | appliance | uncertain | △ | 电器；器具 |    | needs_review | needs_review |
+| 18 | facility | uncertain | △ | 设施；场所；便利条件 |    | needs_review | needs_review |
+| 18 | consolation | uncertain | △ | 安慰；慰藉 |    | needs_review | needs_review |
+| 18 | console | uncertain | △ | 安慰；控制台；游戏机 | 动词与名词的重音不同，音标按动词、名词顺序排列。 | needs_review | needs_review |
 
 ## 词条补充资料
 
@@ -5447,6 +5498,56 @@
   {"word":"majority","phonetic":"/məˈdʒɒr.ə.ti/","part_of_speech":["noun"],"collocations":["the vast majority","a clear majority","age of majority"]},
   {"word":"dissolve","phonetic":"/dɪˈzɒlv/","part_of_speech":["verb"],"collocations":["dissolve in water","dissolve parliament"]},
   {"word":"vertical","phonetic":"/ˈvɜː.tɪ.kəl/","part_of_speech":["adjective","noun"],"collocations":["a vertical line","in a vertical position"]},
-  {"word":"empire","phonetic":"/ˈem.paɪə/","part_of_speech":["noun"],"collocations":["build a business empire","the Roman Empire"]}
+  {"word":"empire","phonetic":"/ˈem.paɪə/","part_of_speech":["noun"],"collocations":["build a business empire","the Roman Empire"]},
+  {"word":"plummet","phonetic":"/ˈplʌm.ɪt/","part_of_speech":["verb"],"collocations":["prices plummet","plummet to a record low"],"example":"The price plummeted after the announcement.","example_zh":"公告发布后，价格骤降。"},
+  {"word":"glacial","phonetic":"/ˈɡleɪ.si.əl/","part_of_speech":["adjective"],"collocations":["glacial ice","a glacial climate"]},
+  {"word":"dock","phonetic":"/dɒk/","part_of_speech":["verb","noun"],"collocations":["dock at the port","a laptop dock"]},
+  {"word":"brochure","phonetic":"/ˈbrəʊ.ʃə/","part_of_speech":["noun"],"collocations":["a travel brochure","a product brochure"]},
+  {"word":"teem","phonetic":"/tiːm/","part_of_speech":["verb"],"collocations":["teem with people","teem with wildlife"],"example":"The square was teeming with people.","example_zh":"广场上挤满了人。"},
+  {"word":"poultry","phonetic":"/ˈpəʊl.tri/","part_of_speech":["noun"],"collocations":["raise poultry","a poultry farm"]},
+  {"word":"unquote","phonetic":"/ʌnˈkwəʊt/","part_of_speech":["exclamation"],"collocations":["quote … unquote"]},
+  {"word":"embezzlement","phonetic":"/ɪmˈbez.əl.mənt/","part_of_speech":["noun"],"collocations":["embezzlement of public funds"]},
+  {"word":"balcony","phonetic":"/ˈbæl.kə.ni/","part_of_speech":["noun"],"collocations":["a private balcony","a balcony overlooking the sea"],"example":"The apartment has a private balcony overlooking the sea.","example_zh":"这套公寓有一个可以俯瞰大海的私人阳台。"},
+  {"word":"well-being","phonetic":"/ˌwelˈbiː.ɪŋ/","part_of_speech":["noun"],"collocations":["mental well-being","long-term well-being"],"example":"A healthy work-life balance is essential for long-term well-being.","example_zh":"健康的工作与生活平衡对于长期幸福至关重要。"},
+  {"word":"fallow","phonetic":"/ˈfæl.əʊ/","part_of_speech":["adjective"],"collocations":["fallow land","leave a field fallow"]},
+  {"word":"troupe","phonetic":"/truːp/","part_of_speech":["noun"],"collocations":["a dance troupe","a touring troupe"]},
+  {"word":"discerning","phonetic":"/dɪˈsɜː.nɪŋ/","part_of_speech":["adjective"],"collocations":["a discerning reader","a discerning audience"]},
+  {"word":"niggle","phonetic":"/ˈnɪɡ.əl/","part_of_speech":["verb"],"collocations":["a doubt niggles at someone"]},
+  {"word":"prospectus","phonetic":"/prəˈspek.təs/","part_of_speech":["noun"],"collocations":["a university prospectus","a course prospectus"]},
+  {"word":"liaise","phonetic":"/liˈeɪz/","part_of_speech":["verb"],"collocations":["liaise with clients","liaise with another department"],"example":"Software developers often need to liaise with designers and clients.","example_zh":"软件开发人员经常需要与设计师和客户沟通协调。"},
+  {"word":"modernism","phonetic":"/ˈmɒd.ən.ɪ.zəm/","part_of_speech":["noun"],"collocations":["literary modernism","architectural modernism"]},
+  {"word":"artery","phonetic":"/ˈɑː.tər.i/","part_of_speech":["noun"],"collocations":["a blocked artery","a major traffic artery"]},
+  {"word":"premium","phonetic":"/ˈpriː.mi.əm/","part_of_speech":["adjective","noun"],"collocations":["at a premium","an insurance premium","place a premium on something"],"example":"Affordable housing is at a premium in major cities.","example_zh":"在大城市中，价格可负担的住房十分稀缺。"},
+  {"word":"glamour","phonetic":"/ˈɡlæm.ə/","part_of_speech":["noun"],"collocations":["the glamour of Hollywood"],"raw":"glamor"},
+  {"word":"barbecue","phonetic":"/ˈbɑː.bɪ.kjuː/","part_of_speech":["noun","verb"],"collocations":["have a barbecue","barbecue meat"]},
+  {"word":"gullibly","phonetic":"/ˈɡʌl.ə.bli/","part_of_speech":["adverb"],"collocations":["gullibly accept a claim"]},
+  {"word":"sift","phonetic":"/sɪft/","part_of_speech":["verb"],"collocations":["sift flour","sift through evidence"]},
+  {"word":"haul","phonetic":"/hɔːl/","part_of_speech":["verb"],"collocations":["haul a heavy load","haul goods by road"]},
+  {"word":"emission","phonetic":"/iˈmɪʃ.ən/","part_of_speech":["noun"],"collocations":["carbon emissions","reduce emissions"]},
+  {"word":"bistro","phonetic":"/ˈbiː.strəʊ/","part_of_speech":["noun"],"collocations":["a local bistro","a French bistro"]},
+  {"word":"workforce","phonetic":"/ˈwɜːk.fɔːs/","part_of_speech":["noun"],"collocations":["a skilled workforce","enter the workforce"]},
+  {"word":"surpass","phonetic":"/səˈpɑːs/","part_of_speech":["verb"],"collocations":["surpass expectations","surpass the previous record"]},
+  {"word":"frock","phonetic":"/frɒk/","part_of_speech":["noun"],"collocations":["a summer frock"]},
+  {"word":"exhibition","phonetic":"/ˌek.sɪˈbɪʃ.ən/","part_of_speech":["noun"],"collocations":["an art exhibition","hold an exhibition"]},
+  {"word":"whereas","phonetic":"/weərˈæz/","part_of_speech":["conjunction"],"collocations":["whereas the opposite is true"]},
+  {"word":"overlapping","phonetic":"/ˌəʊ.vəˈlæp.ɪŋ/","part_of_speech":["adjective"],"collocations":["overlapping responsibilities","overlapping interests"]},
+  {"word":"pregnancy","phonetic":"/ˈpreɡ.nən.si/","part_of_speech":["noun"],"collocations":["during pregnancy","a pregnancy test"]},
+  {"word":"confirmation","phonetic":"/ˌkɒn.fəˈmeɪ.ʃən/","part_of_speech":["noun"],"collocations":["written confirmation","booking confirmation"]},
+  {"word":"premise","phonetic":"/ˈprem.ɪs/","part_of_speech":["noun"],"collocations":["a basic premise","on the premise that"]},
+  {"word":"sympathy","phonetic":"/ˈsɪm.pə.θi/","part_of_speech":["noun"],"collocations":["express sympathy","have sympathy for"]},
+  {"word":"multinational","phonetic":"/ˌmʌl.tiˈnæʃ.ən.əl/","part_of_speech":["adjective","noun"],"collocations":["a multinational company"]},
+  {"word":"constitute","phonetic":"/ˈkɒn.stɪ.tʃuːt/","part_of_speech":["verb"],"collocations":["constitute a threat","constitute a large share"],"raw":"constitude","example":"Local residents constitute most of the volunteers.","example_zh":"当地居民构成志愿者队伍的主体。"},
+  {"word":"deceive","phonetic":"/dɪˈsiːv/","part_of_speech":["verb"],"collocations":["deceive the public","deceive someone into doing something"]},
+  {"word":"procession","phonetic":"/prəˈseʃ.ən/","part_of_speech":["noun"],"collocations":["a funeral procession","join the procession"]},
+  {"word":"crash","phonetic":"/kræʃ/","part_of_speech":["noun","verb"],"collocations":["a car crash","the stock market crashed","a system crash"]},
+  {"word":"sociology","phonetic":"/ˌsəʊ.siˈɒl.ə.dʒi/","part_of_speech":["noun"],"collocations":["study sociology","the sociology of education"]},
+  {"word":"violent","phonetic":"/ˈvaɪə.lənt/","part_of_speech":["adjective"],"collocations":["violent behaviour","a violent storm"]},
+  {"word":"violence","phonetic":"/ˈvaɪə.ləns/","part_of_speech":["noun"],"collocations":["domestic violence","prevent violence"]},
+  {"word":"violate","phonetic":"/ˈvaɪ.ə.leɪt/","part_of_speech":["verb"],"collocations":["violate the law","violate someone’s privacy"]},
+  {"word":"epidemic","phonetic":"/ˌep.ɪˈdem.ɪk/","part_of_speech":["noun","adjective"],"collocations":["a flu epidemic","epidemic levels"]},
+  {"word":"appliance","phonetic":"/əˈplaɪ.əns/","part_of_speech":["noun"],"collocations":["household appliances","kitchen appliances"]},
+  {"word":"facility","phonetic":"/fəˈsɪl.ə.ti/","part_of_speech":["noun"],"collocations":["sports facilities","a research facility"]},
+  {"word":"consolation","phonetic":"/ˌkɒn.səˈleɪ.ʃən/","part_of_speech":["noun"],"collocations":["a source of consolation","a consolation prize"]},
+  {"word":"console","phonetic":"/kənˈsəʊl/；/ˈkɒn.səʊl/","part_of_speech":["verb","noun"],"collocations":["console a friend","a games console","a control console"]}
 ]
 ```

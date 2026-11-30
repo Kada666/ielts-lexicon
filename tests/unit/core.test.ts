@@ -187,7 +187,7 @@ describe('图片转录与 Markdown',()=>{
   expect(list15).toHaveLength(46);
   expect(unfamiliar).toHaveLength(25);
   expect(list15.filter(w=>w.origins[0].symbol==='△')).toHaveLength(21);
-  expect(list15.every(w=>w.list_ids.length===1&&w.content_status==='needs_review')).toBe(true);
+  expect(list15.every(w=>w.content_status==='needs_review')).toBe(true);
   expect(unfamiliar.every(w=>w.mnemonics.length===1&&w.mnemonics[0].status==='needs_review')).toBe(true);
   expect(list15.find(w=>w.word==='flip')?.meaning).toEqual(['翻转']);
   expect(list15.find(w=>w.word==='provision')?.meaning).toEqual(['提供','供应']);
@@ -223,6 +223,22 @@ describe('图片转录与 Markdown',()=>{
   expect(list17.find(w=>w.word==='seal')?.meaning).toEqual(['密封','印章','海豹']);
   expect(list17.find(w=>w.word==='particle')).toMatchObject({meaning:['微粒','颗粒'],origins:[{raw:'particle',symbol:'○'}],notes:expect.stringContaining('partical')});
   expect(parseVocabulary(JSON.parse(readFileSync('data/vocabulary.list_17.json','utf8'))).words).toEqual(list17);
+ });
+ it('List 18 保留手写释义和联想，沿用 succession 词条 ID 合并来源',()=>{
+  const list18=words.filter(w=>w.list_ids.includes(18));
+  const unfamiliar=list18.filter(w=>w.origins.some(origin=>origin.list===18&&origin.symbol==='○'));
+  expect(list18).toHaveLength(51);
+  expect(unfamiliar).toHaveLength(29);
+  expect(unfamiliar.every(w=>w.mnemonics.length===1&&w.mnemonics[0].status==='needs_review')).toBe(true);
+  expect(list18.find(w=>w.word==='plummet')?.meaning).toEqual(['暴跌','骤降']);
+  expect(list18.find(w=>w.word==='dock')?.meaning).toEqual(['停靠','码头','扩展坞']);
+  expect(list18.find(w=>w.word==='constitute')).toMatchObject({origins:[{list:18,raw:'constitude',symbol:'△'}],transcription_status:'needs_review'});
+  expect(list18.find(w=>w.word==='glamour')).toMatchObject({origins:[{list:18,raw:'glamor',symbol:'○'}]});
+  expect(words.filter(w=>w.id==='word_succession')).toEqual([expect.objectContaining({
+   list_ids:[15,18],meaning:['一连串','连续','继承','接任'],
+   origins:[expect.objectContaining({list:15,symbol:'△'}),expect.objectContaining({list:18,symbol:'△'})],
+  })]);
+  expect(parseVocabulary(JSON.parse(readFileSync('data/vocabulary.list_18.json','utf8'))).words).toEqual(list18);
  });
 });
 describe('复习调度',()=>{
@@ -341,6 +357,17 @@ describe('IndexedDB 持久化与备份',()=>{
   const bad=structuredClone(backup);bad.progress[0].due=NaN;await expect(repo.restore(bad)).rejects.toThrow();expect((await repo.backup()).reviews).toEqual(backup.reviews);
   expect(()=>parseBackup({...backup,schema_version:999})).toThrow();
   expect(()=>parseBackup({...backup,progress:[]})).toThrow();
+ });
+ it('为已学习的 succession 追加 List 18 后保留评分与到期时间',async()=>{
+  const combined=words.find(w=>w.word==='succession')!;
+  await repo.importWords([{...combined,list_ids:[15],origins:combined.origins.filter(origin=>origin.list===15)}]);
+  await repo.grade(combined.id,'good',1234000);
+  const before=await repo.snapshot();
+  await repo.importWords(words.filter(w=>w.list_ids.includes(18)));
+  const after=await repo.snapshot();
+  expect(after.words.filter(w=>w.id===combined.id)).toEqual([combined]);
+  expect(after.reviews).toEqual(before.reviews);
+  expect(after.progress.find(w=>w.word_id===combined.id)).toEqual(before.progress[0]);
  });
  it('V1数据库升级添加个人修改存储，原词汇与历史不被清空',async()=>{
   const legacy=await openDB(name,1,{upgrade(db){db.createObjectStore('words',{keyPath:'id'});db.createObjectStore('progress',{keyPath:'word_id'});db.createObjectStore('reviews',{keyPath:'id'});db.createObjectStore('meta');}});

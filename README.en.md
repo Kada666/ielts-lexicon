@@ -42,7 +42,7 @@ It starts with a personal screening workflow for a 50-List IELTS vocabulary book
 
 Open **[IELTS Lexicon](https://kada666.github.io/ielts-lexicon/)**. There is one public repository and one shared app URL. The same code can also run locally.
 
-1. Open the initial vocabulary review to preview **682 candidates from Lists 1 to 17**. Merge new words and notes from the dashboard via **更新词库与笔记**, or select List 17 on the import page to review it on its own. The dial covers Lists 1 to 50 and marks lists that are awaiting transcription.
+1. Open the initial vocabulary review to preview **732 candidates from Lists 1 to 18**. Merge new words and notes from the dashboard via **更新词库与笔记**, or select List 18 on the import page to review it on its own. The dial covers Lists 1 to 50 and marks lists that are awaiting transcription.
 2. Compare the transcription with the Markdown notes, check spelling and classification, then confirm import. Additional Lists can be checked separately.
 3. Start a session: recall → reveal → read the meaning and cue → rate.
 4. Add personal memory cues and export complete backups regularly.
@@ -90,9 +90,10 @@ The eleven handwritten screening sheets are transcribed under `data/notes/`. The
 | 15 | 25 | 21 | 0 | 46 |
 | 16 | 17 | 22 | 0 | 39 |
 | 17 | 24 | 12 | 0 | 36 |
-| Total | 401 | 281 | 0 | 682 |
+| 18 | 29 | 22 | 0 | 51 |
+| Unique words | 430 | 302 | 0 | 732 |
 
-The seventeen detailed notebooks contribute **407 handwritten memory cues** with word parts, hooks, recall steps, and related words. Edit the [Markdown notebooks](data/notes/) to update them. Separate import files cover [Lists 3 and 4](data/vocabulary.list_03_04.json), [List 5](data/vocabulary.list_05.json), [List 6](data/vocabulary.list_06.json), [List 7](data/vocabulary.list_07.json), [List 8](data/vocabulary.list_08.json), [List 9](data/vocabulary.list_09.json), [List 10](data/vocabulary.list_10.json), [List 11](data/vocabulary.list_11.json), [List 12](data/vocabulary.list_12.json), [List 13](data/vocabulary.list_13.json), [List 14](data/vocabulary.list_14.json), [List 15](data/vocabulary.list_15.json), [List 16](data/vocabulary.list_16.json), and [List 17](data/vocabulary.list_17.json). [Vocabulary audit](data/import_review.md)
+The eighteen detailed notebooks contribute **436 handwritten memory cues** with word parts, hooks, recall steps, and related words. Edit the [Markdown notebooks](data/notes/) to update them. Separate import files cover [Lists 3 and 4](data/vocabulary.list_03_04.json), [List 5](data/vocabulary.list_05.json), [List 6](data/vocabulary.list_06.json), [List 7](data/vocabulary.list_07.json), [List 8](data/vocabulary.list_08.json), [List 9](data/vocabulary.list_09.json), [List 10](data/vocabulary.list_10.json), [List 11](data/vocabulary.list_11.json), [List 12](data/vocabulary.list_12.json), [List 13](data/vocabulary.list_13.json), [List 14](data/vocabulary.list_14.json), [List 15](data/vocabulary.list_15.json), [List 16](data/vocabulary.list_16.json), [List 17](data/vocabulary.list_17.json), and [List 18](data/vocabulary.list_18.json). [Vocabulary audit](data/import_review.md)
 
 Transcriptions in `vocabulary.pending.json` enter the browser's collection after review and confirmation. Definitions, phonetics, examples and mnemonics retain their own review states. The handwritten 续 in Lists 4, 5, and 7 continues the unfamiliar-word column.
 

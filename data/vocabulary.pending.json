@@ -29262,7 +29262,8 @@
       "id": "word_succession",
       "word": "succession",
       "list_ids": [
-        15
+        15,
+        18
       ],
       "initial_level": "uncertain",
       "origins": [
@@ -29270,6 +29271,12 @@
           "list": 15,
           "symbol": "△",
           "source": "data/vocabulary_master.md#list-15",
+          "raw": "succession"
+        },
+        {
+          "list": 18,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-18",
           "raw": "succession"
         }
       ],
@@ -33676,6 +33683,2470 @@
       "content_status": "needs_review",
       "transcription_status": "needs_review",
       "notes": ""
+    },
+    {
+      "id": "word_plummet",
+      "word": "plummet",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "plummet"
+        }
+      ],
+      "meaning": [
+        "暴跌",
+        "骤降"
+      ],
+      "phonetic": "/ˈplʌm.ɪt/",
+      "part_of_speech": [
+        "verb"
+      ],
+      "example": "The price plummeted after the announcement.",
+      "example_zh": "公告发布后，价格骤降。",
+      "collocations": [
+        "prices plummet",
+        "plummet to a record low"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_plummet",
+          "type": "phonetic",
+          "title": "下去拉着他",
+          "content": "用笔记里下去拉人的画面联想到急速往下，再看折线里的陡降记「暴跌、骤降」。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List18.pdf · 第 2 页",
+          "cue": "下去拉着他",
+          "related": [
+            {
+              "term": "soar",
+              "meaning": "飙升"
+            },
+            {
+              "term": "surge",
+              "meaning": "激增"
+            },
+            {
+              "term": "slump",
+              "meaning": "暴跌、骤降（经济）"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_glacial",
+      "word": "glacial",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "glacial"
+        }
+      ],
+      "meaning": [
+        "冰川的",
+        "冰冷的"
+      ],
+      "phonetic": "/ˈɡleɪ.si.əl/",
+      "part_of_speech": [
+        "adjective"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "glacial ice",
+        "a glacial climate"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_glacial",
+          "type": "morphology",
+          "title": "想到冰就想到冰川",
+          "content": "用「哥哥来吃」联想到冰块，从冰块想到冰川，也能联想到冰冷的感觉。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List18.pdf · 第 2 页",
+          "cue": "哥哥来吃",
+          "segments": [
+            {
+              "part": "glaci-",
+              "meaning": "冰、冰川",
+              "cue": "哥哥来吃 → 冰"
+            }
+          ],
+          "related": [
+            {
+              "term": "ice",
+              "meaning": "冰"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_dock",
+      "word": "dock",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "dock"
+        }
+      ],
+      "meaning": [
+        "停靠",
+        "码头",
+        "扩展坞"
+      ],
+      "phonetic": "/dɒk/",
+      "part_of_speech": [
+        "verb",
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "dock at the port",
+        "a laptop dock"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_dock",
+          "type": "phonetic",
+          "title": "鸭子回洞",
+          "content": "鸭子回洞停下来，联想到船停靠码头，再用电脑接上扩展坞记设备义。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List18.pdf · 第 2 页",
+          "cue": "鸭子回洞",
+          "related": [
+            {
+              "term": "dock a ship",
+              "meaning": "使船靠岸"
+            },
+            {
+              "term": "docking station",
+              "meaning": "扩展坞"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_brochure",
+      "word": "brochure",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "brochure"
+        }
+      ],
+      "meaning": [
+        "小册子",
+        "宣传手册"
+      ],
+      "phonetic": "/ˈbrəʊ.ʃə/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "a travel brochure",
+        "a product brochure"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_brochure",
+          "type": "phonetic",
+          "title": "bro 很确定",
+          "content": "用 bro 和 sure 的声音联想到「bro 很确定」，再想象手里拿着一本折页式宣传手册。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List18.pdf · 第 2 页",
+          "cue": "bro 很确定",
+          "related": [
+            {
+              "term": "a travel brochure",
+              "meaning": "旅游宣传册"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_teem",
+      "word": "teem",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "teem"
+        }
+      ],
+      "meaning": [
+        "充满",
+        "遍布"
+      ],
+      "phonetic": "/tiːm/",
+      "part_of_speech": [
+        "verb"
+      ],
+      "example": "The square was teeming with people.",
+      "example_zh": "广场上挤满了人。",
+      "collocations": [
+        "teem with people",
+        "teem with wildlife"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_teem",
+          "type": "phonetic",
+          "title": "团队长满了眼睛",
+          "content": "用笔记中密密麻麻的一排人记「充满、遍布」，遇到 teem with 就想成某个地方挤满了人或物。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List18.pdf · 第 3 页",
+          "cue": "团队长满了眼睛",
+          "related": [
+            {
+              "term": "teem with sth.",
+              "meaning": "充满某物、大量存在某物"
+            },
+            {
+              "term": "proliferate",
+              "meaning": "激增"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_poultry",
+      "word": "poultry",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "poultry"
+        }
+      ],
+      "meaning": [
+        "家禽"
+      ],
+      "phonetic": "/ˈpəʊl.tri/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "raise poultry",
+        "a poultry farm"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_poultry",
+          "type": "association",
+          "title": "池子里的家禽",
+          "content": "用一个池子和笔记里鸡、鸭、火鸡的图片联想家禽，再和 livestock（牲畜）对照。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List18.pdf · 第 3 页",
+          "related": [
+            {
+              "term": "chicken",
+              "meaning": "鸡"
+            },
+            {
+              "term": "duck",
+              "meaning": "鸭"
+            },
+            {
+              "term": "turkey",
+              "meaning": "火鸡"
+            },
+            {
+              "term": "livestock",
+              "meaning": "牲畜"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_unquote",
+      "word": "unquote",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "unquote"
+        }
+      ],
+      "meaning": [
+        "结束引用"
+      ],
+      "phonetic": "/ʌnˈkwəʊt/",
+      "part_of_speech": [
+        "exclamation"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "quote … unquote"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_unquote",
+          "type": "morphology",
+          "title": "口头把引用关上",
+          "content": "朗读时说 quote 开始引用，说 unquote 结束引用。两个词一起，就像口头标出引号的起止。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List18.pdf · 第 3 页",
+          "segments": [
+            {
+              "part": "un-",
+              "meaning": "解除、撤销"
+            },
+            {
+              "part": "quote",
+              "meaning": "引用"
+            }
+          ],
+          "related": [
+            {
+              "term": "quote",
+              "meaning": "引用"
+            },
+            {
+              "term": "quote … unquote",
+              "meaning": "口头标示引语的开始与结束"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_embezzlement",
+      "word": "embezzlement",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "embezzlement"
+        }
+      ],
+      "meaning": [
+        "贪污",
+        "盗用"
+      ],
+      "phonetic": "/ɪmˈbez.əl.mənt/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "embezzlement of public funds"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_embezzlement",
+          "type": "phonetic",
+          "title": "俺们拐走",
+          "content": "想象把受托保管的钱私下拐走，联想到 embezzle（贪污、盗用），加上 -ment 记这种行为的名词。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List18.pdf · 第 4 页",
+          "cue": "俺们拐走",
+          "segments": [
+            {
+              "part": "-ment",
+              "meaning": "名词后缀"
+            }
+          ],
+          "related": [
+            {
+              "term": "embezzle",
+              "meaning": "贪污、盗用"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_balcony",
+      "word": "balcony",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "balcony"
+        }
+      ],
+      "meaning": [
+        "阳台"
+      ],
+      "phonetic": "/ˈbæl.kə.ni/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "The apartment has a private balcony overlooking the sea.",
+      "example_zh": "这套公寓有一个可以俯瞰大海的私人阳台。",
+      "collocations": [
+        "a private balcony",
+        "a balcony overlooking the sea"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_balcony",
+          "type": "phonetic",
+          "title": "阳台上看一切",
+          "content": "想象站在公寓阳台俯瞰海面，和剧院里居高临下的楼座画面一起记。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List18.pdf · 第 4 页",
+          "cue": "阳台上看一切",
+          "related": [
+            {
+              "term": "terrace",
+              "meaning": "阳台、露台"
+            },
+            {
+              "term": "overlook",
+              "meaning": "俯看、忽视"
+            },
+            {
+              "term": "theatre balcony",
+              "meaning": "剧院楼座"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_well-being",
+      "word": "well-being",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "well-being"
+        }
+      ],
+      "meaning": [
+        "幸福",
+        "健康"
+      ],
+      "phonetic": "/ˌwelˈbiː.ɪŋ/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "A healthy work-life balance is essential for long-term well-being.",
+      "example_zh": "健康的工作与生活平衡对于长期幸福至关重要。",
+      "collocations": [
+        "mental well-being",
+        "long-term well-being"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_well-being",
+          "type": "morphology",
+          "title": "好的存在状态",
+          "content": "把 well（好）和 being（存在、状态）连起来，联想到身心状态良好，即幸福、健康。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List18.pdf · 第 4 页",
+          "segments": [
+            {
+              "part": "well",
+              "meaning": "好、良好"
+            },
+            {
+              "part": "being",
+              "meaning": "存在、状态"
+            }
+          ],
+          "related": [
+            {
+              "term": "work-life balance",
+              "meaning": "工作与生活平衡"
+            },
+            {
+              "term": "long-term well-being",
+              "meaning": "长期幸福"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_fallow",
+      "word": "fallow",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "fallow"
+        }
+      ],
+      "meaning": [
+        "不耕种的",
+        "闲置的"
+      ],
+      "phonetic": "/ˈfæl.əʊ/",
+      "part_of_speech": [
+        "adjective"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "fallow land",
+        "leave a field fallow"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_fallow",
+          "type": "phonetic",
+          "title": "肥力下降先休耕",
+          "content": "田地肥力下降后先停种，空一季让土地休养，再恢复耕种。空着的阶段就是 fallow。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List18.pdf · 第 5 页",
+          "cue": "肥力下降",
+          "related": [
+            {
+              "term": "fallow land",
+              "meaning": "休耕地"
+            },
+            {
+              "term": "leave the field fallow",
+              "meaning": "让田地休耕"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_troupe",
+      "word": "troupe",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "troupe"
+        }
+      ],
+      "meaning": [
+        "剧团",
+        "演出团体"
+      ],
+      "phonetic": "/truːp/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "a dance troupe",
+        "a touring troupe"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_troupe",
+          "type": "association",
+          "title": "跳舞的一群人",
+          "content": "看到 troupe 就想舞台上一起跳舞的演出团体，遇到同音的 troop 则想踢着正步的队伍。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List18.pdf · 第 5 页",
+          "cue": "跳舞的一群人",
+          "related": [
+            {
+              "term": "troop",
+              "meaning": "军队、队伍"
+            },
+            {
+              "term": "dance troupe",
+              "meaning": "舞蹈团"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": "首页写作 troupe，第 5 页笔记标题写作 troup，词条沿用首页拼写。"
+    },
+    {
+      "id": "word_discerning",
+      "word": "discerning",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "discerning"
+        }
+      ],
+      "meaning": [
+        "有辨别能力的"
+      ],
+      "phonetic": "/dɪˈsɜː.nɪŋ/",
+      "part_of_speech": [
+        "adjective"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "a discerning reader",
+        "a discerning audience"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_discerning",
+          "type": "word_family",
+          "title": "分开来看就能辨别",
+          "content": "用「分开来看」提醒自己仔细分辨，discern 表示辨别、识别，discerning 形容有辨别能力的。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List18.pdf · 第 5 页",
+          "cue": "分开来看",
+          "related": [
+            {
+              "term": "discern",
+              "meaning": "辨别、识别"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_niggle",
+      "word": "niggle",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "niggle"
+        }
+      ],
+      "meaning": [
+        "磨人",
+        "膈应人"
+      ],
+      "phonetic": "/ˈnɪɡ.əl/",
+      "part_of_speech": [
+        "verb"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "a doubt niggles at someone"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_niggle",
+          "type": "association",
+          "title": "磨人的小烦恼",
+          "content": "用笔记里的「磨人、膈应人」想到一件虽小却反复惹人烦的事，再用形近的 giggle 作对照。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List18.pdf · 第 5 页",
+          "related": [
+            {
+              "term": "giggle",
+              "meaning": "咯咯地笑"
+            },
+            {
+              "term": "niggle at someone",
+              "meaning": "让某人不断烦恼"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_prospectus",
+      "word": "prospectus",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "prospectus"
+        }
+      ],
+      "meaning": [
+        "招生简章",
+        "手册"
+      ],
+      "phonetic": "/prəˈspek.təs/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "a university prospectus",
+        "a course prospectus"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_prospectus",
+          "type": "word_family",
+          "title": "我们向前看",
+          "content": "prospect 指前景、展望，招生简章和课程手册让读者预先了解接下来能学什么。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List18.pdf · 第 6 页",
+          "cue": "我们向前看",
+          "related": [
+            {
+              "term": "prospect",
+              "meaning": "前景、展望"
+            },
+            {
+              "term": "university prospectus",
+              "meaning": "大学招生简章"
+            },
+            {
+              "term": "course prospectus",
+              "meaning": "课程手册"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_liaise",
+      "word": "liaise",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "liaise"
+        }
+      ],
+      "meaning": [
+        "沟通",
+        "联络",
+        "协调"
+      ],
+      "phonetic": "/liˈeɪz/",
+      "part_of_speech": [
+        "verb"
+      ],
+      "example": "Software developers often need to liaise with designers and clients.",
+      "example_zh": "软件开发人员经常需要与设计师和客户沟通协调。",
+      "collocations": [
+        "liaise with clients",
+        "liaise with another department"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_liaise",
+          "type": "phonetic",
+          "title": "来找看看",
+          "content": "想象一方去找另一方沟通、联络，再协调两组人的工作。liaise with sb. 就是与某人联络协调。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List18.pdf · 第 6 页",
+          "cue": "来找看看",
+          "related": [
+            {
+              "term": "liaise with sb.",
+              "meaning": "与某人联络协调"
+            },
+            {
+              "term": "communicate and coordinate",
+              "meaning": "沟通并协调"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_modernism",
+      "word": "modernism",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "modernism"
+        }
+      ],
+      "meaning": [
+        "现代主义"
+      ],
+      "phonetic": "/ˈmɒd.ən.ɪ.zəm/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "literary modernism",
+        "architectural modernism"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_modernism",
+          "type": "morphology",
+          "title": "现代加主义",
+          "content": "modern 加 -ism 得现代主义。用传统建筑的装饰和现代主义建筑强调功能、几何形式的画面加深记忆。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List18.pdf · 第 6 页",
+          "segments": [
+            {
+              "part": "modern",
+              "meaning": "现代的"
+            },
+            {
+              "part": "-ism",
+              "meaning": "主义"
+            }
+          ],
+          "related": [
+            {
+              "term": "modernity",
+              "meaning": "现代性"
+            },
+            {
+              "term": "modernist",
+              "meaning": "现代主义者、现代主义的"
+            },
+            {
+              "term": "modernise",
+              "meaning": "使现代化"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_artery",
+      "word": "artery",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "artery"
+        }
+      ],
+      "meaning": [
+        "动脉",
+        "主干道"
+      ],
+      "phonetic": "/ˈɑː.tər.i/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "a blocked artery",
+        "a major traffic artery"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_artery",
+          "type": "phonetic",
+          "title": "一个人的艺术",
+          "content": "用笔记的声音线索记词形，先想心脏把血液送出去的动脉，再把它类比为承担大量交通的城市主干道。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List18.pdf · 第 7 页",
+          "cue": "一个人的艺术",
+          "related": [
+            {
+              "term": "traffic artery",
+              "meaning": "交通主干道"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_premium",
+      "word": "premium",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "premium"
+        }
+      ],
+      "meaning": [
+        "高端的",
+        "溢价",
+        "保险费"
+      ],
+      "phonetic": "/ˈpriː.mi.əm/",
+      "part_of_speech": [
+        "adjective",
+        "noun"
+      ],
+      "example": "Affordable housing is at a premium in major cities.",
+      "example_zh": "在大城市中，价格可负担的住房十分稀缺。",
+      "collocations": [
+        "at a premium",
+        "an insurance premium",
+        "place a premium on something"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_premium",
+          "type": "phonetic",
+          "title": "我在前面",
+          "content": "把普通版和高端版的价格放在一起，较贵的差额就是溢价，premium 也用来表示保险费。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List18.pdf · 第 7 页",
+          "cue": "我在前面",
+          "related": [
+            {
+              "term": "at a premium",
+              "meaning": "以高价、稀缺难得"
+            },
+            {
+              "term": "place a premium on sth.",
+              "meaning": "高度重视某事物"
+            },
+            {
+              "term": "price premium",
+              "meaning": "价格溢价"
+            },
+            {
+              "term": "insurance premium",
+              "meaning": "保险费"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_glamour",
+      "word": "glamour",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "glamor"
+        }
+      ],
+      "meaning": [
+        "魅力",
+        "迷人的特质"
+      ],
+      "phonetic": "/ˈɡlæm.ə/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "the glamour of Hollywood"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_glamour",
+          "type": "phonetic",
+          "title": "哥哥来吗",
+          "content": "用「哥哥来吗」记声音，再想象令人着迷的场合，联想到魅力和迷人的特质。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List18.pdf · 第 7 页",
+          "cue": "哥哥来吗",
+          "related": [
+            {
+              "term": "glamorous",
+              "meaning": "富有魅力的"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": "首页写作 glamor，第 7 页笔记写作 glamour，词条沿用笔记的英式拼写。"
+    },
+    {
+      "id": "word_barbecue",
+      "word": "barbecue",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "barbecue"
+        }
+      ],
+      "meaning": [
+        "烧烤"
+      ],
+      "phonetic": "/ˈbɑː.bɪ.kjuː/",
+      "part_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "have a barbecue",
+        "barbecue meat"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_barbecue",
+          "type": "association",
+          "title": "烧烤和烘烤对照",
+          "content": "用烧烤场景记 barbecue，再与笔记扩展的 roast（烘烤）对照。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List18.pdf · 第 8 页",
+          "related": [
+            {
+              "term": "roast",
+              "meaning": "烘烤"
+            },
+            {
+              "term": "have a barbecue",
+              "meaning": "吃烧烤、搞烧烤聚会"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_gullibly",
+      "word": "gullibly",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "gullibly"
+        }
+      ],
+      "meaning": [
+        "易受骗地"
+      ],
+      "phonetic": "/ˈɡʌl.ə.bli/",
+      "part_of_speech": [
+        "adverb"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "gullibly accept a claim"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_gullibly",
+          "type": "association",
+          "title": "什么都吞下去的海鸥",
+          "content": "想象海鸥毫不怀疑地吞下别人抛来的东西，就像别人说什么都信。gullible 是「易受骗的」，gullibly 是「易受骗地」。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List18.pdf · 第 8 页",
+          "related": [
+            {
+              "term": "gull",
+              "meaning": "海鸥"
+            },
+            {
+              "term": "gullible",
+              "meaning": "易受骗的"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_sift",
+      "word": "sift",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "sift"
+        }
+      ],
+      "meaning": [
+        "筛",
+        "过滤"
+      ],
+      "phonetic": "/sɪft/",
+      "part_of_speech": [
+        "verb"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "sift flour",
+        "sift through evidence"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_sift",
+          "type": "phonetic",
+          "title": "细的送上来",
+          "content": "想象筛网把细粉和粗颗粒分开。从筛面粉联想到从大量信息里筛出有用内容。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List18.pdf · 第 8 页",
+          "cue": "细的送上来",
+          "related": [
+            {
+              "term": "sift flour",
+              "meaning": "筛面粉"
+            },
+            {
+              "term": "discerning",
+              "meaning": "有辨别能力的"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_haul",
+      "word": "haul",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "haul"
+        }
+      ],
+      "meaning": [
+        "拖",
+        "拉",
+        "搬运"
+      ],
+      "phonetic": "/hɔːl/",
+      "part_of_speech": [
+        "verb"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "haul a heavy load",
+        "haul goods by road"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_haul",
+          "type": "association",
+          "title": "费力把重物拖走",
+          "content": "想象用绳把箱子拉走，联想到拖、拉和搬运。再用 long-haul flight 记长途义。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List18.pdf · 第 9 页",
+          "related": [
+            {
+              "term": "lug",
+              "meaning": "拉、拽"
+            },
+            {
+              "term": "drag",
+              "meaning": "拖、拉"
+            },
+            {
+              "term": "hall",
+              "meaning": "礼堂"
+            },
+            {
+              "term": "long haul",
+              "meaning": "长途、漫长的过程"
+            },
+            {
+              "term": "long-haul flight",
+              "meaning": "长途航班"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_emission",
+      "word": "emission",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "emission"
+        }
+      ],
+      "meaning": [
+        "排放"
+      ],
+      "phonetic": "/iˈmɪʃ.ən/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "carbon emissions",
+        "reduce emissions"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_emission",
+          "type": "morphology",
+          "title": "往外送就是排放",
+          "content": "e- 指向外，mit 或 miss 指发送，-ion 把行为或结果变成名词。把向外送记成排放，再对照其他方向的词。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List18.pdf · 第 9 页",
+          "segments": [
+            {
+              "part": "e-/ex-",
+              "meaning": "向外"
+            },
+            {
+              "part": "mit/miss",
+              "meaning": "送、发出"
+            },
+            {
+              "part": "-ion",
+              "meaning": "行为、结果的名词后缀"
+            }
+          ],
+          "related": [
+            {
+              "term": "emit",
+              "meaning": "发出、释放"
+            },
+            {
+              "term": "transmit",
+              "meaning": "传输、传播"
+            },
+            {
+              "term": "submit",
+              "meaning": "递交"
+            },
+            {
+              "term": "dismiss",
+              "meaning": "解散、解雇"
+            },
+            {
+              "term": "omit",
+              "meaning": "省略"
+            },
+            {
+              "term": "commit",
+              "meaning": "承诺、保证、犯错或犯罪"
+            },
+            {
+              "term": "admit",
+              "meaning": "准许进入、承认"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_bistro",
+      "word": "bistro",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "bistro"
+        }
+      ],
+      "meaning": [
+        "小餐馆",
+        "小酒馆"
+      ],
+      "phonetic": "/ˈbiː.strəʊ/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "a local bistro",
+        "a French bistro"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_bistro",
+          "type": "phonetic",
+          "title": "整一杯小酒",
+          "content": "用笔记里的「整一杯小酒」想象街边有几张桌子的小餐馆，也联想到小酒馆。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List18.pdf · 第 10 页",
+          "cue": "整一杯小酒",
+          "related": [
+            {
+              "term": "restaurant",
+              "meaning": "餐厅"
+            },
+            {
+              "term": "pub",
+              "meaning": "酒馆、酒吧"
+            },
+            {
+              "term": "canteen",
+              "meaning": "食堂"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_workforce",
+      "word": "workforce",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "workforce"
+        }
+      ],
+      "meaning": [
+        "劳动力",
+        "劳动人口"
+      ],
+      "phonetic": "/ˈwɜːk.fɔːs/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "a skilled workforce",
+        "enter the workforce"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_workforce",
+          "type": "morphology",
+          "title": "工作的人员力量",
+          "content": "把 work（工作）和 force（人员队伍）连起来，联想到能工作的劳动力或劳动人口。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List18.pdf · 第 10 页",
+          "segments": [
+            {
+              "part": "work",
+              "meaning": "工作"
+            },
+            {
+              "part": "force",
+              "meaning": "力量、人员队伍"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_surpass",
+      "word": "surpass",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "surpass"
+        }
+      ],
+      "meaning": [
+        "超越",
+        "超过"
+      ],
+      "phonetic": "/səˈpɑːs/",
+      "part_of_speech": [
+        "verb"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "surpass expectations",
+        "surpass the previous record"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_surpass",
+          "type": "morphology",
+          "title": "超过原有纪录",
+          "content": "用笔记里的柱状图想象最后一根柱子高过原纪录线，联想到超越、超过。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List18.pdf · 第 10 页",
+          "segments": [
+            {
+              "part": "sur-",
+              "meaning": "在上方、超出"
+            },
+            {
+              "part": "pass",
+              "meaning": "越过、超过"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_frock",
+      "word": "frock",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "frock"
+        }
+      ],
+      "meaning": [
+        "连衣裙"
+      ],
+      "phonetic": "/frɒk/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "a summer frock"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_frock",
+          "type": "association",
+          "title": "青蛙唱摇滚",
+          "content": "用「青蛙唱摇滚」记发音，再把画面里的连衣裙接到 frock 上。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List18.pdf · 第 10 页",
+          "cue": "frog + rock（青蛙唱摇滚）",
+          "related": [
+            {
+              "term": "frog",
+              "meaning": "青蛙"
+            },
+            {
+              "term": "rock",
+              "meaning": "摇滚乐"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_exhibition",
+      "word": "exhibition",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "exhibition"
+        }
+      ],
+      "meaning": [
+        "展览",
+        "展出"
+      ],
+      "phonetic": "/ˌek.sɪˈbɪʃ.ən/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "an art exhibition",
+        "hold an exhibition"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_whereas",
+      "word": "whereas",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "whereas"
+        }
+      ],
+      "meaning": [
+        "然而",
+        "而",
+        "反之"
+      ],
+      "phonetic": "/weərˈæz/",
+      "part_of_speech": [
+        "conjunction"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "whereas the opposite is true"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_overlapping",
+      "word": "overlapping",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "overlapping"
+        }
+      ],
+      "meaning": [
+        "相互重叠的",
+        "部分交叉的"
+      ],
+      "phonetic": "/ˌəʊ.vəˈlæp.ɪŋ/",
+      "part_of_speech": [
+        "adjective"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "overlapping responsibilities",
+        "overlapping interests"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": "首页单列的形容词用法，可与 List 3 的 overlap 对照。"
+    },
+    {
+      "id": "word_pregnancy",
+      "word": "pregnancy",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "pregnancy"
+        }
+      ],
+      "meaning": [
+        "怀孕",
+        "妊娠",
+        "孕期"
+      ],
+      "phonetic": "/ˈpreɡ.nən.si/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "during pregnancy",
+        "a pregnancy test"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_confirmation",
+      "word": "confirmation",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "confirmation"
+        }
+      ],
+      "meaning": [
+        "确认",
+        "证实",
+        "确认通知"
+      ],
+      "phonetic": "/ˌkɒn.fəˈmeɪ.ʃən/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "written confirmation",
+        "booking confirmation"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_premise",
+      "word": "premise",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "premise"
+        }
+      ],
+      "meaning": [
+        "前提",
+        "假定"
+      ],
+      "phonetic": "/ˈprem.ɪs/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "a basic premise",
+        "on the premise that"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_sympathy",
+      "word": "sympathy",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "sympathy"
+        }
+      ],
+      "meaning": [
+        "同情",
+        "慰问",
+        "赞同"
+      ],
+      "phonetic": "/ˈsɪm.pə.θi/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "express sympathy",
+        "have sympathy for"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_multinational",
+      "word": "multinational",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "multinational"
+        }
+      ],
+      "meaning": [
+        "跨国的",
+        "跨国公司"
+      ],
+      "phonetic": "/ˌmʌl.tiˈnæʃ.ən.əl/",
+      "part_of_speech": [
+        "adjective",
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "a multinational company"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_constitute",
+      "word": "constitute",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "constitude"
+        }
+      ],
+      "meaning": [
+        "构成",
+        "组成",
+        "被视为",
+        "算作"
+      ],
+      "phonetic": "/ˈkɒn.stɪ.tʃuːt/",
+      "part_of_speech": [
+        "verb"
+      ],
+      "example": "Local residents constitute most of the volunteers.",
+      "example_zh": "当地居民构成志愿者队伍的主体。",
+      "collocations": [
+        "constitute a threat",
+        "constitute a large share"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": "首页写作 constitude，规范词形为 constitute，保留原写法供核对。"
+    },
+    {
+      "id": "word_deceive",
+      "word": "deceive",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "deceive"
+        }
+      ],
+      "meaning": [
+        "欺骗",
+        "蒙骗"
+      ],
+      "phonetic": "/dɪˈsiːv/",
+      "part_of_speech": [
+        "verb"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "deceive the public",
+        "deceive someone into doing something"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_procession",
+      "word": "procession",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "procession"
+        }
+      ],
+      "meaning": [
+        "行进的队列",
+        "游行队伍"
+      ],
+      "phonetic": "/prəˈseʃ.ən/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "a funeral procession",
+        "join the procession"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_crash",
+      "word": "crash",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "crash"
+        }
+      ],
+      "meaning": [
+        "碰撞",
+        "坠毁",
+        "暴跌",
+        "崩溃"
+      ],
+      "phonetic": "/kræʃ/",
+      "part_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "a car crash",
+        "the stock market crashed",
+        "a system crash"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_sociology",
+      "word": "sociology",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "sociology"
+        }
+      ],
+      "meaning": [
+        "社会学"
+      ],
+      "phonetic": "/ˌsəʊ.siˈɒl.ə.dʒi/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "study sociology",
+        "the sociology of education"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_violent",
+      "word": "violent",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "violent"
+        }
+      ],
+      "meaning": [
+        "暴力的",
+        "剧烈的",
+        "猛烈的"
+      ],
+      "phonetic": "/ˈvaɪə.lənt/",
+      "part_of_speech": [
+        "adjective"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "violent behaviour",
+        "a violent storm"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_violence",
+      "word": "violence",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "violence"
+        }
+      ],
+      "meaning": [
+        "暴力",
+        "暴行"
+      ],
+      "phonetic": "/ˈvaɪə.ləns/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "domestic violence",
+        "prevent violence"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_violate",
+      "word": "violate",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "violate"
+        }
+      ],
+      "meaning": [
+        "违反",
+        "侵犯"
+      ],
+      "phonetic": "/ˈvaɪ.ə.leɪt/",
+      "part_of_speech": [
+        "verb"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "violate the law",
+        "violate someone’s privacy"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_epidemic",
+      "word": "epidemic",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "epidemic"
+        }
+      ],
+      "meaning": [
+        "流行病",
+        "（尤指坏事的）泛滥"
+      ],
+      "phonetic": "/ˌep.ɪˈdem.ɪk/",
+      "part_of_speech": [
+        "noun",
+        "adjective"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "a flu epidemic",
+        "epidemic levels"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_appliance",
+      "word": "appliance",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "appliance"
+        }
+      ],
+      "meaning": [
+        "电器",
+        "器具"
+      ],
+      "phonetic": "/əˈplaɪ.əns/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "household appliances",
+        "kitchen appliances"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_facility",
+      "word": "facility",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "facility"
+        }
+      ],
+      "meaning": [
+        "设施",
+        "场所",
+        "便利条件"
+      ],
+      "phonetic": "/fəˈsɪl.ə.ti/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "sports facilities",
+        "a research facility"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_consolation",
+      "word": "consolation",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "consolation"
+        }
+      ],
+      "meaning": [
+        "安慰",
+        "慰藉"
+      ],
+      "phonetic": "/ˌkɒn.səˈleɪ.ʃən/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "a source of consolation",
+        "a consolation prize"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_console",
+      "word": "console",
+      "list_ids": [
+        18
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 18,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-18",
+          "raw": "console"
+        }
+      ],
+      "meaning": [
+        "安慰",
+        "控制台",
+        "游戏机"
+      ],
+      "phonetic": "/kənˈsəʊl/；/ˈkɒn.səʊl/",
+      "part_of_speech": [
+        "verb",
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "console a friend",
+        "a games console",
+        "a control console"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": "动词与名词的重音不同，音标按动词、名词顺序排列。"
     }
   ]
 }
