@@ -113,6 +113,12 @@ apparently 以「看来、似乎、据说」为常用义。fragrance 的「打�
 
 首页 constitude 转写为 [constitute](https://dictionary.cambridge.org/dictionary/english/constitute)，原写法保留。glamor 沿用详注的英式拼写 glamour，troupe 采用首页拼写并保留详注差异。个别手写口诀中不清晰的字采用可辨认的核心短语或原图的场景。29 条联想见 [List 18 文字笔记](notes/list_18.md)。
 
+## List 19 核对
+
+第 1 页共 46 个条目，○ 陌生 28 个、△ 模糊 18 个。左下方单列的 encase 和 unbiased 延续 ○ 组，两词均有第 10 页详注。○ 词沿用第 2～10 页手写核心义，图示、口诀和词块转写为文字。△ 词补写常用释义，罕见词 limitate 按字典所载保留候选释义。本 List 与既有 18 个 List 无同词形重复。
+
+首页 limitate 保留原拼写，候选形容词义据 [Webster’s 1913](https://www.websters1913.com/words/Limitate)，请核对教材原词。详注中 shatter 的搭配 shutter glass、shutter one’s dream 按词条拼写整理，破裂对照 crank 按语境转写为 crack。trek 的关联词 excrusion 整理为 excursion，encase 的被动搭配补足为 be encased in sth.。详见 [List 19 文字笔记](notes/list_19.md)。
+
 ## 确认方法
 
 - 仅核对图片：修改主表 Transcription 为 reviewed，或在应用预览中确认导入。

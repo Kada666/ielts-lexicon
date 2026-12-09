@@ -240,6 +240,21 @@ describe('图片转录与 Markdown',()=>{
   })]);
   expect(parseVocabulary(JSON.parse(readFileSync('data/vocabulary.list_18.json','utf8'))).words).toEqual(list18);
  });
+ it('List 19 保留手写释义、页码和罕见词原拼写',()=>{
+  const list19=words.filter(w=>w.list_ids.includes(19));
+  const unfamiliar=list19.filter(w=>w.origins.some(origin=>origin.list===19&&origin.symbol==='○'));
+  expect(list19).toHaveLength(46);
+  expect(unfamiliar).toHaveLength(28);
+  expect(list19.filter(w=>w.origins.some(origin=>origin.list===19&&origin.symbol==='△'))).toHaveLength(18);
+  expect(unfamiliar.every(w=>w.mnemonics.length===1&&w.mnemonics[0].source==='user'
+   &&w.mnemonics[0].status==='needs_review'&&/List19\.pdf · 第 (?:[2-9]|10) 页/.test(w.mnemonics[0].reference??''))).toBe(true);
+  expect(list19.find(w=>w.word==='shatter')).toMatchObject({meaning:['粉碎','使希望破灭'],mnemonics:[{cue:'杀了它'}]});
+  expect(list19.find(w=>w.word==='encase')).toMatchObject({meaning:['封装','包裹'],origins:[{list:19,symbol:'○'}]});
+  expect(list19.find(w=>w.word==='unbiased')).toMatchObject({meaning:['没偏见的','公正的'],origins:[{list:19,symbol:'○'}]});
+  expect(list19.find(w=>w.word==='limitate')).toMatchObject({notes:expect.stringContaining('教材原词请核对'),
+   origins:[{list:19,raw:'limitate',symbol:'△'}],transcription_status:'needs_review'});
+  expect(parseVocabulary(JSON.parse(readFileSync('data/vocabulary.list_19.json','utf8'))).words).toEqual(list19);
+ });
 });
 describe('复习调度',()=>{
  it('陌生词首轮间隔更短，模糊与遗忘各有独立规则',()=>{

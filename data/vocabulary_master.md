@@ -745,6 +745,52 @@
 | 18 | facility | uncertain | △ | 设施；场所；便利条件 |    | needs_review | needs_review |
 | 18 | consolation | uncertain | △ | 安慰；慰藉 |    | needs_review | needs_review |
 | 18 | console | uncertain | △ | 安慰；控制台；游戏机 | 动词与名词的重音不同，音标按动词、名词顺序排列。 | needs_review | needs_review |
+| 19 | unravel | unknown | ○ | 解开谜团；瓦解 |  | needs_review | needs_review |
+| 19 | sundial | unknown | ○ | 日晷 |  | needs_review | needs_review |
+| 19 | overrate | unknown | ○ | 高估 |  | needs_review | needs_review |
+| 19 | dormant | unknown | ○ | 休眠的 |  | needs_review | needs_review |
+| 19 | engrave | unknown | ○ | 雕刻；使铭记 |  | needs_review | needs_review |
+| 19 | arcade | unknown | ○ | 拱廊；商业街；电子游戏厅 |  | needs_review | needs_review |
+| 19 | commentary | unknown | ○ | 解说；评论 |  | needs_review | needs_review |
+| 19 | mock | unknown | ○ | 嘲笑；模拟的 |  | needs_review | needs_review |
+| 19 | shatter | unknown | ○ | 粉碎；使希望破灭 | 第 5 页搭配中的 shutter、crank 按玻璃粉碎及破裂程度的语境分别转写为 shatter、crack。词条沿用首页 shatter。 | needs_review | needs_review |
+| 19 | truce | unknown | ○ | 休战；停战协议 |  | needs_review | needs_review |
+| 19 | stainless | unknown | ○ | 无污渍的；不生锈的 |  | needs_review | needs_review |
+| 19 | hallowed | unknown | ○ | 神圣的 |  | needs_review | needs_review |
+| 19 | relevance | unknown | ○ | 相关性 |  | needs_review | needs_review |
+| 19 | laterality | unknown | ○ | 偏向某一边的特性 |  | needs_review | needs_review |
+| 19 | trek | unknown | ○ | 长途跋涉；艰难行进 | 第 7 页相关词 excrusion 按「短途旅行」转写为 excursion。 | needs_review | needs_review |
+| 19 | daunt | unknown | ○ | 使畏惧；使失去信心 |  | needs_review | needs_review |
+| 19 | itinerary | unknown | ○ | 行程；旅行路线 |  | needs_review | needs_review |
+| 19 | acclimatise | unknown | ○ | 使适应气候；使适应环境 |  | needs_review | needs_review |
+| 19 | forthcoming | unknown | ○ | 即将到来；愿意透露 |  | needs_review | needs_review |
+| 19 | integral | unknown | ○ | 完整的；不可或缺的 |  | needs_review | needs_review |
+| 19 | liquor | unknown | ○ | 酒；烈酒 |  | needs_review | needs_review |
+| 19 | presence | unknown | ○ | 存在；出席 |  | needs_review | needs_review |
+| 19 | blast | unknown | ○ | 爆炸；冲击波 |  | needs_review | needs_review |
+| 19 | greatly | unknown | ○ | 显著地；极大地 |  | needs_review | needs_review |
+| 19 | sporadically | unknown | ○ | 偶发地；零星地 |  | needs_review | needs_review |
+| 19 | incendiary | unknown | ○ | 放火的；煽动性的 |  | needs_review | needs_review |
+| 19 | encase | unknown | ○ | 封装；包裹 |  | needs_review | needs_review |
+| 19 | unbiased | unknown | ○ | 没偏见的；公正的 |  | needs_review | needs_review |
+| 19 | toxic | uncertain | △ | 有毒的；有害的 |  | needs_review | needs_review |
+| 19 | utilise | uncertain | △ | 利用；使用 |  | needs_review | needs_review |
+| 19 | utility | uncertain | △ | 实用性；用途；公用设施 |  | needs_review | needs_review |
+| 19 | conformity | uncertain | △ | 遵从；符合；从众 |  | needs_review | needs_review |
+| 19 | disrespectful | uncertain | △ | 不尊重的；失礼的 |  | needs_review | needs_review |
+| 19 | territory | uncertain | △ | 领土；领地；领域 |  | needs_review | needs_review |
+| 19 | slip | uncertain | △ | 滑倒；滑落；溜走；小纸条 |  | needs_review | needs_review |
+| 19 | split | uncertain | △ | 分裂；分开；裂开；分歧 |  | needs_review | needs_review |
+| 19 | eruption | uncertain | △ | 喷发；爆发 |  | needs_review | needs_review |
+| 19 | assignment | uncertain | △ | 作业；任务；分派 |  | needs_review | needs_review |
+| 19 | assign | uncertain | △ | 分派；指派；分配 |  | needs_review | needs_review |
+| 19 | reluctant | uncertain | △ | 不情愿的；勉强的 |  | needs_review | needs_review |
+| 19 | regularity | uncertain | △ | 规律性；经常性 |  | needs_review | needs_review |
+| 19 | acknowledge | uncertain | △ | 承认；确认收到；致谢 |  | needs_review | needs_review |
+| 19 | limitate | uncertain | △ | 有明确边界的（罕见） | 沿用首页 limitate。Webster’s 1913 收有此罕见形容词；教材原词请核对。 | needs_review | needs_review |
+| 19 | advocate | uncertain | △ | 提倡；拥护；倡导者 |  | needs_review | needs_review |
+| 19 | spouse | uncertain | △ | 配偶 |  | needs_review | needs_review |
+| 19 | expansion | uncertain | △ | 扩张；扩大；膨胀 |  | needs_review | needs_review |
 
 ## 词条补充资料
 
@@ -5548,6 +5594,52 @@
   {"word":"appliance","phonetic":"/əˈplaɪ.əns/","part_of_speech":["noun"],"collocations":["household appliances","kitchen appliances"]},
   {"word":"facility","phonetic":"/fəˈsɪl.ə.ti/","part_of_speech":["noun"],"collocations":["sports facilities","a research facility"]},
   {"word":"consolation","phonetic":"/ˌkɒn.səˈleɪ.ʃən/","part_of_speech":["noun"],"collocations":["a source of consolation","a consolation prize"]},
-  {"word":"console","phonetic":"/kənˈsəʊl/；/ˈkɒn.səʊl/","part_of_speech":["verb","noun"],"collocations":["console a friend","a games console","a control console"]}
+  {"word":"console","phonetic":"/kənˈsəʊl/；/ˈkɒn.səʊl/","part_of_speech":["verb","noun"],"collocations":["console a friend","a games console","a control console"]},
+  {"word":"unravel","phonetic":"/ʌnˈræv.əl/","part_of_speech":["verb"],"collocations":["unravel a mystery","a plan begins to unravel"]},
+  {"word":"sundial","phonetic":"/ˈsʌn.daɪəl/","part_of_speech":["noun"]},
+  {"word":"overrate","phonetic":"/ˌəʊ.vəˈreɪt/","part_of_speech":["verb"],"collocations":["slightly overrated"],"example":"I think this model is slightly overrated.","example_zh":"我认为这款模型有点被高估了。"},
+  {"word":"dormant","phonetic":"/ˈdɔː.mənt/","part_of_speech":["adjective"],"collocations":["a dormant volcano","lie dormant"]},
+  {"word":"engrave","phonetic":"/ɪnˈɡreɪv/","part_of_speech":["verb"],"collocations":["engrave a name","be engraved on one’s memory"],"example":"That moment is permanently engraved on my memory.","example_zh":"那一刻深深刻在我的记忆里。"},
+  {"word":"arcade","phonetic":"/ɑːˈkeɪd/","part_of_speech":["noun"],"collocations":["a shopping arcade","arcade game"]},
+  {"word":"commentary","phonetic":"/ˈkɒm.ən.tər.i/","part_of_speech":["noun"],"collocations":["live commentary","political commentary"]},
+  {"word":"mock","phonetic":"/mɒk/","part_of_speech":["verb","adjective"],"collocations":["mock exam","mock interview"]},
+  {"word":"shatter","phonetic":"/ˈʃæt.ər/","part_of_speech":["verb"],"collocations":["shatter glass","shatter someone’s dreams"]},
+  {"word":"truce","phonetic":"/truːs/","part_of_speech":["noun"],"collocations":["agree to a truce","a temporary truce"]},
+  {"word":"stainless","phonetic":"/ˈsteɪn.ləs/","part_of_speech":["adjective"],"collocations":["stainless steel"]},
+  {"word":"hallowed","phonetic":"/ˈhæl.əʊd/","part_of_speech":["adjective"],"collocations":["hallowed ground"]},
+  {"word":"relevance","phonetic":"/ˈrel.ə.vəns/","part_of_speech":["noun"],"collocations":["relevance to the topic","of direct relevance"]},
+  {"word":"laterality","phonetic":"/ˌlæt.ərˈæl.ə.ti/","part_of_speech":["noun"],"collocations":["hand laterality"]},
+  {"word":"trek","phonetic":"/trek/","part_of_speech":["noun","verb"],"collocations":["a long trek","trek through the mountains"]},
+  {"word":"daunt","phonetic":"/dɔːnt/","part_of_speech":["verb"],"collocations":["be daunted by","a daunting task"]},
+  {"word":"itinerary","phonetic":"/aɪˈtɪn.ər.ər.i/","part_of_speech":["noun"],"collocations":["a travel itinerary","plan an itinerary"]},
+  {"word":"acclimatise","phonetic":"/əˈklaɪ.mə.taɪz/","part_of_speech":["verb"],"collocations":["acclimatise to a new environment"],"example":"International students may need time to acclimatise to a new cultural environment.","example_zh":"国际学生可能需要一定时间来适应新的文化环境。"},
+  {"word":"forthcoming","phonetic":"/ˌfɔːθˈkʌm.ɪŋ/","part_of_speech":["adjective"],"collocations":["the forthcoming election","be forthcoming about the details"]},
+  {"word":"integral","phonetic":"/ˈɪn.tɪ.ɡrəl/","part_of_speech":["adjective"],"collocations":["an integral part of education"],"example":"Technology has become an integral part of modern education.","example_zh":"技术已经成为现代教育不可或缺的一部分。"},
+  {"word":"liquor","phonetic":"/ˈlɪk.ər/","part_of_speech":["noun"],"collocations":["hard liquor"]},
+  {"word":"presence","phonetic":"/ˈprez.əns/","part_of_speech":["noun"],"collocations":["the presence of oxygen","in someone’s presence"],"example":"The presence of oxygen is essential for this reaction.","example_zh":"氧气的存在对于这一反应至关重要。"},
+  {"word":"blast","phonetic":"/blɑːst/","part_of_speech":["noun","verb"],"collocations":["a bomb blast","a powerful blast"]},
+  {"word":"greatly","phonetic":"/ˈɡreɪt.li/","part_of_speech":["adverb"],"collocations":["greatly improve","greatly reduce","greatly enhance"]},
+  {"word":"sporadically","phonetic":"/spəˈræd.ɪ.kəl.i/","part_of_speech":["adverb"],"collocations":["occur sporadically"]},
+  {"word":"incendiary","phonetic":"/ɪnˈsen.di.ə.ri/","part_of_speech":["adjective"],"collocations":["an incendiary device","incendiary remarks"]},
+  {"word":"encase","phonetic":"/ɪnˈkeɪs/","part_of_speech":["verb"],"collocations":["be encased in glass"]},
+  {"word":"unbiased","phonetic":"/ʌnˈbaɪ.əst/","part_of_speech":["adjective"],"collocations":["an unbiased assessment","an unbiased observer"]},
+  {"word":"toxic","phonetic":"/ˈtɒk.sɪk/","part_of_speech":["adjective"],"collocations":["toxic substances","toxic waste"]},
+  {"word":"utilise","phonetic":"/ˈjuː.tɪ.laɪz/","part_of_speech":["verb"],"collocations":["utilise available resources"]},
+  {"word":"utility","phonetic":"/juːˈtɪl.ə.ti/","part_of_speech":["noun"],"collocations":["public utilities","the utility of the method"]},
+  {"word":"conformity","phonetic":"/kənˈfɔː.mə.ti/","part_of_speech":["noun"],"collocations":["in conformity with regulations","social conformity"]},
+  {"word":"disrespectful","phonetic":"/ˌdɪs.rɪˈspekt.fəl/","part_of_speech":["adjective"],"collocations":["be disrespectful to someone"]},
+  {"word":"territory","phonetic":"/ˈter.ɪ.tər.i/","part_of_speech":["noun"],"collocations":["disputed territory","explore new territory"]},
+  {"word":"slip","phonetic":"/slɪp/","part_of_speech":["verb","noun"],"collocations":["slip on the wet floor","a slip of paper"]},
+  {"word":"split","phonetic":"/splɪt/","part_of_speech":["verb","noun"],"collocations":["split into groups","a split in the party"]},
+  {"word":"eruption","phonetic":"/ɪˈrʌp.ʃən/","part_of_speech":["noun"],"collocations":["a volcanic eruption"]},
+  {"word":"assignment","phonetic":"/əˈsaɪn.mənt/","part_of_speech":["noun"],"collocations":["complete an assignment","a work assignment"]},
+  {"word":"assign","phonetic":"/əˈsaɪn/","part_of_speech":["verb"],"collocations":["assign a task to someone","assign roles"]},
+  {"word":"reluctant","phonetic":"/rɪˈlʌk.tənt/","part_of_speech":["adjective"],"collocations":["be reluctant to speak"]},
+  {"word":"regularity","phonetic":"/ˌreɡ.jəˈlær.ə.ti/","part_of_speech":["noun"],"collocations":["with remarkable regularity"]},
+  {"word":"acknowledge","phonetic":"/əkˈnɒl.ɪdʒ/","part_of_speech":["verb"],"collocations":["acknowledge a mistake","acknowledge receipt"]},
+  {"word":"limitate","part_of_speech":["adjective"]},
+  {"word":"advocate","phonetic":"/ˈæd.və.keɪt/（动词）；/ˈæd.və.kət/（名词）","part_of_speech":["verb","noun"],"collocations":["advocate reform","an advocate for change"]},
+  {"word":"spouse","phonetic":"/spaʊs/","part_of_speech":["noun"],"collocations":["a surviving spouse"]},
+  {"word":"expansion","phonetic":"/ɪkˈspæn.ʃən/","part_of_speech":["noun"],"collocations":["economic expansion","thermal expansion"]}
 ]
 ```
