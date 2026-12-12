@@ -44,9 +44,13 @@ export function compareCardRounds(left: CardRound, right: CardRound) {
     || left.updated_at - right.updated_at || left.change_id.localeCompare(right.change_id);
 }
 
-export function newCardRound(word_ids: string[], previous?: CardRound | null): CardRound {
+// The custom UUID v8 subtype 8da1 distinguishes daily batches from free practice
+// across devices without extending the existing round document.
+export const isDailyRound = (round?: CardRound) => round?.id.slice(14, 18) === '8da1';
+export function newCardRound(word_ids: string[], previous?: CardRound | null, daily = false): CardRound {
   const now = Math.max(Date.now(), (previous?.started_at ?? 0) + 1);
-  return { id: crypto.randomUUID(), started_at: now, updated_at: now,
+  const uuid = crypto.randomUUID();
+  return { id: daily ? uuid.slice(0, 14) + '8da1' + uuid.slice(18) : uuid, started_at: now, updated_at: now,
     change_id: crypto.randomUUID(), word_ids, cursor: 0, scores: {}, status: 'active' };
 }
 

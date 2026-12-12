@@ -102,6 +102,7 @@ function validateProgress(p: unknown, ids: Set<string>): asserts p is Progress {
   assert(record(p) && ids.has(String(p.word_id)) && ['new','learning','review','mastered'].includes(String(p.state)) && (p.algorithm === 'simple-v1' || p.algorithm === 'recall-v2'), '复习状态或算法无效');
   assert(['due','interval','streak','lapses','reviews'].every(k => finite(p[k])), '复习数值无效');
   assert(finite(p.lapses) && finite(p.reviews) && finite(p.streak) && ['streak','lapses','reviews'].every(k => Number.isInteger(p[k])) && p.lapses <= p.reviews && p.streak <= p.reviews, '复习计数无效');
+  assert(p.recovery_days === undefined || (finite(p.recovery_days) && p.recovery_days <= 3), '短时重练间隔无效');
   assert(p.last_review === null || finite(p.last_review), '复习时间无效');
   if (p.algorithm === 'recall-v2') {
     assert(finite(p.stability_days) && (p.reviews ? p.stability_days > 0 : p.stability_days === 0), '记忆稳定度无效');
@@ -139,7 +140,11 @@ export function parseBackup(input: unknown): Backup {
   assert(rows.progress.length === words.length && new Set(rows.progress.map(p=>p.word_id)).size === words.length, '每词必须有且只有一条复习状态');
   rows.progress.forEach(p => validateProgress(p, ids));
   assert(new Set(rows.reviews.map(r=>r.id)).size === rows.reviews.length && rows.reviews.length <= 1000000, '历史 ID 重复或条目过多');
-  rows.reviews.forEach(r => { assert(validReviewEvent(r) && ids.has(r.word_id), '复习历史无效'); validateProgress(r.before, ids); validateProgress(r.after, ids); assert(r.before.word_id === r.word_id && r.after.word_id === r.word_id, '历史关联不匹配'); });
+  rows.reviews.forEach(r => {
+    const timing = r?.card_timing;
+    assert(timing === undefined || (record(timing) && !r.attempt && Number.isSafeInteger(timing.recall_ms)
+      && Number.isSafeInteger(timing.study_ms) && timing.study_ms >= timing.recall_ms && timing.recall_ms >= 0), '闪卡计时无效');
+    assert(validReviewEvent(r) && ids.has(r.word_id), '复习历史无效'); validateProgress(r.before, ids); validateProgress(r.after, ids); assert(r.before.word_id === r.word_id && r.after.word_id === r.word_id, '历史关联不匹配'); });
   assert(new Set(rows.overrides.map(o=>o.word_id)).size === rows.overrides.length, '个人修改 ID 重复');
   rows.overrides.forEach(o => {
     assert(ids.has(o.word_id) && strings(o.meaning) && o.meaning.some(m=>m.trim()) && typeof o.example === 'string' && typeof o.example_zh === 'string' && strings(o.collocations) && finite(o.updated_at), '个人修改无效');
@@ -150,6 +155,7 @@ export function parseBackup(input: unknown): Backup {
   });
   const settings = b.settings;
   assert(record(settings) && ['phonetic','mnemonics','example'].every(k => typeof settings[k] === 'boolean') && Number.isInteger(settings.daily_limit) && Number(settings.daily_limit) >= 1 && Number(settings.daily_limit) <= 500, '设置无效');
+  assert(settings.daily_minutes === undefined || [15,20,30,45,60].includes(Number(settings.daily_minutes)) && typeof settings.daily_minutes === 'number', '背诵时长无效');
   assert(settings.text_size === undefined || ['standard','large','extra-large'].includes(String(settings.text_size)), '字号设置无效');
   assert(typeof input.exported_at === 'string' && Number.isFinite(Date.parse(input.exported_at)), '备份时间无效');
   return structuredClone(b) as unknown as Backup;

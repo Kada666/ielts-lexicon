@@ -10,6 +10,16 @@ import { useMnemonicSync } from '../sync/useMnemonicSync';
 import { useCardRoundSync, type CardRoundSyncState } from '../sync/useCardRoundSync';
 import { firestoreCode } from '../sync/retry';
 
+function listRanges(ids:number[]){
+ const ranges:string[]=[];
+ for(let i=0;i<ids.length;i++){
+  const first=ids[i];
+  while(ids[i+1]===ids[i]+1)i++;
+  ranges.push(first===ids[i]?String(first):first+'–'+ids[i]);
+ }
+ return ranges.join('、');
+}
+
 function loadConfig():FirebaseOptions|null{
  try{
   const options=JSON.parse(import.meta.env.VITE_FIREBASE_CONFIG??'null');
@@ -247,33 +257,35 @@ export default function CloudSync({repo,snapshot,bundled,online,visible,refresh,
  else if(remoteImports){
   const synced=remoteImports.filter(ref=>localImports.has(importRefId(ref)));
   const lists=[...new Set(synced.map(ref=>ref.list))].sort((left,right)=>left-right);
-  importStatus=`已同步 ${new Set(synced.map(ref=>ref.word_id)).size} 个内置词汇${lists.length?' · List '+lists.join('、'):''}`;
+  importStatus=`已同步 ${new Set(synced.map(ref=>ref.word_id)).size} 个内置词汇${lists.length?' · List '+listRanges(lists):''}`;
  }
  if(!visible)return null;
  return <section className="panel settings-panel cloud-sync" aria-label="跨设备同步">
-  <h3>跨设备同步</h3>
+  <div className="sync-heading"><h2>跨设备同步</h2>
+   {session&&<span>{session.user.email}</span>}
+  </div>
   {!config?<p>云端同步尚未配置。复习记录当前保存在本机，可在「导入与备份」导出。</p>:
    !session?<form onSubmit={login}><p>电脑和手机登录同一个账号并启用同步，可同步内置词汇、评分记录、到期时间和未完成的闪卡轮次。</p>
     <label>邮箱<input name="email" type="email" autoComplete="username" required/></label>
     <label>密码<input name="password" type="password" autoComplete="current-password" required/></label>
     <button className="primary" disabled={!cloud||action}>登录</button>
    </form>:<>
-    <p>{session.user.email}</p>
     {session.conflict?<p>此浏览器已绑定另一个同步账号。请用独立浏览器配置文件登录。</p>:
      session.linked?<>
-      <p role="status">{status}</p>
-      <p role="status">{importStatus}</p>
-      {cardRoundSync.status&&<p role="status">{cardRoundSync.status}</p>}
+      <dl className="sync-rows">
+       <div><dt>复习历史</dt><dd role="status">{status}</dd></div>
+       <div><dt>内置词库</dt><dd role="status">{importStatus}</dd></div>
+       {roundStatus&&<div><dt>闪卡续接</dt><dd role="status">{roundStatus}</dd></div>}
+      </dl>
       {missingImports.length>importDownloads.length&&<p>有新词需要最新版看板，联网刷新后可继续同步。</p>}
       {missing.length>downloads.length&&<p>另有 {missing.length-downloads.length} 条记录需先导入对应词条。</p>}
-      <label className="setting-row"><div><strong>同步个人联想</strong><p>将本机的联想、口诀、词块和关联词保存到此账号。要在另一台设备接收，请在那边也开启此项。</p></div><input type="checkbox" aria-label="同步个人联想" checked={mnemonicSync.enabled} disabled={mnemonicSync.saving} onChange={e=>void mnemonicSync.toggle(e.target.checked)}/></label>
-      {mnemonicSync.enabled&&<p role="status">{mnemonicSync.status}</p>}
+      <label className="setting-row"><div><strong>同步个人联想</strong><p>两端开启后，同步联想、口诀、词块和关联词。</p>{mnemonicSync.enabled&&<p className="note-state" role="status">{mnemonicSync.status}</p>}</div><input type="checkbox" aria-label="同步个人联想" checked={mnemonicSync.enabled} disabled={mnemonicSync.saving} onChange={e=>void mnemonicSync.toggle(e.target.checked)}/></label>
       {mnemonicSync.enabled&&mnemonicSync.missing>0&&<p>有 {mnemonicSync.missing} 个词的联想等待对应词条。内置词会随词库同步，自建词需先在本机导入。</p>}
       {mnemonicSync.enabled&&mnemonicSync.oversized>0&&<p>有 {mnemonicSync.oversized} 个词的联想无法上传，内容仍保存在本机，可导出备份。</p>}
       <button className="primary" disabled={!online||uploading||uploadingImports||mnemonicSync.uploading||!cardRoundSync.canRetry} onClick={syncNow}>{error||importError||mnemonicSync.error||cardRoundSync.error?'重试同步':'立即同步'}</button>
      </>:
      <><p>此设备尚未启用同步。启用后会把已导入的内置词汇与复习历史合并到此账号。</p><button className="primary" disabled={action} onClick={()=>void link()}>同步本机进度</button></>}
-    <button className="secondary" disabled={action} onClick={()=>void logout()}>退出登录</button>
+    <button className="text-button signout" disabled={action} onClick={()=>void logout()}>退出登录</button>
    </>}
   {error&&<p role="alert">{error}</p>}
   {importError&&<p role="alert">{importError}</p>}

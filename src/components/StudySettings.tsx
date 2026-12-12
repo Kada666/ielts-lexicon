@@ -1,0 +1,60 @@
+import { BookOpen, HardDrive, ShieldCheck, SlidersHorizontal, Timer, Volume2 } from 'lucide-react';
+import type { Settings } from '../types';
+import { DAILY_NEW_LIMIT } from '../review/daily';
+
+interface Props {
+  settings: Settings;
+  busy: boolean;
+  offlineReady: boolean;
+  save: (patch: Partial<Settings>) => void;
+  persist: () => void;
+}
+
+export default function StudySettings({ settings, busy, offlineReady, save, persist }: Props) {
+  return <div className="settings-sections">
+    <section className="panel settings-panel">
+      <h2><Timer/>每日背诵</h2>
+      <label className="setting-row">
+        <div><strong>每日闪卡目标</strong><p>按本机已评分的闪卡统计，达到目标后可继续。</p></div>
+        <select aria-label="每日闪卡目标" value={settings.daily_minutes ?? 30} disabled={busy}
+          onChange={e=>save({daily_minutes:+e.target.value})}>
+          {[15,20,30,45,60].map(n=><option key={n} value={n}>{n} 分钟</option>)}
+        </select>
+      </label>
+      <label className="setting-row">
+        <div><strong>每轮复习上限</strong><p>每日背诵按最近速度分轮，优先重练到期错词，每天最多加 {DAILY_NEW_LIMIT} 个新词。</p></div>
+        <select aria-label="每轮复习上限" value={settings.daily_limit} disabled={busy} onChange={e=>save({daily_limit:+e.target.value})}>
+          {[10,20,30,50,100,200,500].map(n=><option key={n} value={n}>{n} 词</option>)}
+        </select>
+      </label>
+      <details><summary><BookOpen/>闪卡如何评分</summary>
+        <p>想不起来或猜错，10 分钟后重练。靠拆词或口诀想对，选「联想想起」。看到就知道，选「直接想起」，下次间隔更长。</p>
+        <p>后台只记录首次翻开前的回忆用时，不按秒数评分。学习时长还包括看答案，切到后台或编辑联想时暂停。用时只存本机，随完整备份导出。</p>
+      </details>
+    </section>
+    <section className="panel settings-panel">
+      <h2><SlidersHorizontal/>页面与闪卡显示</h2>
+      <label className="setting-row"><strong>全局字号</strong>
+        <select aria-label="全局字号" value={settings.text_size ?? 'standard'} disabled={busy} onChange={e=>save({text_size:e.target.value as Settings['text_size']})}>
+          <option value="standard">标准</option><option value="large">大</option><option value="extra-large">特大</option>
+        </select>
+      </label>
+      {([['phonetic','显示音标'],['mnemonics','默认显示记忆方法']] as const).map(([key,label])=>
+        <label className="setting-row" key={key}><strong>{label}</strong>
+          <input type="checkbox" checked={settings[key]} disabled={busy} onChange={e=>save({[key]:e.target.checked})}/>
+        </label>)}
+      <details><summary><Volume2/>单词发音</summary>
+        <p>点音标或喇叭听英式发音。离线朗读需在设备上安装 English (UK) 语音。没有本地语音时，仍可断网翻卡和评分。</p>
+      </details>
+    </section>
+    <section className="panel settings-panel storage-panel">
+      <h2><HardDrive/>本地与离线</h2>
+      <div className="setting-row">
+        <div><strong>{offlineReady?'离线缓存已就绪，可断网复习。':'离线缓存尚未就绪，请联网打开并等待。'}</strong>
+          <p>清除站点数据可能丢失本机记录，建议定期导出完整 JSON 备份。</p></div>
+        <button className="secondary" disabled={busy} onClick={persist}><ShieldCheck size={16}/> 请求持久存储</button>
+      </div>
+      <details><summary>安装到设备</summary><p>首次打开需要联网。桌面端使用 HTTPS 或 localhost，iPad 可用 Safari 访问 HTTPS 看板后选择「添加到主屏幕」。</p></details>
+    </section>
+  </div>;
+}

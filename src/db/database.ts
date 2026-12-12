@@ -1,6 +1,6 @@
 import { openDB, type DBSchema } from 'idb';
-import { defaults, type Backup, type Grade, type Override, type Progress, type Review, type ReviewEvent, type Settings, type Snapshot, type TimedAttempt, type Word } from '../types';
-import { ALGORITHM, freshProgress, replayReviews, schedule, upgradeProgress } from '../review/scheduler';
+import { defaults, type Backup, type CardTiming, type Grade, type Override, type Progress, type Review, type ReviewEvent, type Settings, type Snapshot, type TimedAttempt, type Word } from '../types';
+import { ALGORITHM, freshProgress, manualId, isManual, replayReviews, schedule, upgradeProgress } from '../review/scheduler';
 import { compareCardRounds, parseCardRound, scoreCardRound, type CardRound } from '../review/cardRound';
 import { mergeNotebookOverride, mergeWords, notebookChanges, parseBackup, parseSyncEvent, validateWords } from '../utils/validation';
 import { correctContinuationOrigins } from '../utils/originCorrections';
@@ -23,8 +23,15 @@ export function connect(name = DATABASE_NAME) {
   }, blocked() { if (typeof window !== 'undefined') window.dispatchEvent(new Event('lexicon-db-blocked')); }, blocking(_a,_b,event) { (event.target as IDBDatabase).close(); } });
 }
 
+// A stale offline client might have replayed a new manual event using legacy rules.
+function needsReplay(review: Review) {
+  return isManual(review) && review.card_rule !== 1;
+}
+
 function legacySchedules(words: Word[], progress: Progress[], reviews: Review[]) {
   const legacy = new Map(progress.filter(p => p.algorithm !== ALGORITHM).map(p => [p.word_id, p]));
+  const stale = new Set(reviews.filter(needsReplay).map(r => r.word_id));
+  for (const p of progress) if (stale.has(p.word_id)) legacy.set(p.word_id, p);
   const history = new Map<string, Review[]>();
   for (const review of reviews) {
     if (!legacy.has(review.word_id)) continue;
@@ -60,7 +67,7 @@ export class Repository {
       } finally { db.close(); }
       return this.snapshot();
     }
-    if (progress.some(p => p.algorithm !== ALGORITHM)) {
+    if (progress.some(p => p.algorithm !== ALGORITHM) || reviews.some(needsReplay)) {
       try {
         const migration = db.transaction(['words','progress','reviews'], 'readwrite');
         const wordStore = migration.objectStore('words');
@@ -115,7 +122,7 @@ export class Repository {
       db.close();
     }
   }
-  async grade(wordId: string, grade: Grade, now = Date.now(), attempt?: TimedAttempt, round?: CardRound) {
+  async grade(wordId: string, grade: Grade, now = Date.now(), attempt?: TimedAttempt, round?: CardRound, timing?: CardTiming) {
     const db = await connect(this.name);
     try {
       const tx = db.transaction(['words','progress','reviews','meta'], 'readwrite');
@@ -124,7 +131,10 @@ export class Repository {
       const progressStore = tx.objectStore('progress');
       const reviewStore = tx.objectStore('reviews');
       const before = await progressStore.get(wordId) ?? freshProgress(word);
-      const event = { id: crypto.randomUUID(), word_id: wordId, at: now, grade, initial_level: word.initial_level, ...(attempt ? { attempt } : {}) };
+      const manual = !attempt;
+      const event = { id: manual ? manualId() : crypto.randomUUID(),
+        ...(manual ? { card_rule: 1 as const, ...(timing ? { card_timing: timing } : {}) } : {}),
+        word_id: wordId, at: now, grade, initial_level: word.initial_level, ...(attempt ? { attempt } : {}) };
       if (round) {
         const meta = tx.objectStore('meta');
         const stored = parseCardRound(await meta.get('card-round'));
@@ -145,7 +155,7 @@ export class Repository {
           return;
         }
       }
-      const after = schedule(word, before, grade, now, attempt);
+      const after = schedule(word, before, grade, now, attempt, manual);
       await reviewStore.put({ ...event, before, after });
       await progressStore.put(after);
       await tx.done;

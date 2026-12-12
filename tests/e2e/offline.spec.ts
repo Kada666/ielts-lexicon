@@ -44,13 +44,13 @@ test('手机离线缓存不会装入旧版首页', async ({ browser }) => {
  }
 });
 
-test('手机加载不到主脚本时显示可重试页面', async ({ browser }) => {
+test('手机加载不到主脚本时显示可重试页面', async ({ browser, baseURL }) => {
  const context = await browser.newContext({...devices['Pixel 7'],serviceWorkers:'block'});
  try {
    const page = await context.newPage();
    const entry = /\/assets\/index-[^/]+\.js$/;
    await page.route(entry, route => route.abort());
-   await page.goto('http://127.0.0.1:4173/');
+   await page.goto(baseURL!);
    await expect(page.getByRole('status')).toContainText('请检查网络');
    await page.unroute(entry);
    await page.getByRole('link', {name:'重新打开'}).click();

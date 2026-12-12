@@ -10,7 +10,7 @@ test('普通闪卡评分到第 19 张，暂停并刷新后续接', async ({page,
  for(let count=1; count<=18; count++){
   await expect(page.locator('.study-top strong')).toHaveText(String(count));
   await page.getByRole('button',{name:'查看答案',exact:true}).click();
-  await page.getByRole('button',{name:/记住了/}).click();
+  await page.getByRole('button',{name:/直接想起/}).click();
  }
  await expect(page.locator('.study-top strong')).toHaveText('19');
  const nextWord = await page.locator('.recall-card h2').innerText();
@@ -44,7 +44,10 @@ test('每日背诵优先重练刚到期的错词，首页更新曲线并记住�
  await page.clock.install();
  await seed(page);
  const overview=page.getByRole('button',{name:'学习概览',exact:true});
- await overview.click();
+ await page.getByRole('button',{name:'闪卡复习',exact:true}).click();
+ const mode=page.getByRole('combobox',{name:'每日背诵方式'});
+ await expect(mode).toHaveValue('cards');
+ await mode.selectOption('quiz');
  await page.getByRole('button',{name:'开始今日背诵'}).click();
  const quiz=page.getByRole('region',{name:'计时快测题目'});
  const word=await quiz.getByRole('heading').innerText();
@@ -53,6 +56,7 @@ test('每日背诵优先重练刚到期的错词，首页更新曲线并记住�
  await overview.click();
  await expect(page.getByRole('region',{name:'我的遗忘曲线'})).toContainText('已练过的 1 个词');
  await page.clock.fastForward(11*60000);
+ await page.getByRole('button',{name:'闪卡复习',exact:true}).click();
  await page.getByRole('button',{name:'开始今日背诵'}).click();
  await expect(quiz.getByRole('heading')).toHaveText(word);
  await page.getByRole('button',{name:'学习设置',exact:true}).click();
@@ -140,14 +144,14 @@ test('49词导入、编辑、评分持久化、重复导入、备份恢复和生
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await seed(page);
  await page.getByRole('button',{name:'我的词库',exact:true}).click();await page.getByRole('textbox',{name:'搜索英文单词'}).fill('delve');await page.getByRole('button',{name:'编辑 delve',exact:true}).click();
  await page.getByRole('textbox',{name:'中文义项'}).fill('深入探究\n个人补充义项');await page.getByRole('button',{name:'添加一条'}).click();const editor=page.getByRole('dialog');const last=editor.locator('.mnemonic-editor').last();await last.getByRole('textbox',{name:'记忆内容'}).fill('我的私人记忆线索，导入后也要保留。');await last.getByRole('combobox',{name:'记忆类型'}).selectOption('phonetic');await last.getByRole('radio',{name:'首选'}).check();await page.getByRole('button',{name:'保存个人修改'}).click();await expect(page.getByRole('dialog')).toHaveCount(0);
- await page.getByRole('button',{name:'闪卡复习',exact:true}).click();await page.getByRole('button',{name:'开始复习',exact:true}).click();await expect(page.getByRole('button',{name:'忘记了'})).toHaveCount(0);await page.getByRole('button',{name:'查看答案',exact:true}).click();await expect(page.locator('.core-meaning')).toBeVisible();await expect(page.locator('.mnemonic')).toBeVisible();await page.getByRole('button',{name:'记住了'}).click();await page.reload();
+ await page.getByRole('button',{name:'闪卡复习',exact:true}).click();await page.getByRole('button',{name:'开始复习',exact:true}).click();await expect(page.getByRole('button',{name:'想不起来'})).toHaveCount(0);await page.getByRole('button',{name:'查看答案',exact:true}).click();await expect(page.locator('.core-meaning')).toBeVisible();await expect(page.locator('.mnemonic')).toBeVisible();await page.getByRole('button',{name:'直接想起'}).click();await page.reload();
  await page.getByRole('button',{name:'导入与备份',exact:true}).click();const down=page.waitForEvent('download');await page.getByRole('button',{name:'完整 JSON 备份'}).click();const backup=await down;const file=await backup.path();expect(file).toBeTruthy();const fs=await import('node:fs/promises');const data=JSON.parse(await fs.readFile(file!,'utf8'));expect(data.words).toHaveLength(49);expect(data.reviews).toHaveLength(1);expect(data.overrides[0].mnemonics.some((m:{content:string})=>m.content.includes('我的私人'))).toBe(true);
  await page.getByRole('button',{name:'查看并核对转录'}).click();await page.getByRole('button',{name:'List 1 + List 2',exact:true}).click();await page.getByRole('checkbox',{name:'我已核对以上词形'}).check();await page.getByRole('button',{name:'确认导入 49 词'}).click();
  const down2=page.waitForEvent('download');await page.getByRole('button',{name:'完整 JSON 备份'}).click();const f2=await (await down2).path();const data2=JSON.parse(await fs.readFile(f2!,'utf8'));expect(data2.progress).toEqual(data.progress);expect(data2.reviews).toEqual(data.reviews);expect(data2.overrides).toEqual(data.overrides);
  await page.locator('input[type=file]').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))});await page.getByRole('checkbox',{name:'我确认用这份备份替换当前数据'}).check();await page.getByRole('button',{name:'备份当前数据并恢复'}).click();await expect(page.getByRole('status')).toContainText('备份恢复完成');
  await page.getByRole('button',{name:'学习概览',exact:true}).click();await page.getByRole('button',{name:'关闭提示'}).click();await page.screenshot({path:info.outputPath('desktop.png'),fullPage:true});
  await page.evaluate(async()=>{await navigator.serviceWorker.ready; if(!navigator.serviceWorker.controller)await new Promise<void>(r=>navigator.serviceWorker.addEventListener('controllerchange',()=>r(),{once:true}));});
- await context.setOffline(true);await page.reload();await expect(page.getByText('当前离线',{exact:true})).toBeVisible();await page.getByRole('button',{name:'闪卡复习',exact:true}).click();await page.getByRole('button',{name:'开始复习',exact:true}).click();await page.getByRole('button',{name:'查看答案',exact:true}).click();await expect(page.locator('.core-meaning')).toBeVisible();await page.getByRole('button',{name:'忘记了'}).click();await page.reload();await page.getByRole('button',{name:'学习概览',exact:true}).click();await expect(page.locator('.metric').filter({hasText:'今日已复习'})).toContainText('2');await context.setOffline(false);
+ await context.setOffline(true);await page.reload();await expect(page.getByText('当前离线',{exact:true})).toBeVisible();await page.getByRole('button',{name:'闪卡复习',exact:true}).click();await page.getByRole('button',{name:'开始复习',exact:true}).click();await page.getByRole('button',{name:'查看答案',exact:true}).click();await expect(page.locator('.core-meaning')).toBeVisible();await page.getByRole('button',{name:'想不起来'}).click();await page.reload();await page.getByRole('button',{name:'学习概览',exact:true}).click();await expect(page.locator('.metric').filter({hasText:'今日已复习'})).toContainText('2');await context.setOffline(false);
  expect(errors).toEqual([]);
 });
 test('iPad触屏及手机布局、构词与拟声可见、个人记忆编辑',async({page},info)=>{
@@ -165,13 +169,13 @@ test('六类记忆法均在翻卡背面正确呈现，含多义与词根分段',
  }:w)};
  await page.goto('/');await page.getByRole('button',{name:'导入与备份',exact:true}).click();await page.locator('input[type=file]').setInputFiles({name:'mnemonic-types.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(payload))});await page.getByRole('checkbox',{name:'我已核对以上词形'}).check();await page.getByRole('button',{name:'确认导入 6 词'}).click();await page.getByRole('button',{name:'闪卡复习',exact:true}).click();await page.getByRole('button',{name:'开始复习',exact:true}).click();
  for(const [word,label] of [['apace','自由联想'],['excavate','真实词源'],['grunt','拟声记忆'],['attendance','词族联想'],['heel','谐音联想'],['variation','构词拆解']]){
-  await page.getByRole('button',{name:'查看答案',exact:true}).click();await expect(page.locator('.answer-word h2')).toHaveText(word);await expect(page.locator('.mnemonic-heading').first()).toContainText(label);await expect(page.locator('.core-meaning p')).not.toBeEmpty();if(word==='variation'||word==='excavate')await expect(page.locator('.segments')).toBeVisible();await page.getByRole('button',{name:'记住了'}).click();
+  await page.getByRole('button',{name:'查看答案',exact:true}).click();await expect(page.locator('.answer-word h2')).toHaveText(word);await expect(page.locator('.mnemonic-heading').first()).toContainText(label);await expect(page.locator('.core-meaning p')).not.toBeEmpty();if(word==='variation'||word==='excavate')await expect(page.locator('.segments')).toBeVisible();await page.getByRole('button',{name:'直接想起'}).click();
  }
  await expect(page.getByRole('heading',{name:'这一轮，完成了。'})).toBeVisible();
 });
 test('已有49词后补充List3/4的90词，保留原评分并能按List复习新词',async({page})=>{
  await seed(page);
- await page.getByRole('button',{name:'闪卡复习',exact:true}).click();await page.getByRole('button',{name:'开始复习',exact:true}).click();await page.getByRole('button',{name:'查看答案',exact:true}).click();await page.getByRole('button',{name:'记住了'}).click();
+ await page.getByRole('button',{name:'闪卡复习',exact:true}).click();await page.getByRole('button',{name:'开始复习',exact:true}).click();await page.getByRole('button',{name:'查看答案',exact:true}).click();await page.getByRole('button',{name:'直接想起'}).click();
  await page.getByRole('button',{name:'导入与备份',exact:true}).click();const beforeDownload=page.waitForEvent('download');await page.getByRole('button',{name:'完整 JSON 备份'}).click();const fs=await import('node:fs/promises');const before=JSON.parse(await fs.readFile((await (await beforeDownload).path())!,'utf8'));
  await page.getByRole('button',{name:'查看并核对转录'}).click();await page.getByRole('button',{name:'List 3 + List 4',exact:true}).click();await expect(page.getByRole('button',{name:'确认导入 90 词'})).toBeDisabled();await page.getByRole('checkbox',{name:'我已核对以上词形'}).check();await page.getByRole('button',{name:'确认导入 90 词'}).click();await expect(page.getByRole('status')).toContainText('已合并 90');
  const afterDownload=page.waitForEvent('download');await page.getByRole('button',{name:'完整 JSON 备份'}).click();const after=JSON.parse(await fs.readFile((await (await afterDownload).path())!,'utf8'));expect(after.words).toHaveLength(139);expect(after.reviews).toEqual(before.reviews);expect(after.progress.filter((p:{word_id:string})=>before.progress.some((old:{word_id:string})=>old.word_id===p.word_id))).toEqual(before.progress);
@@ -227,7 +231,7 @@ for (const {list, total, unfamiliar, first, cue} of [
   await page.getByRole('button',{name:'闪卡复习',exact:true}).click();
   await page.getByRole('button',{name:'开始复习',exact:true}).click();
   await page.getByRole('button',{name:'查看答案',exact:true}).click();
-  await page.getByRole('button',{name:'记住了'}).click();
+  await page.getByRole('button',{name:'直接想起'}).click();
   await page.getByRole('button',{name:'结束本轮'}).click();
   await page.getByRole('button',{name:'导入与备份',exact:true}).click();
   const dial=page.getByRole('slider',{name:'选择要核对的 List'});

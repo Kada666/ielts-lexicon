@@ -69,7 +69,7 @@ test('触屏前后切换不评分、收起、大按钮、长按编辑持久化�
  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:held!.x+10,y:held!.y+10}]});await page.waitForTimeout(650);await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
  await expect(page.getByRole('dialog',{name:'apace'})).toBeVisible();await page.getByRole('textbox',{name:'联想内容'}).fill('手机长按写下的新联想；前后切换后仍然保留。');await page.screenshot({path:info.outputPath('mobile-mnemonic-editor-390.png'),fullPage:false});await page.getByRole('button',{name:'保存联想'}).tap();
  await expect(cue).toContainText('手机长按写下的新联想');
- await page.getByRole('button',{name:'记住了'}).tap();await page.getByRole('button',{name:'上一个单词'}).tap();await page.getByRole('button',{name:'查看答案',exact:true}).tap();await expect(page.getByRole('button',{name:'记住了'})).toBeDisabled();
+ await page.getByRole('button',{name:'直接想起'}).tap();await page.getByRole('button',{name:'上一个单词'}).tap();await page.getByRole('button',{name:'查看答案',exact:true}).tap();await expect(page.getByRole('button',{name:'直接想起'})).toBeDisabled();
  await page.reload();await page.getByRole('button',{name:'学习概览',exact:true}).click();await expect(page.locator('.metric').filter({hasText:'今日已复习'})).toContainText('1');
  await page.getByRole('button',{name:'我的词库',exact:true}).click();await page.getByRole('textbox',{name:'搜索英文单词'}).fill('apace');await page.getByRole('button',{name:'编辑 apace',exact:true}).click();await expect(page.getByRole('textbox',{name:'记忆内容'})).toHaveValue('手机长按写下的新联想；前后切换后仍然保留。');
 });
