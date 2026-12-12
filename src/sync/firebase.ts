@@ -47,7 +47,7 @@ export function createCloud(config: FirebaseOptions) {
    }
   },
   supportsReviewHistoryCursor:(uid:string)=>supportsReviewHistoryCursor(db,uid),
-  watchReviews:(uid:string,update:(events:ReviewEvent[],incremental:boolean)=>void,fail:(error:unknown)=>void,repo:Repository,epoch:string|undefined)=>
+  watchReviews:(uid:string,update:(events:ReviewEvent[],incremental:boolean,timing:boolean)=>void,fail:(error:unknown)=>void,repo:Repository,epoch:string|undefined)=>
    watchCloudReviewHistory(db,reviews(uid),uid,repo,epoch,update,fail),
   watchCardRound:(uid:string,update:(value:CardRound|null)=>void,fail:(error:Error)=>void)=>
    onSnapshot(round(uid),{includeMetadataChanges:true},snapshot=>{
@@ -83,7 +83,7 @@ export function createCloud(config: FirebaseOptions) {
     if(auth.currentUser?.uid!==uid)throw new Error('同步账号已退出。');
     const batch=writeBatch(db);
     for(const event of events.slice(i,i+200)) {
-     batch.set(doc(reviews(uid),event.id),incremental?{...event,received_at:serverTimestamp()}:event);
+     batch.set(doc(reviews(uid),event.id),incremental?{...event,received_at:serverTimestamp()}:event,{merge:true});
     }
     await batch.commit();
    }

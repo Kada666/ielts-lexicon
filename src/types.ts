@@ -24,12 +24,11 @@ export interface Progress {
 }
 export type Grade = 'again' | 'hard' | 'good';
 export interface TimedAttempt { version: 'timed-v1'; result: 'correct' | 'incorrect' | 'timeout'; elapsed_ms: number }
-export interface ReviewEvent { id: string; word_id: string; at: number; grade: Grade; attempt?: TimedAttempt; initial_level?: Level }
+export interface ReviewEvent { id: string; word_id: string; at: number; grade: Grade; attempt?: TimedAttempt; initial_level?: Level; card_timing?: CardTiming }
 export interface CardTiming { recall_ms: number; study_ms: number }
 export interface Review extends ReviewEvent {
   before: Progress; after: Progress;
   card_rule?: 1;
-  card_timing?: CardTiming;
 }
 export interface MnemonicEdit { at: number; id: string }
 export interface Override { word_id: string; meaning: string[]; example: string; example_zh: string; collocations: string[]; mnemonics: Mnemonic[]; updated_at: number; mnemonic_edit?: MnemonicEdit; mnemonics_only?: boolean }

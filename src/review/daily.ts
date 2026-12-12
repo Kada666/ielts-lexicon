@@ -19,6 +19,7 @@ export function dailyPlan(snapshot: Snapshot, words: Word[], now: number) {
       || get(a).due - get(b).due || a.word.localeCompare(b.word));
   const minutes = snapshot.settings.daily_minutes ?? 30;
   const spent = reviews.reduce((sum,r) => sum + (r.card_timing?.study_ms ?? 0), 0);
+  const recallMs = reviews.reduce((sum,r) => sum + (r.card_timing?.recall_ms ?? 0), 0);
   const remaining = Math.max(0, minutes * MINUTE - spent);
   const samples = snapshot.reviews.filter(r => r.card_timing && r.card_timing.study_ms >= 500)
     .sort((a,b) => b.at - a.at).slice(0, 60).map(r => r.card_timing!.study_ms).sort((a,b) => a-b);
@@ -49,7 +50,7 @@ export function dailyPlan(snapshot: Snapshot, words: Word[], now: number) {
   const dailyQueue = [...new Set([...queue, ...due, ...fresh])].slice(0,batch);
   const nextRetry = snapshot.progress.filter(p => p.due > now && recent.get(p.word_id)?.[0].grade === 'again')
     .sort((a,b) => a.due-b.due)[0]?.due;
-  return { dailyQueue, reviews, due, newWords, newSlots, spent, minutes, remaining, nextRetry };
+  return { dailyQueue, reviews, due, newWords, newSlots, spent, recallMs, minutes, remaining, nextRetry };
 }
 
 export function formatStudyTime(ms: number) {

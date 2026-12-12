@@ -4,6 +4,7 @@ import type { User } from 'firebase/auth';
 import type { Repository } from '../db/database';
 import type { ReviewEvent, Snapshot, Word } from '../types';
 import type { createCloud } from '../sync/firebase';
+import { addsTiming, reviewUploads } from '../sync/reviewHistory';
 import { parseSyncEvent } from '../utils/validation';
 import { bundledImports, importRefId, type ImportRef } from '../sync/imports';
 import { useMnemonicSync } from '../sync/useMnemonicSync';
@@ -33,7 +34,7 @@ type Cloud = ReturnType<typeof createCloud>;
 export default function CloudSync({repo,snapshot,bundled,online,visible,refresh,onCardSync}:{repo:Repository;snapshot:Snapshot;bundled:Word[];online:boolean;visible:boolean;refresh:()=>Promise<void>;onCardSync:(state:CardRoundSyncState)=>void}){
  const [cloud,setCloud]=useState<Cloud|null>(null);
  const [session,setSession]=useState<{user:User;linked:boolean;conflict:boolean}|null>(null);
- const [cloudSnapshot,setCloudSnapshot]=useState<{uid:string;events:ReviewEvent[];incremental:boolean}|null>(null);
+ const [cloudSnapshot,setCloudSnapshot]=useState<{uid:string;events:ReviewEvent[];incremental:boolean;timing:boolean}|null>(null);
  const [importSnapshot,setImportSnapshot]=useState<{uid:string;refs:ImportRef[]}|null>(null);
  const [error,setError]=useState('');
  const [importError,setImportError]=useState('');
@@ -59,7 +60,7 @@ export default function CloudSync({repo,snapshot,bundled,online,visible,refresh,
    return event?[event]:[];
   });
  },[snapshot.reviews,snapshot.words]);
- const reviewIds=useMemo(()=>new Set(snapshot.reviews.map(review=>review.id)),[snapshot.reviews]);
+ const reviewIds=useMemo(()=>new Map(snapshot.reviews.map(review=>[review.id,review])),[snapshot.reviews]);
  useEffect(()=>{
   if(!import.meta.env.VITE_FIREBASE_CONFIG||!config)return;
   let active=true;
@@ -84,6 +85,7 @@ export default function CloudSync({repo,snapshot,bundled,online,visible,refresh,
  const mnemonicSync=useMnemonicSync({repo,cloud,uid,snapshot,online,retry,refresh});
  const remote=cloudSnapshot?.uid===uid?cloudSnapshot.events:null;
  const incremental=cloudSnapshot?.uid===uid&&cloudSnapshot.incremental;
+ const timing=cloudSnapshot?.uid===uid&&cloudSnapshot.timing;
  const reviewEpoch=snapshot.review_cloud_epoch;
  const cardRoundSync=useCardRoundSync({repo,cloud,uid,snapshot,reviewEvents:remote,online,retry,refresh});
  const remoteImports=importSnapshot?.uid===uid?importSnapshot.refs:null;
@@ -94,16 +96,15 @@ export default function CloudSync({repo,snapshot,bundled,online,visible,refresh,
  },[localImports,remoteImports]);
  const missingImports=useMemo(()=>remoteImports?.filter(ref=>!localImports.has(importRefId(ref)))??[],[remoteImports,localImports]);
  const importDownloads=useMemo(()=>missingImports.filter(ref=>importCatalog.has(importRefId(ref))),[missingImports,importCatalog]);
- const missing=useMemo(()=>remote?.filter(event=>!reviewIds.has(event.id))??[],[remote,reviewIds]);
+ const missing=useMemo(()=>remote?.filter(event=>{
+  const existing=reviewIds.get(event.id);
+  return !existing||addsTiming(existing,event);
+ })??[],[remote,reviewIds]);
  const downloads=useMemo(()=>{
   const available=new Set([...bundled,...snapshot.words].map(word=>word.id));
   return missing.filter(event=>available.has(event.word_id));
  },[missing,bundled,snapshot.words]);
- const uploads=useMemo(()=>{
-  if(!remote)return [];
-  const cloudIds=new Set(remote.map(event=>event.id));
-  return localEvents.filter(event=>!cloudIds.has(event.id));
- },[remote,localEvents]);
+ const uploads=useMemo(()=>remote?reviewUploads(localEvents,remote,timing,Date.now()):[],[remote,localEvents,timing]);
  useEffect(()=>{
   setCloudSnapshot(null);
   setUploading(false);
@@ -112,7 +113,7 @@ export default function CloudSync({repo,snapshot,bundled,online,visible,refresh,
   reviewListenerFailed.current=false;
   if(!uid||!cloud)return;
   let active=true;
-  const stop=cloud.watchReviews(uid,(events,incremental)=>{if(active)setCloudSnapshot({uid,events,incremental});},cause=>{
+  const stop=cloud.watchReviews(uid,(events,incremental,timing)=>{if(active)setCloudSnapshot({uid,events,incremental,timing});},cause=>{
    if(!active)return;
    reviewListenerFailed.current=true;
    setError(firestoreCode(cause)==='resource-exhausted'
@@ -265,7 +266,7 @@ export default function CloudSync({repo,snapshot,bundled,online,visible,refresh,
    {session&&<span>{session.user.email}</span>}
   </div>
   {!config?<p>云端同步尚未配置。复习记录当前保存在本机，可在「导入与备份」导出。</p>:
-   !session?<form onSubmit={login}><p>电脑和手机登录同一个账号并启用同步，可同步内置词汇、评分记录、到期时间和未完成的闪卡轮次。</p>
+   !session?<form onSubmit={login}><p>电脑和手机登录同一个账号并启用同步，可同步内置词汇、评分记录、闪卡用时、到期时间和未完成的闪卡轮次。</p>
     <label>邮箱<input name="email" type="email" autoComplete="username" required/></label>
     <label>密码<input name="password" type="password" autoComplete="current-password" required/></label>
     <button className="primary" disabled={!cloud||action}>登录</button>
@@ -274,6 +275,7 @@ export default function CloudSync({repo,snapshot,bundled,online,visible,refresh,
      session.linked?<>
       <dl className="sync-rows">
        <div><dt>复习历史</dt><dd role="status">{status}</dd></div>
+       {remote&&<div><dt>闪卡用时</dt><dd>{timing?'学习和回忆耗时随评分同步':'当前规则仅支持本机计时'}</dd></div>}
        <div><dt>内置词库</dt><dd role="status">{importStatus}</dd></div>
        {roundStatus&&<div><dt>闪卡续接</dt><dd role="status">{roundStatus}</dd></div>}
       </dl>

@@ -1,3 +1,4 @@
+import { manualId } from '../../src/review/scheduler';
 import 'fake-indexeddb/auto';
 import { beforeEach, expect, it, vi } from 'vitest';
 import { Timestamp, type CollectionReference, type Firestore } from 'firebase/firestore';
@@ -52,14 +53,14 @@ it('loads legacy history once, then resumes by server receipt time including tie
   const receive = vi.fn(), fail = vi.fn();
   const stop = watchCloudReviewHistory(db, ref, owner, repo, undefined, receive, fail);
   await vi.waitFor(() => expect(sdk.listen).toHaveBeenCalledTimes(1));
-  expect(receive).toHaveBeenLastCalledWith([older, first], true);
+  expect(receive).toHaveBeenLastCalledWith([older, first], true, true);
   expect(sdk.after).toHaveBeenLastCalledWith(t1);
   const same = event('same-time');
   const late = event('late-offline', 1, 'word_future');
   send([[first, t1], [same, t1], [late, t2]], false);
   expect(receive).toHaveBeenCalledTimes(1);
   send([[first, t1], [same, t1], [late, t2]]);
-  await vi.waitFor(() => expect(receive).toHaveBeenLastCalledWith([older, first, same, late], true));
+  await vi.waitFor(() => expect(receive).toHaveBeenLastCalledWith([older, first, same, late], true, true));
   expect((await repo.readCloudReviewHistory(owner, undefined))?.cursor?.received)
     .toEqual({ seconds: t2.seconds, nanoseconds: t2.nanoseconds });
   await repo.mergeReviewEvents([older, first, same, late], [word], owner);
@@ -80,13 +81,13 @@ it('loads legacy history once, then resumes by server receipt time including tie
 it('keeps the old watch until rules are published and rejects callbacks from before a local restore', async () => {
   const repo = new Repository('review-history-restore');
   await repo.claimSyncOwner(owner);
-  sdk.probe.mockRejectedValueOnce({ code: 'permission-denied' });
+  sdk.probe.mockRejectedValueOnce({ code: 'permission-denied' }).mockRejectedValueOnce({ code: 'permission-denied' });
   const receive = vi.fn();
   const stop = watchCloudReviewHistory(db, ref, owner, repo, undefined, receive, vi.fn());
   await vi.waitFor(() => expect(sdk.listen).toHaveBeenCalledTimes(1));
   const rating = event('existing');
   send([[rating]]);
-  expect(receive).toHaveBeenLastCalledWith([rating], false);
+  expect(receive).toHaveBeenLastCalledWith([rating], false, false);
   expect(sdk.baseline).not.toHaveBeenCalled();
   stop();
   await repo.saveCloudReviewHistory(owner, undefined, [{ event: rating }]);
@@ -117,5 +118,43 @@ it('advances a long-lived listener without counting its repeated boundary as new
   await vi.waitFor(() => expect(receive).toHaveBeenCalledTimes(1));
   expect(receive.mock.lastCall?.[0]).toHaveLength(251);
   expect(sdk.listen).toHaveBeenCalledTimes(2);
+  stop();
+});
+
+it('upgrades a receipt already cached by a pre-timing client, without reloading the full collection',async()=>{
+  const repo=new Repository('review-history-clock');
+  await repo.claimSyncOwner(owner);
+  const initial=event(manualId(),Date.now());
+  const stamp=Timestamp.now();
+  await repo.saveCloudReviewHistory(owner,undefined,[{event:initial,received:stamp}]);
+  const receive=vi.fn(),fail=vi.fn();
+  const stop=watchCloudReviewHistory(db,ref,owner,repo,undefined,receive,fail);
+  await vi.waitFor(()=>expect(sdk.listen).toHaveBeenCalledTimes(1));
+  expect(sdk.probe).toHaveBeenCalledTimes(1);
+  expect(sdk.after).toHaveBeenCalledWith(Timestamp.fromMillis(new Date().setHours(0,0,0,0)));
+  const timed={...initial,card_timing:{recall_ms:100,study_ms:900}};
+  send([[timed,stamp]]);
+  await vi.waitFor(()=>expect(receive).toHaveBeenCalledWith([timed],true,true));
+  expect((await repo.readCloudReviewHistory(owner,undefined))?.events).toEqual([timed]);
+  stop();
+  const stopAgain=watchCloudReviewHistory(db,ref,owner,repo,undefined,receive,fail);
+  await vi.waitFor(()=>expect(sdk.listen).toHaveBeenCalledTimes(2));
+  expect(sdk.after).toHaveBeenLastCalledWith(stamp);
+  expect(sdk.baseline).not.toHaveBeenCalled();
+  expect(fail).not.toHaveBeenCalled();
+  stopAgain();
+});
+
+it('keeps incremental sync when timing is not yet supported',async()=>{
+  const repo=new Repository('review-history-no-clock');
+  await repo.claimSyncOwner(owner);
+  await repo.saveCloudReviewHistory(owner,undefined,[]);
+  sdk.probe.mockRejectedValueOnce({code:'permission-denied'});
+  const receive=vi.fn();
+  const stop=watchCloudReviewHistory(db,ref,owner,repo,undefined,receive,vi.fn());
+  await vi.waitFor(()=>expect(sdk.listen).toHaveBeenCalledTimes(1));
+  send([]);
+  await vi.waitFor(()=>expect(receive).toHaveBeenCalledWith([],true,false));
+  expect(sdk.baseline).not.toHaveBeenCalled();
   stop();
 });

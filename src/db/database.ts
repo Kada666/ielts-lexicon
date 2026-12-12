@@ -6,7 +6,7 @@ import { mergeNotebookOverride, mergeWords, notebookChanges, parseBackup, parseS
 import { correctContinuationOrigins } from '../utils/originCorrections';
 import { importRefId, parseImportRef, type ImportRef } from '../sync/imports';
 import { compareMnemonicEdits, decodeMnemonicRecord, encodeMnemonics, localMnemonicRecord, type MnemonicRecord } from '../sync/mnemonics';
-import { laterReceipt, REVIEW_HISTORY_CURSOR, REVIEW_HISTORY_EPOCH, REVIEW_HISTORY_PREFIX, type CloudReviewRow, type ReviewHistoryCursor } from '../sync/reviewHistory';
+import { addsTiming, laterReceipt, REVIEW_HISTORY_CURSOR, REVIEW_HISTORY_EPOCH, REVIEW_HISTORY_PREFIX, type CloudReviewRow, type ReviewHistoryCursor } from '../sync/reviewHistory';
 import edition from '../../edition.json';
 export const DATABASE_NAME = edition.database_name;
 interface Schema extends DBSchema {
@@ -257,7 +257,7 @@ export class Repository {
       return { cursor, events };
     } finally { db.close(); }
   }
-  async saveCloudReviewHistory(owner: string, epoch: string | undefined, rows: CloudReviewRow[]) {
+  async saveCloudReviewHistory(owner: string, epoch: string | undefined, rows: CloudReviewRow[], timingChecked = false) {
     const db = await connect(this.name);
     try {
       const tx = db.transaction('meta', 'readwrite');
@@ -272,7 +272,8 @@ export class Repository {
         received = laterReceipt(received, row.received);
       }
       // A missing cursor record means bootstrapping is required. An empty object represents a completed legacy-only bootstrap.
-      await tx.store.put(received ? { received } : {}, REVIEW_HISTORY_CURSOR);
+      await tx.store.put({ ...(received ? { received } : {}),
+        ...(timingChecked || previous?.timingChecked ? {timingChecked:true} : {}) }, REVIEW_HISTORY_CURSOR);
       await tx.done;
       return true;
     } finally { db.close(); }
@@ -286,19 +287,30 @@ export class Repository {
       const wordStore=tx.objectStore('words'),reviewStore=tx.objectStore('reviews');
       const [localWords,localReviews]=await Promise.all([wordStore.getAll(),reviewStore.getAll()]);
       const words=new Map(localWords.map(word=>[word.id,word]));
-      const known=new Set(localReviews.map(review=>review.id));
+      const known=new Map<string,ReviewEvent>(localReviews.map(review=>[review.id,review]));
+      let enriched=false;
       const available=new Map(bundled.map(word=>[word.id,word]));
       const additions=new Map<string,ReviewEvent[]>();
       for(const value of events){
         const event=parseSyncEvent(value);
-        if(!event||known.has(event.id))continue;
+        if(!event)continue;
+        const previous=known.get(event.id);
+        if(previous){
+          if(addsTiming(previous,event)){
+            previous.card_timing=event.card_timing;
+            // A new event in this batch is written below, along with its schedule.
+            if('before' in previous)await reviewStore.put(previous as Review);
+            enriched=true;
+          }
+          continue;
+        }
         const word=words.get(event.word_id)??available.get(event.word_id);
         if(!word)continue;
         if(!words.has(word.id)){
           words.set(word.id,word);
           await wordStore.put({...word,transcription_status:'reviewed'});
         }
-        known.add(event.id);
+        known.set(event.id,event);
         const list=additions.get(word.id)??[];
         list.push(event);
         additions.set(word.id,list);
@@ -313,7 +325,7 @@ export class Repository {
         }
       }
       await tx.done;
-      return additions.size>0;
+      return enriched||additions.size>0;
     } finally {db.close();}
   }
   async saveOverride(value: Override, options?:{mnemonicsOnly?:boolean;originalMnemonics?:Word['mnemonics']}) {

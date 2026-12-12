@@ -1,3 +1,4 @@
+import { DAY, isManual } from '../review/scheduler';
 import { defaults, type Backup, type Mnemonic, type Override, type Progress, type ReviewEvent, type Snapshot, type VocabularyFile, type Word } from '../types';
 import { correctContinuationOrigins } from './originCorrections';
 export const normalize = (word: string) => word.trim().toLowerCase().normalize('NFKC').replace(/\s+/g, ' ');
@@ -125,7 +126,12 @@ export function parseSyncEvent(value: unknown): ReviewEvent | null {
     value.word_id.length>180 || value.at>253402300799999 ||
     !/^word_[a-z]+(?:[_'-][a-z]+)*$/.test(value.word_id) || !value.initial_level) return null;
   const {id,word_id,at,grade,initial_level,attempt}=value;
-  return {id,word_id,at,grade,initial_level,...(attempt?{attempt:{
+  const t=value.card_timing;
+  // Invalid optional telemetry must never prevent the original rating from syncing.
+  const timing=isManual(value) && t && Number.isSafeInteger(t.recall_ms) && Number.isSafeInteger(t.study_ms)
+    && t.recall_ms >= 0 && t.study_ms >= t.recall_ms && t.study_ms <= DAY
+    ? {card_timing:{recall_ms:t.recall_ms,study_ms:t.study_ms}} : {};
+  return {id,word_id,at,grade,initial_level,...timing,...(attempt?{attempt:{
     version:attempt.version,result:attempt.result,elapsed_ms:attempt.elapsed_ms
   }}:{})};
 }

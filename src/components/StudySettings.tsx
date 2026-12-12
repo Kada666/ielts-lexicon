@@ -15,7 +15,7 @@ export default function StudySettings({ settings, busy, offlineReady, save, pers
     <section className="panel settings-panel">
       <h2><Timer/>每日背诵</h2>
       <label className="setting-row">
-        <div><strong>每日闪卡目标</strong><p>按本机已评分的闪卡统计，达到目标后可继续。</p></div>
+        <div><strong>每日闪卡目标</strong><p>已评分的闪卡时长可跨设备累计。目标分钟数仅在本机设置。</p></div>
         <select aria-label="每日闪卡目标" value={settings.daily_minutes ?? 30} disabled={busy}
           onChange={e=>save({daily_minutes:+e.target.value})}>
           {[15,20,30,45,60].map(n=><option key={n} value={n}>{n} 分钟</option>)}
@@ -29,7 +29,7 @@ export default function StudySettings({ settings, busy, offlineReady, save, pers
       </label>
       <details><summary><BookOpen/>闪卡如何评分</summary>
         <p>想不起来或猜错，10 分钟后重练。靠拆词或口诀想对，选「联想想起」。看到就知道，选「直接想起」，下次间隔更长。</p>
-        <p>后台只记录首次翻开前的回忆用时，不按秒数评分。学习时长还包括看答案，切到后台或编辑联想时暂停。用时只存本机，随完整备份导出。</p>
+        <p>后台只记录首次翻开前的回忆用时，不按秒数评分。学习时长还包括看答案，切到后台或编辑联想时暂停。开启同步后，两项用时随评分合并。回忆耗时已计入学习时长。</p>
       </details>
     </section>
     <section className="panel settings-panel">

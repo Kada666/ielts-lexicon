@@ -4,14 +4,15 @@ import type { Repository } from '../db/database';
 import type { ReviewEvent } from '../types';
 import { parseSyncEvent } from '../utils/validation';
 import { firestoreCode } from './retry';
-import { laterReceipt, type CloudReviewRow, type ReviewReceiptTime } from './reviewHistory';
+import { dayKey, isManual } from '../review/scheduler';
+import { addsTiming, laterReceipt, type CloudReviewRow, type ReviewReceiptTime } from './reviewHistory';
 
 const REVIEW_WINDOW = 250;
 
-export async function supportsReviewHistoryCursor(db: Firestore, uid: string) {
+export async function supportsReviewHistoryCursor(db: Firestore, uid: string, feature = 'review_history') {
   try {
     // The rule grants owner-only get access. The probe document itself can remain absent.
-    await getDocFromServer(doc(db, 'users', uid, 'sync_meta', 'review_history'));
+    await getDocFromServer(doc(db, 'users', uid, 'sync_meta', feature));
     return true;
   } catch (cause) {
     if (firestoreCode(cause) === 'permission-denied') return false;
@@ -32,7 +33,7 @@ function readRows(snapshot: QuerySnapshot): CloudReviewRow[] {
 
 export function watchCloudReviewHistory(
   db: Firestore, ref: CollectionReference, uid: string, repo: Repository, epoch: string | undefined,
-  update: (events: ReviewEvent[], incremental: boolean) => void, fail: (error: unknown) => void,
+  update: (events: ReviewEvent[], incremental: boolean, timing: boolean) => void, fail: (error: unknown) => void,
 ) {
   let active = true;
   let stop: (() => void) | undefined;
@@ -41,6 +42,8 @@ export function watchCloudReviewHistory(
   const events = new Map<string, ReviewEvent>();
   let latest: ReviewReceiptTime | undefined;
   let delivered = false;
+  let timing = false;
+  let checkTiming = false;
 
   function error(cause: unknown) {
     if (!active) return;
@@ -51,20 +54,24 @@ export function watchCloudReviewHistory(
 
   async function remember(rows: CloudReviewRow[], bootstrap = false) {
     let boundary = latest;
-    const additions = rows.filter(row => !events.has(row.event.id));
+    const additions = rows.filter(({event}) => {
+      const prior = events.get(event.id);
+      return !prior || addsTiming(prior,event);
+    });
     for (const row of rows) boundary = laterReceipt(boundary, row.received);
     const advanced = latest !== boundary;
-    if (bootstrap || additions.length || advanced) {
+    if (bootstrap || additions.length || advanced || checkTiming) {
       // Save the advancing boundary together with all new events, including unknown words.
       const lastRow = advanced ? rows.find(row => row.received === boundary) : undefined;
-      const fresh = lastRow && events.has(lastRow.event.id) ? [...additions, lastRow] : additions;
-      if (!await repo.saveCloudReviewHistory(uid, epoch, fresh)) return false;
+      const fresh = lastRow && !additions.includes(lastRow) ? [...additions, lastRow] : additions;
+      if (!await repo.saveCloudReviewHistory(uid, epoch, fresh, timing)) return false;
+      checkTiming = false;
       for (const { event } of additions) events.set(event.id, event);
       latest = boundary;
     }
     if (active && (!delivered || additions.length || bootstrap)) {
       delivered = true;
-      update([...events.values()], true);
+      update([...events.values()], true, timing);
     }
     return active;
   }
@@ -86,12 +93,14 @@ export function watchCloudReviewHistory(
   }
 
   async function start() {
-    const incremental = await supportsReviewHistoryCursor(db, uid);
+    // One probe on current deployments. Fall back only on older rules.
+    timing = await supportsReviewHistoryCursor(db, uid, 'card_timing');
+    const incremental = timing || await supportsReviewHistoryCursor(db, uid);
     if (!active) return;
     if (!incremental) {
       stop = onSnapshot(ref, { includeMetadataChanges: true }, snapshot => {
         if (active && !snapshot.metadata.fromCache && !snapshot.metadata.hasPendingWrites) {
-          update(readRows(snapshot).map(row => row.event), false);
+          update(readRows(snapshot).map(row => row.event), false, false);
         }
       }, error);
       return;
@@ -106,7 +115,13 @@ export function watchCloudReviewHistory(
       const snapshot = await getDocsFromServer(ref);
       if (!active || !await remember(readRows(snapshot), true)) return;
     }
-    listen(latest);
+    // A previous build may already have advanced its cursor while ignoring timing.
+    // Revisit at most today's server receipts once, without resetting the full mirror.
+    checkTiming = timing && !!local.cursor && !local.cursor.timingChecked;
+    const midnight = new Date().setHours(0,0,0,0);
+    const revisit = checkTiming && latest && latest.seconds * 1000 >= midnight
+      && local.events.some(e => !e.card_timing && isManual(e) && dayKey(e.at) === dayKey(midnight));
+    listen(revisit ? {seconds:midnight/1000,nanoseconds:0} : latest);
   }
 
   void start().catch(error);

@@ -21,14 +21,23 @@ service cloud.firestore {
           ))
         );
     }
+    function validCardTiming(data) {
+      let t = data.card_timing;
+      return !('attempt' in data)
+        && data.id.matches('^card1_[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$')
+        && t is map && t.keys().hasOnly(['recall_ms','study_ms'])
+        && t.recall_ms is int && t.study_ms is int
+        && t.recall_ms >= 0 && t.recall_ms <= t.study_ms && t.study_ms <= 86400000;
+    }
     function validReview(data, reviewId) {
-      return data.keys().hasOnly(['id','word_id','at','grade','initial_level','attempt','received_at'])
+      return data.keys().hasOnly(['id','word_id','at','grade','initial_level','attempt','received_at','card_timing'])
         && data.id == reviewId && reviewId.matches('^[A-Za-z0-9_-]{1,128}$')
         && data.word_id is string && data.word_id.size() <= 180
         && data.word_id.matches("^word_[a-z]+([_'-][a-z]+)*$")
         && data.at is number && data.at >= 0 && data.at <= 253402300799999
         && data.grade in ['again','hard','good']
         && data.initial_level in ['unknown','uncertain']
+        && (!('card_timing' in data) || validCardTiming(data))
         && (!('attempt' in data) || validAttempt(data));
     }
     match /users/{uid}/reviews/{reviewId} {
@@ -37,7 +46,13 @@ service cloud.firestore {
         && request.resource.data.received_at == request.time;
       allow update: if own(uid) && (request.resource.data == resource.data
         || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['received_at'])
+          && request.resource.data.received_at == request.time)
+        || (!('card_timing' in resource.data) && validCardTiming(request.resource.data)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['received_at','card_timing'])
           && request.resource.data.received_at == request.time));
+    }
+    match /users/{uid}/sync_meta/card_timing {
+      allow get: if own(uid);
     }
     match /users/{uid}/sync_meta/review_history {
       allow get: if own(uid);

@@ -1,3 +1,4 @@
+import { reviewUploads } from '../../src/sync/reviewHistory';
 import 'fake-indexeddb/auto';
 import { expect, it } from 'vitest';
 import { Repository, connect } from '../../src/db/database';
@@ -43,14 +44,14 @@ it('retests after ten minutes, preserves some mature memory once, and clears it 
   const twice=schedule(word,miss,'again',miss.due,undefined,true);
   expect(schedule(word,twice,'good',twice.due,undefined,true).interval).toBe(.25);
 });
-it('syncs a mixed history through the existing event schema, keeps timing private and repairs stale clients',async()=>{
+it('syncs a mixed history through the existing event schema, preserves valid manual timing and repairs stale clients',async()=>{
   const pc=new Repository('manual-pc'), mobile=new Repository('manual-phone');
   await pc.mergeReviewEvents([legacy],words);
   await pc.grade(word.id,'hard',manual.at,undefined,undefined,timing);
   const original=await pc.backup();
   const wire=original.reviews.map(r=>parseSyncEvent(r)!);
   const newer=wire.find(e=>e.at===manual.at)!;
-  expect(Object.keys(newer).sort()).toEqual(['at','grade','id','initial_level','word_id']);
+  expect(Object.keys(newer).sort()).toEqual(['at','card_timing','grade','id','initial_level','word_id']);
   expect(newer.id).toMatch(/^[A-Za-z0-9_-]{1,128}$/);
   await mobile.mergeReviewEvents([...wire,...wire],words);
   expect((await mobile.snapshot()).progress).toEqual(original.progress);
@@ -94,4 +95,38 @@ it('counts only the first new manual grade per day, excluding legacy and timed g
   const days=firstRecall(reviews.reverse(),manual.at+700000);
   expect(days[5].total).toBe(0);
   expect(days[6].counts).toEqual({good:0,hard:0,again:1});
+});
+
+it('combines PC 20 min + phone 10 min exactly once, even across offline replays and a partial upgrade',async()=>{
+  const pc=new Repository('clock-pc'), mobile=new Repository('clock-mobile');
+  const a={...manual,at:now,card_timing:{study_ms:1200000,recall_ms:420000}};
+  const b={...manual,id:manualId(),at:now+600000,card_timing:{study_ms:600000,recall_ms:300000}};
+  const first=reviewUploads([a],[],false,now);
+  expect(first[0].card_timing).toBeUndefined();
+  await mobile.mergeReviewEvents([...first,b],words);
+  const before=await mobile.snapshot();
+  expect(dailyPlan(before,words,now).spent).toBe(600000);
+  expect(reviewUploads([a],first,true,now)).toEqual([a]);
+  expect(reviewUploads([a],first,true,now+DAY)).toEqual([]);
+  expect(reviewUploads([a],[],true,now+DAY)).toEqual([a]);
+  await pc.mergeReviewEvents([a],words);
+  for(const device of [pc,mobile]){
+    await device.mergeReviewEvents([b,a,b,...first,a],words);
+    const state=await device.snapshot();
+    expect(state.reviews).toHaveLength(2);
+    expect(state.progress).toEqual(before.progress);
+    expect(dailyPlan(state,words,now+600001)).toMatchObject({spent:1800000,recallMs:720000,remaining:0});
+    expect(dailyPlan(state,words,now+DAY)).toMatchObject({spent:0,recallMs:0,remaining:1800000});
+    expect(reviewUploads(state.reviews,[a,b],true,now)).toEqual([]);
+    expect(await device.mergeReviewEvents([a,b],words)).toBe(false);
+  }
+});
+it('strips invalid or unrelated durations, and never resends historical reviews for timing',()=>{
+  for(const t of [{...timing,recall_ms:-1},{...timing,study_ms:DAY+1},{...timing,study_ms:1},{...timing,study_ms:1.2}]){
+    expect(parseSyncEvent({...manual,card_timing:t})).toEqual(manual);
+  }
+  expect(parseSyncEvent({...legacy,card_timing:timing})).toEqual(legacy);
+  expect(parseSyncEvent({...manual,card_timing:{...timing,private:'x'}})?.card_timing).toEqual(timing);
+  const old=Array.from({length:5000},()=>({...manual,id:manualId(),at:now-DAY}));
+  expect(reviewUploads(old.map(r=>({...r,card_timing:timing})),old,true,now)).toEqual([]);
 });

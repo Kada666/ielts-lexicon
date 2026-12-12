@@ -9,6 +9,7 @@ interface DashboardProps {
   reviews: Review[];
   minutes: number;
   spent: number;
+  recallMs: number;
   due: number;
   dueNow: number;
   done: number;
@@ -40,11 +41,11 @@ export default function StudyDashboard(props: DashboardProps) {
         <div className="metric"><div className="metric-label">已掌握 <BookOpen size={18}/></div><strong>{mastered}<small>词</small></strong><p>词库共 {total} 个词</p></div>
       </div>
       {!!total && <div className="time-target">
-        <div className="daily-session-bar"><span>本机今日闪卡</span>
-          <progress aria-label="本机今日闪卡时长" max={minutes*60000} value={spent}/>
+        <div className="daily-session-bar"><span>今日闪卡</span>
+          <progress aria-label="今日闪卡时长" max={minutes*60000} value={spent}/>
           <span>{formatStudyTime(spent)} / {minutes} 分钟</span>
         </div>
-        <p>{spent>=minutes*60000?'已达标 · ':''}新词 {newWords} 个 · 今日可学 {newToday} 个</p>
+        <p>{spent>=minutes*60000?'已达标 · ':''}其中回忆 {formatStudyTime(props.recallMs)} · 新词 {newWords} 个 · 今日可学 {newToday} 个</p>
       </div>}
       {!!total && !canStart && <p className="daily-complete">当前没有到期词，下一批到期后会自动出现。</p>}
     </section>
