@@ -255,6 +255,18 @@ describe('图片转录与 Markdown',()=>{
    origins:[{list:19,raw:'limitate',symbol:'△'}],transcription_status:'needs_review'});
   expect(parseVocabulary(JSON.parse(readFileSync('data/vocabulary.list_19.json','utf8'))).words).toEqual(list19);
  });
+ it('List 20 按首页分组保留续列、手写释义和 37 条分页笔记',()=>{
+  const list=words.filter(w=>w.list_ids.includes(20));
+  expect(list.map(w=>w.word)).toEqual('culminate salinity spice lull underlying opulent plush dispense govern mingle charter formidable belt relay crockery diversify threshold skyscraper promising crush stream sleek entrust pamper veterinarian demolition derelict synchronise track estuary leaflet cascade hatch commence rotate flask rim skim preface retain previous behalf vacation deter urgent ornamental irritate stationary crawl attend patent architect tremendous'.split(' '));
+  expect(list.slice(0,37).every(w=>w.initial_level==='unknown'&&w.origins[0].symbol==='○'
+   &&w.mnemonics.length===1&&w.mnemonics[0].source==='user'&&w.mnemonics[0].status==='needs_review'
+   &&/List20\.pdf · 第 (?:[2-9]|1[0-3]) 页/.test(w.mnemonics[0].reference??''))).toBe(true);
+  expect(list.slice(37).every(w=>w.initial_level==='uncertain'&&w.origins[0].symbol==='△'&&!w.mnemonics.length)).toBe(true);
+  expect(list.find(w=>w.word==='leaflet')).toMatchObject({meaning:['宣传单'],mnemonics:[{cue:'放手让叶子飞'}]});
+  expect(list.find(w=>w.word==='crush')?.meaning).toEqual(['压碎','暗恋的对象']);
+  expect(list.find(w=>w.word==='rim')?.mnemonics[0].related).toContainEqual({term:'crater',meaning:'火山口、陨石坑'});
+  expect(parseVocabulary(JSON.parse(readFileSync('data/vocabulary.list_20.json','utf8'))).words).toEqual(list);
+ });
 });
 describe('复习调度',()=>{
  it('陌生词首轮间隔更短，模糊与遗忘各有独立规则',()=>{

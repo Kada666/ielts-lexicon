@@ -791,6 +791,59 @@
 | 19 | advocate | uncertain | △ | 提倡；拥护；倡导者 |  | needs_review | needs_review |
 | 19 | spouse | uncertain | △ | 配偶 |  | needs_review | needs_review |
 | 19 | expansion | uncertain | △ | 扩张；扩大；膨胀 |  | needs_review | needs_review |
+| 20 | culminate | unknown | ○ | 达到顶点；达到高潮；以…告终 |  | needs_review | needs_review |
+| 20 | salinity | unknown | ○ | 盐度；含盐量 |  | needs_review | needs_review |
+| 20 | spice | unknown | ○ | （调）香料；增加趣味 |  | needs_review | needs_review |
+| 20 | lull | unknown | ○ | 间歇；暂停 |  | needs_review | needs_review |
+| 20 | underlying | unknown | ○ | 潜在的；根本的；深层的 |  | needs_review | needs_review |
+| 20 | opulent | unknown | ○ | 奢华的 |  | needs_review | needs_review |
+| 20 | plush | unknown | ○ | 高档的；舒适的；毛绒 |  | needs_review | needs_review |
+| 20 | dispense | unknown | ○ | 分发；分配 |  | needs_review | needs_review |
+| 20 | govern | unknown | ○ | 统治；管理；支配 |  | needs_review | needs_review |
+| 20 | mingle | unknown | ○ | 与人交往 |  | needs_review | needs_review |
+| 20 | charter | unknown | ○ | 包租；宪章 | 第 4 页的「包船」按语境整理为 charter a boat。 | needs_review | needs_review |
+| 20 | formidable | unknown | ○ | 令人敬畏的；强大的 |  | needs_review | needs_review |
+| 20 | belt | unknown | ○ | 皮带；腰带；地带 |  | needs_review | needs_review |
+| 20 | relay | unknown | ○ | 接力赛；转播 |  | needs_review | needs_review |
+| 20 | crockery | unknown | ○ | 陶罐；陶器 |  | needs_review | needs_review |
+| 20 | diversify | unknown | ○ | 使多元化；使多样化 |  | needs_review | needs_review |
+| 20 | threshold | unknown | ○ | 门槛；临界点 |  | needs_review | needs_review |
+| 20 | skyscraper | unknown | ○ | 摩天大楼 |  | needs_review | needs_review |
+| 20 | promising | unknown | ○ | 有前途的；有希望的 |  | needs_review | needs_review |
+| 20 | crush | unknown | ○ | 压碎；暗恋的对象 |  | needs_review | needs_review |
+| 20 | stream | unknown | ○ | 水流；流动 | 第 7 页的「主流媒体」整理为 mainstream media。 | needs_review | needs_review |
+| 20 | sleek | unknown | ○ | 光滑；流畅；时尚 |  | needs_review | needs_review |
+| 20 | entrust | unknown | ○ | 委托；托付 |  | needs_review | needs_review |
+| 20 | pamper | unknown | ○ | 宠爱；纵容 |  | needs_review | needs_review |
+| 20 | veterinarian | unknown | ○ | 兽医 |  | needs_review | needs_review |
+| 20 | demolition | unknown | ○ | 拆除；摧毁 |  | needs_review | needs_review |
+| 20 | derelict | unknown | ○ | 荒废的；废弃的 |  | needs_review | needs_review |
+| 20 | synchronise | unknown | ○ | 使同步；使协调一致 | 第 10 页对照词原写 asynchronise，按「不同步」整理为 asynchronous（不同步的）。 | needs_review | needs_review |
+| 20 | track | unknown | ○ | 追踪；路径；轨迹 |  | needs_review | needs_review |
+| 20 | estuary | unknown | ○ | 河口 |  | needs_review | needs_review |
+| 20 | leaflet | unknown | ○ | 宣传单 |  | needs_review | needs_review |
+| 20 | cascade | unknown | ○ | 小瀑布；一连串的事 |  | needs_review | needs_review |
+| 20 | hatch | unknown | ○ | 孵化；舱门 |  | needs_review | needs_review |
+| 20 | commence | unknown | ○ | 开始；启动 |  | needs_review | needs_review |
+| 20 | rotate | unknown | ○ | 旋转；转动 |  | needs_review | needs_review |
+| 20 | flask | unknown | ○ | 烧瓶 | 第 12 页口诀按「浮起和嘶嘶响」转写，原字迹待核对。 | needs_review | needs_review |
+| 20 | rim | unknown | ○ | 边缘 | 第 13 页关联词 creater 按图示和「火山口、陨石坑」整理为 crater。 | needs_review | needs_review |
+| 20 | skim | uncertain | △ | 略读；掠过；撇去表层 |  | needs_review | needs_review |
+| 20 | preface | uncertain | △ | 前言；序言；为…作序 |  | needs_review | needs_review |
+| 20 | retain | uncertain | △ | 保留；保持；记住 |  | needs_review | needs_review |
+| 20 | previous | uncertain | △ | 以前的；上一个的 |  | needs_review | needs_review |
+| 20 | behalf | uncertain | △ | 代表某人；为了某人的利益（用于 on behalf of） |  | needs_review | needs_review |
+| 20 | vacation | uncertain | △ | 假期；休假 |  | needs_review | needs_review |
+| 20 | deter | uncertain | △ | 阻止；使打消念头 |  | needs_review | needs_review |
+| 20 | urgent | uncertain | △ | 紧急的；迫切的 |  | needs_review | needs_review |
+| 20 | ornamental | uncertain | △ | 装饰性的；观赏用的 |  | needs_review | needs_review |
+| 20 | irritate | uncertain | △ | 使恼怒；刺激皮肤或器官 |  | needs_review | needs_review |
+| 20 | stationary | uncertain | △ | 静止的；不动的 |  | needs_review | needs_review |
+| 20 | crawl | uncertain | △ | 爬行；缓慢移动 |  | needs_review | needs_review |
+| 20 | attend | uncertain | △ | 出席；参加；照料 |  | needs_review | needs_review |
+| 20 | patent | uncertain | △ | 专利；专利权；获得专利 |  | needs_review | needs_review |
+| 20 | architect | uncertain | △ | 建筑师；设计者 |  | needs_review | needs_review |
+| 20 | tremendous | uncertain | △ | 巨大的；极大的；极好的 |  | needs_review | needs_review |
 
 ## 词条补充资料
 
@@ -5640,6 +5693,59 @@
   {"word":"limitate","part_of_speech":["adjective"]},
   {"word":"advocate","phonetic":"/ˈæd.və.keɪt/（动词）；/ˈæd.və.kət/（名词）","part_of_speech":["verb","noun"],"collocations":["advocate reform","an advocate for change"]},
   {"word":"spouse","phonetic":"/spaʊs/","part_of_speech":["noun"],"collocations":["a surviving spouse"]},
-  {"word":"expansion","phonetic":"/ɪkˈspæn.ʃən/","part_of_speech":["noun"],"collocations":["economic expansion","thermal expansion"]}
+  {"word":"expansion","phonetic":"/ɪkˈspæn.ʃən/","part_of_speech":["noun"],"collocations":["economic expansion","thermal expansion"]},
+  {"word":"culminate","phonetic":"/ˈkʌl.mɪ.neɪt/","part_of_speech":["verb"],"collocations":["culminate in a breakthrough"],"example":"Years of scientific research culminated in a major technological breakthrough.","example_zh":"多年的科学研究最终促成了一项重大技术突破。"},
+  {"word":"salinity","phonetic":"/səˈlɪn.ə.ti/","part_of_speech":["noun"],"collocations":["ocean salinity"]},
+  {"word":"spice","phonetic":"/spaɪs/","part_of_speech":["noun","verb"],"collocations":["spice up"]},
+  {"word":"lull","phonetic":"/lʌl/","part_of_speech":["noun"],"collocations":["a lull in the conversation"]},
+  {"word":"underlying","phonetic":"/ˌʌn.dəˈlaɪ.ɪŋ/","part_of_speech":["adjective"],"collocations":["underlying causes"]},
+  {"word":"opulent","phonetic":"/ˈɒp.jə.lənt/","part_of_speech":["adjective"],"collocations":["an opulent interior"]},
+  {"word":"plush","phonetic":"/plʌʃ/","part_of_speech":["adjective","noun"],"collocations":["a plush sofa"]},
+  {"word":"dispense","phonetic":"/dɪˈspens/","part_of_speech":["verb"],"collocations":["dispense medicine","dispense with paperwork"]},
+  {"word":"govern","phonetic":"/ˈɡʌv.ən/","part_of_speech":["verb"],"collocations":["govern a country"]},
+  {"word":"mingle","phonetic":"/ˈmɪŋ.ɡəl/","part_of_speech":["verb"],"collocations":["mingle with guests"]},
+  {"word":"charter","phonetic":"/ˈtʃɑː.tə/","part_of_speech":["verb","noun"],"collocations":["charter a boat","charter a plane","the UN Charter"]},
+  {"word":"formidable","phonetic":"/ˈfɔː.mɪ.də.bəl/","part_of_speech":["adjective"],"collocations":["pose a formidable challenge"]},
+  {"word":"belt","phonetic":"/belt/","part_of_speech":["noun"],"collocations":["seat belt","asteroid belt","green belt"]},
+  {"word":"relay","phonetic":"/ˈriː.leɪ/","part_of_speech":["noun","verb"],"collocations":["a relay race","relay a message to someone"]},
+  {"word":"crockery","phonetic":"/ˈkrɒk.ər.i/","part_of_speech":["noun"],"collocations":["a set of crockery"]},
+  {"word":"diversify","phonetic":"/daɪˈvɜː.sɪ.faɪ/","part_of_speech":["verb"],"collocations":["diversify the economy"]},
+  {"word":"threshold","phonetic":"/ˈθreʃ.həʊld/","part_of_speech":["noun"],"collocations":["the threshold of pain"]},
+  {"word":"skyscraper","phonetic":"/ˈskaɪˌskreɪ.pə/","part_of_speech":["noun"],"collocations":["a city of skyscrapers"]},
+  {"word":"promising","phonetic":"/ˈprɒm.ɪ.sɪŋ/","part_of_speech":["adjective"],"collocations":["a promising start"]},
+  {"word":"crush","phonetic":"/krʌʃ/","part_of_speech":["verb","noun"],"collocations":["crush ice","have a crush on someone"]},
+  {"word":"stream","phonetic":"/striːm/","part_of_speech":["noun","verb"],"collocations":["a continuous stream of","mainstream media"]},
+  {"word":"sleek","phonetic":"/sliːk/","part_of_speech":["adjective"],"collocations":["sleek design","sleek interface"]},
+  {"word":"entrust","phonetic":"/ɪnˈtrʌst/","part_of_speech":["verb"],"collocations":["entrust A with B","entrust B to A"],"example":"The company entrusted him with the task.","example_zh":"公司将这项任务托付给他。"},
+  {"word":"pamper","phonetic":"/ˈpæm.pə/","part_of_speech":["verb"],"collocations":["pamper a child"]},
+  {"word":"veterinarian","phonetic":"/ˌvet.ər.ɪˈneə.ri.ən/","part_of_speech":["noun"],"collocations":["consult a veterinarian"]},
+  {"word":"demolition","phonetic":"/ˌdem.əˈlɪʃ.ən/","part_of_speech":["noun"],"collocations":["the demolition of a building"]},
+  {"word":"derelict","phonetic":"/ˈder.ə.lɪkt/","part_of_speech":["adjective"],"collocations":["a derelict building"]},
+  {"word":"synchronise","phonetic":"/ˈsɪŋ.krə.naɪz/","part_of_speech":["verb"],"collocations":["synchronise A with B"]},
+  {"word":"track","phonetic":"/træk/","part_of_speech":["verb","noun"],"collocations":["keep track of","track progress"]},
+  {"word":"estuary","phonetic":"/ˈes.tʃu.ə.ri/","part_of_speech":["noun"],"collocations":["a river estuary"]},
+  {"word":"leaflet","phonetic":"/ˈliː.flət/","part_of_speech":["noun"],"collocations":["distribute leaflets"]},
+  {"word":"cascade","phonetic":"/kæsˈkeɪd/","part_of_speech":["noun"],"collocations":["a cascade of events","a cascade of problems","trigger a cascade of reactions"]},
+  {"word":"hatch","phonetic":"/hætʃ/","part_of_speech":["verb","noun"],"collocations":["hatch a plan","escape hatch"]},
+  {"word":"commence","phonetic":"/kəˈmens/","part_of_speech":["verb"],"collocations":["commence work","course commencement date"]},
+  {"word":"rotate","phonetic":"/rəʊˈteɪt/","part_of_speech":["verb"],"collocations":["rotate on its axis"]},
+  {"word":"flask","phonetic":"/flɑːsk/","part_of_speech":["noun"],"collocations":["a laboratory flask"],"example":"The solution was heated in a laboratory flask.","example_zh":"溶液在实验室烧瓶中加热。"},
+  {"word":"rim","phonetic":"/rɪm/","part_of_speech":["noun"],"collocations":["cup rim","wheel rim","crater rim"]},
+  {"word":"skim","phonetic":"/skɪm/","part_of_speech":["verb"],"collocations":["skim through a report"]},
+  {"word":"preface","phonetic":"/ˈpref.ɪs/","part_of_speech":["noun","verb"],"collocations":["the preface to a book"]},
+  {"word":"retain","phonetic":"/rɪˈteɪn/","part_of_speech":["verb"],"collocations":["retain information","retain moisture"]},
+  {"word":"previous","phonetic":"/ˈpriː.vi.əs/","part_of_speech":["adjective"],"collocations":["previous experience"]},
+  {"word":"behalf","phonetic":"/bɪˈhɑːf/","part_of_speech":["noun"],"collocations":["on behalf of the team"]},
+  {"word":"vacation","phonetic":"/vəˈkeɪ.ʃən/","part_of_speech":["noun","verb"],"collocations":["the summer vacation"]},
+  {"word":"deter","phonetic":"/dɪˈtɜː/","part_of_speech":["verb"],"collocations":["deter someone from doing something"]},
+  {"word":"urgent","phonetic":"/ˈɜː.dʒənt/","part_of_speech":["adjective"],"collocations":["require urgent attention"]},
+  {"word":"ornamental","phonetic":"/ˌɔː.nəˈmen.təl/","part_of_speech":["adjective"],"collocations":["ornamental plants"]},
+  {"word":"irritate","phonetic":"/ˈɪr.ɪ.teɪt/","part_of_speech":["verb"],"collocations":["irritate the skin"]},
+  {"word":"stationary","phonetic":"/ˈsteɪ.ʃən.ər.i/","part_of_speech":["adjective"],"collocations":["remain stationary"]},
+  {"word":"crawl","phonetic":"/krɔːl/","part_of_speech":["verb","noun"],"collocations":["slow to a crawl"]},
+  {"word":"attend","phonetic":"/əˈtend/","part_of_speech":["verb"],"collocations":["attend a lecture","attend to a patient"]},
+  {"word":"patent","phonetic":"/ˈpeɪ.tənt/","part_of_speech":["noun","verb"],"collocations":["apply for a patent","patent an invention"]},
+  {"word":"architect","phonetic":"/ˈɑː.kɪ.tekt/","part_of_speech":["noun"],"collocations":["the architect of a reform"]},
+  {"word":"tremendous","phonetic":"/trɪˈmen.dəs/","part_of_speech":["adjective"],"collocations":["make tremendous progress"]}
 ]
 ```

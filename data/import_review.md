@@ -119,6 +119,12 @@ apparently 以「看来、似乎、据说」为常用义。fragrance 的「打�
 
 首页 limitate 保留原拼写，候选形容词义据 [Webster’s 1913](https://www.websters1913.com/words/Limitate)，请核对教材原词。详注中 shatter 的搭配 shutter glass、shutter one’s dream 按词条拼写整理，破裂对照 crank 按语境转写为 crack。trek 的关联词 excrusion 整理为 excursion，encase 的被动搭配补足为 be encased in sth.。详见 [List 19 文字笔记](notes/list_19.md)。
 
+## List 20 核对
+
+第 1 页共 53 个词，○ 陌生 37 个、△ 模糊 16 个。○ 栏左侧 30 词，续列从 leaflet 到 rim 共 7 词，均有详解。与前 19 个 List 无同词形重复。保留第 2～13 页手写释义和 37 条记忆法，图示提炼为文字，△ 词补写常用义。联想拆分仅作助记，关联词不单独入库。
+
+按原注的中文和图示，将包船、主流媒体、不同步的、火山口分别整理为 charter a boat、mainstream media、asynchronous、crater。flask 的拟声口诀字迹待核对。详见 [List 20 文字笔记](notes/list_20.md)。
+
 ## 确认方法
 
 - 仅核对图片：修改主表 Transcription 为 reviewed，或在应用预览中确认导入。

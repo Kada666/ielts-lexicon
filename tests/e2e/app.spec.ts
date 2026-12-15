@@ -225,6 +225,7 @@ for (const {list, total, unfamiliar, first, cue} of [
  {list:17,total:36,unfamiliar:24,first:'ailment',cue:'一个病（ill），哎呦'},
  {list:18,total:51,unfamiliar:29,first:'artery',cue:'一个人的艺术'},
  {list:19,total:46,unfamiliar:28,first:'acclimatise',cue:'一再地趋向一种气候'},
+ {list:20,total:53,unfamiliar:37,first:'belt',cue:'爸爸拿着它'},
 ]) {
  test(`List ${list} 可单独导入，原有复习记录和手写联想保留`, async ({page})=>{
   await seed(page);
