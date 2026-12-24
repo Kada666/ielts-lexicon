@@ -31417,7 +31417,8 @@
       "id": "word_germ",
       "word": "germ",
       "list_ids": [
-        16
+        16,
+        21
       ],
       "initial_level": "uncertain",
       "origins": [
@@ -31425,6 +31426,12 @@
           "list": 16,
           "symbol": "△",
           "source": "data/vocabulary_master.md#list-16",
+          "raw": "germ"
+        },
+        {
+          "list": 21,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-21",
           "raw": "germ"
         }
       ],
@@ -41434,6 +41441,2089 @@
       "example_zh": "",
       "collocations": [
         "make tremendous progress"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_binoculars",
+      "word": "binoculars",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "binoculars"
+        }
+      ],
+      "meaning": [
+        "望远镜"
+      ],
+      "phonetic": "/bɪˈnɒk.jə.ləz/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "a pair of binoculars"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_binoculars",
+          "type": "association",
+          "title": "两个我去看",
+          "content": "把“两个我”想成一左一右两只眼睛，一起凑到望远镜前看。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List21.pdf · 第 2 页",
+          "cue": "两个我去看",
+          "segments": [
+            {
+              "part": "bi(n)-",
+              "meaning": "两个"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_spoilage",
+      "word": "spoilage",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "spoilage"
+        }
+      ],
+      "meaning": [
+        "变质",
+        "损坏"
+      ],
+      "phonetic": "/ˈspɔɪ.lɪdʒ/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "food spoilage"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_spoilage",
+          "type": "morphology",
+          "title": "spoil + -age",
+          "content": "食物被放坏了，spoilage 就是变质、损坏的结果。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List21.pdf · 第 2 页",
+          "cue": "spoil + -age",
+          "segments": [
+            {
+              "part": "spoil",
+              "meaning": "宠坏、损坏"
+            },
+            {
+              "part": "-age",
+              "meaning": "状态、结果（名词后缀）"
+            }
+          ],
+          "related": [
+            {
+              "term": "shortage",
+              "meaning": "短缺（short + -age）"
+            },
+            {
+              "term": "leakage",
+              "meaning": "泄漏（leak + -age）"
+            },
+            {
+              "term": "blockage",
+              "meaning": "堵塞（block + -age）"
+            },
+            {
+              "term": "wastage",
+              "meaning": "浪费、损耗（waste + -age）"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_misconception",
+      "word": "misconception",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "misconception"
+        }
+      ],
+      "meaning": [
+        "误解",
+        "错误观念"
+      ],
+      "phonetic": "/ˌmɪs.kənˈsep.ʃən/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "a common misconception",
+        "dispel a misconception"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_misconception",
+          "type": "morphology",
+          "title": "抓错了概念",
+          "content": "把一个概念理解错了，就有了误解。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List21.pdf · 第 2 页",
+          "cue": "抓错了概念",
+          "segments": [
+            {
+              "part": "mis-",
+              "meaning": "错误"
+            },
+            {
+              "part": "conception",
+              "meaning": "观点、概念"
+            },
+            {
+              "part": "cap / ceive / cept",
+              "meaning": "拿、抓"
+            }
+          ],
+          "related": [
+            {
+              "term": "a common misconception",
+              "meaning": "常见的误解"
+            },
+            {
+              "term": "dispel a misconception",
+              "meaning": "消除误解"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_vegetation",
+      "word": "vegetation",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "vegetation"
+        }
+      ],
+      "meaning": [
+        "植被"
+      ],
+      "phonetic": "/ˌvedʒ.ɪˈteɪ.ʃən/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "Dense vegetation helps prevent soil erosion.",
+      "example_zh": "茂密的植被有助于防止水土流失。",
+      "collocations": [
+        "dense vegetation"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_vegetation",
+          "type": "morphology",
+          "title": "veget + -ation",
+          "content": "地上长满了生机勃勃的植物，形成茂密的植被。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List21.pdf · 第 3 页",
+          "cue": "veget + -ation",
+          "segments": [
+            {
+              "part": "veget",
+              "meaning": "生长、生命力"
+            },
+            {
+              "part": "-ation",
+              "meaning": "过程、状态、结果"
+            }
+          ],
+          "related": [
+            {
+              "term": "vegetable",
+              "meaning": "蔬菜"
+            },
+            {
+              "term": "vegetarian",
+              "meaning": "素食主义者（-arian 表示……主义者）"
+            },
+            {
+              "term": "dense",
+              "meaning": "密集的"
+            },
+            {
+              "term": "density",
+              "meaning": "密度"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_robust",
+      "word": "robust",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "robust"
+        }
+      ],
+      "meaning": [
+        "强健的",
+        "强劲的"
+      ],
+      "phonetic": "/rəʊˈbʌst/",
+      "part_of_speech": [
+        "adjective"
+      ],
+      "example": "The findings are supported by robust empirical evidence.",
+      "example_zh": "这些研究结果得到了可靠的实证证据的支持。",
+      "collocations": [
+        "robust evidence",
+        "robust economic growth"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_robust",
+          "type": "association",
+          "title": "把校车扔起来",
+          "content": "能把整辆校车扔起来，身体得多强健！用来形容经济增长就是强劲。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List21.pdf · 第 3 页",
+          "cue": "把校车扔起来",
+          "related": [
+            {
+              "term": "robust evidence",
+              "meaning": "有力可靠的证据"
+            },
+            {
+              "term": "robust economic growth",
+              "meaning": "强劲的经济增长"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_baron",
+      "word": "baron",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "baron"
+        }
+      ],
+      "meaning": [
+        "行业巨头",
+        "大亨"
+      ],
+      "phonetic": "/ˈbær.ən/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "a media baron"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_baron",
+          "type": "association",
+          "title": "开酒吧的",
+          "content": "从 bar 想起开酒吧的老板，生意越做越大，成了行业巨头。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List21.pdf · 第 3 页",
+          "cue": "开酒吧的"
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_sceptical",
+      "word": "sceptical",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "sceptical"
+        }
+      ],
+      "meaning": [
+        "怀疑的"
+      ],
+      "phonetic": "/ˈskep.tɪ.kəl/",
+      "part_of_speech": [
+        "adjective"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "be sceptical about",
+        "be sceptical of"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_sceptical",
+          "type": "morphology",
+          "title": "审视地看",
+          "content": "对一件事持怀疑态度，才会反复审视它。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List21.pdf · 第 4 页",
+          "cue": "审视地看",
+          "segments": [
+            {
+              "part": "scept / skept",
+              "meaning": "看、审视"
+            },
+            {
+              "part": "-ical",
+              "meaning": "……的"
+            }
+          ],
+          "related": [
+            {
+              "term": "skeptical",
+              "meaning": "美式拼写"
+            },
+            {
+              "term": "hostile",
+              "meaning": "敌对的"
+            },
+            {
+              "term": "subtle",
+              "meaning": "微妙的"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": "首页用英式 sceptical，详注用美式 skeptical。"
+    },
+    {
+      "id": "word_flicker",
+      "word": "flicker",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "flicker"
+        }
+      ],
+      "meaning": [
+        "闪烁"
+      ],
+      "phonetic": "/ˈflɪk.ə/",
+      "part_of_speech": [
+        "verb",
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "a flicker of hope"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_flicker",
+          "type": "association",
+          "title": "飞过来时磕了一下",
+          "content": "飞过来时磕了一下，眼前的光闪了一闪。再想一团忽明忽暗的火焰。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List21.pdf · 第 4 页",
+          "cue": "飞过来时磕了一下",
+          "related": [
+            {
+              "term": "flame",
+              "meaning": "火焰"
+            },
+            {
+              "term": "a flicker of hope",
+              "meaning": "一丝希望"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": "第 4 页口诀中间一字暂读作“磕”，原字迹待核对。"
+    },
+    {
+      "id": "word_cord",
+      "word": "cord",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "cord"
+        }
+      ],
+      "meaning": [
+        "细绳",
+        "电线"
+      ],
+      "phonetic": "/kɔːd/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "power cord"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_cord",
+          "type": "association",
+          "title": "铐住的",
+          "content": "想象手被一根细绳缚住，再想连着电器的那根线。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List21.pdf · 第 4 页",
+          "cue": "铐住的",
+          "related": [
+            {
+              "term": "power cord",
+              "meaning": "电源线"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": "第 4 页口诀首字暂读作“铐”，原字迹待核对。"
+    },
+    {
+      "id": "word_indigenous",
+      "word": "indigenous",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "indigenous"
+        }
+      ],
+      "meaning": [
+        "本地的",
+        "土生土长的"
+      ],
+      "phonetic": "/ɪnˈdɪdʒ.ɪ.nəs/",
+      "part_of_speech": [
+        "adjective"
+      ],
+      "example": "Many plant species are indigenous to New Zealand.",
+      "example_zh": "许多植物物种原产于新西兰。",
+      "collocations": [
+        "be indigenous to"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_indigenous",
+          "type": "morphology",
+          "title": "在当地出生的",
+          "content": "在当地出生、长大，就是土生土长的。讲植物时，be indigenous to 表示原产于某地。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List21.pdf · 第 5 页",
+          "cue": "在当地出生的",
+          "segments": [
+            {
+              "part": "indi-",
+              "meaning": "在内部、在当地",
+              "cue": "在里面地"
+            },
+            {
+              "part": "gen",
+              "meaning": "出生、产生",
+              "cue": "挤出来"
+            },
+            {
+              "part": "-ous",
+              "meaning": "……的"
+            }
+          ],
+          "related": [
+            {
+              "term": "generate",
+              "meaning": "产生、生成"
+            },
+            {
+              "term": "generation",
+              "meaning": "一代人、产生"
+            },
+            {
+              "term": "genetic",
+              "meaning": "遗传的"
+            },
+            {
+              "term": "genesis",
+              "meaning": "起源"
+            },
+            {
+              "term": "regenerate",
+              "meaning": "再生"
+            },
+            {
+              "term": "degenerate",
+              "meaning": "退化、堕落"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_terrestrial",
+      "word": "terrestrial",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "terrestrial"
+        }
+      ],
+      "meaning": [
+        "陆地的",
+        "地球的"
+      ],
+      "phonetic": "/təˈres.tri.əl/",
+      "part_of_speech": [
+        "adjective"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "terrestrial ecosystems"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_terrestrial",
+          "type": "word_family",
+          "title": "terr 想到土地、地球",
+          "content": "从 terrain 的地形、territory 的领土想到陆地，再记 terrestrial ecosystems 是陆地生态系统。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List21.pdf · 第 5 页",
+          "cue": "terr 想到土地、地球",
+          "segments": [
+            {
+              "part": "terr",
+              "meaning": "土地、地球"
+            }
+          ],
+          "related": [
+            {
+              "term": "terrain",
+              "meaning": "地形"
+            },
+            {
+              "term": "territory",
+              "meaning": "领土"
+            },
+            {
+              "term": "terrace",
+              "meaning": "露台、梯田"
+            },
+            {
+              "term": "balcony",
+              "meaning": "阳台"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": "第 5 页详注写作 terrestial，按首页 terrestrial 录入。"
+    },
+    {
+      "id": "word_commission",
+      "word": "commission",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "commission"
+        }
+      ],
+      "meaning": [
+        "委员会",
+        "委托"
+      ],
+      "phonetic": "/kəˈmɪʃ.ən/",
+      "part_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "commission a study"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_commission",
+          "type": "morphology",
+          "title": "为了一个任务都过来",
+          "content": "大家为同一个任务被派过来，组成委员会。委员会再委托别人开展研究。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List21.pdf · 第 6 页",
+          "cue": "为了一个任务都过来",
+          "segments": [
+            {
+              "part": "mit / miss",
+              "meaning": "送、派遣"
+            }
+          ],
+          "related": [
+            {
+              "term": "commission a study",
+              "meaning": "委托开展研究"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": "第 6 页详注写作 comission，按首页 commission 录入。"
+    },
+    {
+      "id": "word_beware",
+      "word": "beware",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "beware"
+        }
+      ],
+      "meaning": [
+        "当心",
+        "提防"
+      ],
+      "phonetic": "/bɪˈweə/",
+      "part_of_speech": [
+        "verb"
+      ],
+      "example": "Consumers should beware of misleading advertisements.",
+      "example_zh": "消费者应当提防误导性广告。",
+      "collocations": [
+        "beware of"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_beware",
+          "type": "word_family",
+          "title": "beware of 和 be aware of",
+          "content": "意识到有风险是 be aware of，提醒自己当心、提防是 beware of。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List21.pdf · 第 6 页",
+          "cue": "beware of 和 be aware of",
+          "segments": [
+            {
+              "part": "be",
+              "meaning": "处于某种状态"
+            }
+          ],
+          "related": [
+            {
+              "term": "aware",
+              "meaning": "意识到的"
+            },
+            {
+              "term": "beware of",
+              "meaning": "当心、提防"
+            },
+            {
+              "term": "be aware of",
+              "meaning": "意识到"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_finite",
+      "word": "finite",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "finite"
+        }
+      ],
+      "meaning": [
+        "有限的"
+      ],
+      "phonetic": "/ˈfaɪ.naɪt/",
+      "part_of_speech": [
+        "adjective"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "finite resources"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_finite",
+          "type": "morphology",
+          "title": "好吧，到此结束",
+          "content": "有结束的地方，就有界限。把 finite 和 infinite 对照着记。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List21.pdf · 第 6 页",
+          "cue": "好吧，到此结束",
+          "segments": [
+            {
+              "part": "fin",
+              "meaning": "结束、界限",
+              "cue": "好吧"
+            }
+          ],
+          "related": [
+            {
+              "term": "infinite",
+              "meaning": "无限的"
+            },
+            {
+              "term": "confine",
+              "meaning": "限制、约束"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_curly",
+      "word": "curly",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "curly"
+        }
+      ],
+      "meaning": [
+        "卷曲的"
+      ],
+      "phonetic": "/ˈkɜː.li/",
+      "part_of_speech": [
+        "adjective"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "curly hair"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_curly",
+          "type": "phonetic",
+          "title": "可劲儿立起来",
+          "content": "头发可劲儿立起来，发梢打着卷儿，就是卷曲的。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List21.pdf · 第 6 页",
+          "cue": "可劲儿立起来"
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_redress",
+      "word": "redress",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "redress"
+        }
+      ],
+      "meaning": [
+        "纠正",
+        "补偿"
+      ],
+      "phonetic": "/rɪˈdres/",
+      "part_of_speech": [
+        "verb"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "redress the balance"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_redress",
+          "type": "association",
+          "title": "重新穿好",
+          "content": "衣服穿歪了就重新穿好。事情做错了，就要纠正、补偿。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List21.pdf · 第 6 页",
+          "cue": "重新穿好",
+          "related": [
+            {
+              "term": "address",
+              "meaning": "处理、应对、地址"
+            },
+            {
+              "term": "remedy",
+              "meaning": "治疗、补救"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_geometry",
+      "word": "geometry",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "geometry"
+        }
+      ],
+      "meaning": [
+        "几何学"
+      ],
+      "phonetic": "/dʒiˈɒm.ə.tri/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "plane geometry"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_geometry",
+          "type": "morphology",
+          "title": "测量土地",
+          "content": "测量土地的长度、角度和面积，就用到了几何学。把 -metry 的测量和 -meter 的测量仪器一起记。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List21.pdf · 第 7 页",
+          "cue": "测量土地",
+          "segments": [
+            {
+              "part": "geo",
+              "meaning": "地球、土地"
+            },
+            {
+              "part": "-metry",
+              "meaning": "测量"
+            }
+          ],
+          "related": [
+            {
+              "term": "geology",
+              "meaning": "地质学（-logy 表示学科、研究）"
+            },
+            {
+              "term": "-meter",
+              "meaning": "测量仪器（走了几米？）"
+            },
+            {
+              "term": "therm",
+              "meaning": "热"
+            },
+            {
+              "term": "thermometer",
+              "meaning": "温度计"
+            },
+            {
+              "term": "geothermal",
+              "meaning": "地热的"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_landward",
+      "word": "landward",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "landward"
+        }
+      ],
+      "meaning": [
+        "朝向陆地的"
+      ],
+      "phonetic": "/ˈlænd.wəd/",
+      "part_of_speech": [
+        "adjective"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "the landward side"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_landward",
+          "type": "morphology",
+          "title": "land + -ward",
+          "content": "一边朝向陆地，另一边朝向海洋。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List21.pdf · 第 7 页",
+          "cue": "land + -ward",
+          "segments": [
+            {
+              "part": "land",
+              "meaning": "陆地"
+            },
+            {
+              "part": "-ward",
+              "meaning": "朝向"
+            }
+          ],
+          "related": [
+            {
+              "term": "seaward",
+              "meaning": "朝向海洋的"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_adjacent",
+      "word": "adjacent",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "adjacent"
+        }
+      ],
+      "meaning": [
+        "相邻的"
+      ],
+      "phonetic": "/əˈdʒeɪ.sənt/",
+      "part_of_speech": [
+        "adjective"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "be adjacent to"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_adjacent",
+          "type": "phonetic",
+          "title": "一再地看杰森",
+          "content": "为什么一再地看杰森？因为他就坐在相邻的座位上。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List21.pdf · 第 7 页",
+          "cue": "一再地看杰森",
+          "related": [
+            {
+              "term": "be adjacent to",
+              "meaning": "与……相邻"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_gorgeous",
+      "word": "gorgeous",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "gorgeous"
+        }
+      ],
+      "meaning": [
+        "极美的"
+      ],
+      "phonetic": "/ˈɡɔː.dʒəs/",
+      "part_of_speech": [
+        "adjective"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "gorgeous scenery"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_gorgeous",
+          "type": "association",
+          "title": "我们在峡谷",
+          "content": "我们在峡谷里，眼前就是绝美的风景。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List21.pdf · 第 7 页",
+          "cue": "我们在峡谷",
+          "related": [
+            {
+              "term": "gorge",
+              "meaning": "峡谷、狼吞虎咽"
+            },
+            {
+              "term": "gorgeous scenery",
+              "meaning": "绝美的风景"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_grim",
+      "word": "grim",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "grim"
+        }
+      ],
+      "meaning": [
+        "严峻的",
+        "残酷的"
+      ],
+      "phonetic": "/ɡrɪm/",
+      "part_of_speech": [
+        "adjective"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "grim reality",
+        "grim prospects"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_grim",
+          "type": "phonetic",
+          "title": "割一个人的命",
+          "content": "想到“割一个人的命”，就能感到现实有多残酷。注意和 germ 区分。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List21.pdf · 第 8 页",
+          "cue": "割一个人的命",
+          "related": [
+            {
+              "term": "germ",
+              "meaning": "细菌"
+            },
+            {
+              "term": "grim reality",
+              "meaning": "残酷的现实"
+            },
+            {
+              "term": "grim prospects",
+              "meaning": "不乐观的前景"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_dome",
+      "word": "dome",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "dome"
+        }
+      ],
+      "meaning": [
+        "圆顶",
+        "穹顶"
+      ],
+      "phonetic": "/dəʊm/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "a glass dome"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_dome",
+          "type": "phonetic",
+          "title": "低矮的 home",
+          "content": "把低矮的 home 想成一座半球形的房子，抬头看就是圆顶。再想笔记里的建筑穹顶和网格球顶。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List21.pdf · 第 8 页",
+          "cue": "低矮的 home"
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_brew",
+      "word": "brew",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "brew"
+        }
+      ],
+      "meaning": [
+        "冲泡",
+        "酿造"
+      ],
+      "phonetic": "/bruː/",
+      "part_of_speech": [
+        "verb"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "brew beer",
+        "cold brew"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_brew",
+          "type": "phonetic",
+          "title": "bro 们欢呼",
+          "content": "bro 们举杯欢呼，杯子里有冲泡的咖啡，也有酿造的啤酒。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List21.pdf · 第 8 页",
+          "cue": "bro 们欢呼",
+          "related": [
+            {
+              "term": "cold brew",
+              "meaning": "冷萃咖啡"
+            },
+            {
+              "term": "brew beer",
+              "meaning": "酿造啤酒"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_sacrifice",
+      "word": "sacrifice",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "sacrifice"
+        }
+      ],
+      "meaning": [
+        "牺牲"
+      ],
+      "phonetic": "/ˈsæk.rɪ.faɪs/",
+      "part_of_speech": [
+        "verb",
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "sacrifice A for B",
+        "make a sacrifice"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_sacrifice",
+          "type": "association",
+          "title": "为 B 牺牲 A",
+          "content": "为了 B 牺牲 A，放弃的是 A。作名词时说 make a sacrifice。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List21.pdf · 第 8 页",
+          "related": [
+            {
+              "term": "sacrifice A for B",
+              "meaning": "为 B 牺牲 A"
+            },
+            {
+              "term": "make a sacrifice",
+              "meaning": "作出牺牲"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_degenerate",
+      "word": "degenerate",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "unknown",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "○",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "degenerate"
+        }
+      ],
+      "meaning": [
+        "退化"
+      ],
+      "phonetic": "/dɪˈdʒen.ə.reɪt/",
+      "part_of_speech": [
+        "verb"
+      ],
+      "example": "The discussion degenerated into an argument.",
+      "example_zh": "讨论最终演变成了一场争吵。",
+      "collocations": [
+        "degenerate into"
+      ],
+      "mnemonics": [
+        {
+          "id": "pdf_note_degenerate",
+          "type": "morphology",
+          "title": "生成偏离",
+          "content": "顺着“向下、偏离”去想，朝坏的方向变化就是退化。讨论演变成争吵也可用 degenerate into。",
+          "source": "user",
+          "status": "needs_review",
+          "preferred": true,
+          "revision": 1,
+          "reference": "手写笔记 List21.pdf · 第 9 页",
+          "cue": "生成偏离",
+          "segments": [
+            {
+              "part": "de-",
+              "meaning": "向下、偏离"
+            },
+            {
+              "part": "gener",
+              "meaning": "产生、种类"
+            }
+          ]
+        }
+      ],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_welfare",
+      "word": "welfare",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "welfare"
+        }
+      ],
+      "meaning": [
+        "福利",
+        "福祉"
+      ],
+      "phonetic": "/ˈwel.feə/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "social welfare"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_envisage",
+      "word": "envisage",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "envisage"
+        }
+      ],
+      "meaning": [
+        "设想",
+        "预想"
+      ],
+      "phonetic": "/ɪnˈvɪz.ɪdʒ/",
+      "part_of_speech": [
+        "verb"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "envisage a future"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_conceptual",
+      "word": "conceptual",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "conceptual"
+        }
+      ],
+      "meaning": [
+        "概念上的",
+        "观念的"
+      ],
+      "phonetic": "/kənˈsep.tʃu.əl/",
+      "part_of_speech": [
+        "adjective"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "a conceptual framework"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_modification",
+      "word": "modification",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "modification"
+        }
+      ],
+      "meaning": [
+        "修改",
+        "改动"
+      ],
+      "phonetic": "/ˌmɒd.ɪ.fɪˈkeɪ.ʃən/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "make modifications to"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_erroneous",
+      "word": "erroneous",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "erroneous"
+        }
+      ],
+      "meaning": [
+        "错误的",
+        "不正确的"
+      ],
+      "phonetic": "/ɪˈrəʊ.ni.əs/",
+      "part_of_speech": [
+        "adjective"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "an erroneous assumption"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_coincide",
+      "word": "coincide",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "coincide"
+        }
+      ],
+      "meaning": [
+        "同时发生",
+        "一致"
+      ],
+      "phonetic": "/ˌkəʊ.ɪnˈsaɪd/",
+      "part_of_speech": [
+        "verb"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "coincide with"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_mess",
+      "word": "mess",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "mess"
+        }
+      ],
+      "meaning": [
+        "杂乱",
+        "困境",
+        "弄乱"
+      ],
+      "phonetic": "/mes/",
+      "part_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "make a mess",
+        "mess up"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_insist",
+      "word": "insist",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "insist"
+        }
+      ],
+      "meaning": [
+        "坚持",
+        "坚决要求"
+      ],
+      "phonetic": "/ɪnˈsɪst/",
+      "part_of_speech": [
+        "verb"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "insist on doing something"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_crew",
+      "word": "crew",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "crew"
+        }
+      ],
+      "meaning": [
+        "全体机组人员",
+        "全体船员",
+        "工作队"
+      ],
+      "phonetic": "/kruː/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "cabin crew",
+        "a film crew"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_geographical",
+      "word": "geographical",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "geographical"
+        }
+      ],
+      "meaning": [
+        "地理的",
+        "地理学的"
+      ],
+      "phonetic": "/ˌdʒi.əˈɡræf.ɪ.kəl/",
+      "part_of_speech": [
+        "adjective"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "geographical location"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_consistent",
+      "word": "consistent",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "consistent"
+        }
+      ],
+      "meaning": [
+        "一致的",
+        "一贯的"
+      ],
+      "phonetic": "/kənˈsɪs.tənt/",
+      "part_of_speech": [
+        "adjective"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "be consistent with"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_predominate",
+      "word": "predominate",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "predominate"
+        }
+      ],
+      "meaning": [
+        "占主导地位",
+        "占大多数"
+      ],
+      "phonetic": "/prɪˈdɒm.ɪ.neɪt/",
+      "part_of_speech": [
+        "verb"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "predominate in"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_subordinate",
+      "word": "subordinate",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "subordinate"
+        }
+      ],
+      "meaning": [
+        "次要的",
+        "下级的",
+        "下属"
+      ],
+      "phonetic": "/səˈbɔː.dɪ.nət/",
+      "part_of_speech": [
+        "adjective",
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "be subordinate to"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_farewell",
+      "word": "farewell",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "farewell"
+        }
+      ],
+      "meaning": [
+        "告别",
+        "欢送"
+      ],
+      "phonetic": "/ˌfeəˈwel/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "a farewell party"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_charity",
+      "word": "charity",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "charity"
+        }
+      ],
+      "meaning": [
+        "慈善",
+        "慈善机构"
+      ],
+      "phonetic": "/ˈtʃær.ə.ti/",
+      "part_of_speech": [
+        "noun"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "raise money for charity"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_recommend",
+      "word": "recommend",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "recommend"
+        }
+      ],
+      "meaning": [
+        "推荐",
+        "建议"
+      ],
+      "phonetic": "/ˌrek.əˈmend/",
+      "part_of_speech": [
+        "verb"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "recommend doing something"
+      ],
+      "mnemonics": [],
+      "content_status": "needs_review",
+      "transcription_status": "needs_review",
+      "notes": ""
+    },
+    {
+      "id": "word_formal",
+      "word": "formal",
+      "list_ids": [
+        21
+      ],
+      "initial_level": "uncertain",
+      "origins": [
+        {
+          "list": 21,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-21",
+          "raw": "formal"
+        }
+      ],
+      "meaning": [
+        "正式的",
+        "正规的"
+      ],
+      "phonetic": "/ˈfɔː.məl/",
+      "part_of_speech": [
+        "adjective"
+      ],
+      "example": "",
+      "example_zh": "",
+      "collocations": [
+        "formal education"
       ],
       "mnemonics": [],
       "content_status": "needs_review",

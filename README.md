@@ -46,7 +46,7 @@ IELTS Lexicon 是一个本地优先、支持离线使用的个人雅思词汇学
 
 在线地址为 **[IELTS Lexicon](https://kada666.github.io/ielts-lexicon/)**。统一公开仓库和看板链接；桌面入口可直接打开在线版，也可运行本地副本。
 
-1. 点击“核对并导入初始词库”，预览 List 1～20 共 **831 个候选词**。已有词库时，可以点首页“更新词库与笔记”，或在“导入与备份”用刻度轮单独核对 List 20。刻度轮覆盖 List 1～50，尚无数据的单元会标为待整理。
+1. 点击“核对并导入初始词库”，预览 List 1～21 共 **873 个候选词**。已有词库时，可以点首页“更新词库与笔记”，或在“导入与备份”用刻度轮单独核对 List 21。刻度轮覆盖 List 1～50，尚无数据的单元会标为待整理。
 2. 查看 Markdown 文字笔记，核对拼写及 ○ / △ 后导入；可逐 List 核对更多候选。
 3. 开始复习：先回忆 → 翻开 → 查看词义与记忆线索 → 评分。
 4. 在词库中补充自己的记忆方法，并定期导出**完整 JSON 备份**。
@@ -73,7 +73,7 @@ npm run preview -- --port 4173 --strictPort
 
 ## 数据来源与持续扩充
 
-词库来自手写筛查表，已转写为 [List 1～20 的 Markdown 笔记](data/notes/)。各 List 按来源计数，全库合计按词形去重。
+词库来自手写筛查表，已转写为 [List 1～21 的 Markdown 笔记](data/notes/)。各 List 按来源计数，全库合计按词形去重。
 
 | List | ○ 陌生 | △ 模糊 | 练习 | 候选数 |
 | --- | ---: | ---: | ---: | ---: |
@@ -97,9 +97,10 @@ npm run preview -- --port 4173 --strictPort
 | 18 | 29 | 22 | 0 | 51 |
 | 19 | 28 | 18 | 0 | 46 |
 | 20 | 37 | 16 | 0 | 53 |
-| 全库去重合计 | 495 | 336 | 0 | 831 |
+| 21 | 25 | 18 | 0 | 43 |
+| 全库去重合计 | 520 | 353 | 0 | 873 |
 
-二十份详解笔记整理为 **501 条手写记忆法**，按词块、口诀、记忆链和关联词展示。另提供 [List 3 + List 4](data/vocabulary.list_03_04.json)、[List 5](data/vocabulary.list_05.json)、[List 6](data/vocabulary.list_06.json)、[List 7](data/vocabulary.list_07.json)、[List 8](data/vocabulary.list_08.json)、[List 9](data/vocabulary.list_09.json)、[List 10](data/vocabulary.list_10.json)、[List 11](data/vocabulary.list_11.json)、[List 12](data/vocabulary.list_12.json)、[List 13](data/vocabulary.list_13.json)、[List 14](data/vocabulary.list_14.json)、[List 15](data/vocabulary.list_15.json)、[List 16](data/vocabulary.list_16.json)、[List 17](data/vocabulary.list_17.json)、[List 18](data/vocabulary.list_18.json)、[List 19](data/vocabulary.list_19.json) 和 [List 20](data/vocabulary.list_20.json) 的独立导入文件。[词表核对记录](data/import_review.md)
+二十一份详解笔记整理为 **526 条手写记忆法**，按词块、口诀、记忆链和关联词展示。另提供 [List 3 + List 4](data/vocabulary.list_03_04.json)、[List 5](data/vocabulary.list_05.json)、[List 6](data/vocabulary.list_06.json)、[List 7](data/vocabulary.list_07.json)、[List 8](data/vocabulary.list_08.json)、[List 9](data/vocabulary.list_09.json)、[List 10](data/vocabulary.list_10.json)、[List 11](data/vocabulary.list_11.json)、[List 12](data/vocabulary.list_12.json)、[List 13](data/vocabulary.list_13.json)、[List 14](data/vocabulary.list_14.json)、[List 15](data/vocabulary.list_15.json)、[List 16](data/vocabulary.list_16.json)、[List 17](data/vocabulary.list_17.json)、[List 18](data/vocabulary.list_18.json)、[List 19](data/vocabulary.list_19.json)、[List 20](data/vocabulary.list_20.json) 和 [List 21](data/vocabulary.list_21.json) 的独立导入文件。[词表核对记录](data/import_review.md)
 
 未确认转录保存在 `vocabulary.pending.json`，在看板预览确认后写入本地词库。释义、音标、例句和记忆候选保留各自的审核状态。List 4、List 5 和 List 7 的「续」是陌生词续列，归入 ○。
 

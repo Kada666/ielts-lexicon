@@ -1555,7 +1555,8 @@
       "id": "word_germ",
       "word": "germ",
       "list_ids": [
-        16
+        16,
+        21
       ],
       "initial_level": "uncertain",
       "origins": [
@@ -1563,6 +1564,12 @@
           "list": 16,
           "symbol": "△",
           "source": "data/vocabulary_master.md#list-16",
+          "raw": "germ"
+        },
+        {
+          "list": 21,
+          "symbol": "△",
+          "source": "data/vocabulary_master.md#list-21",
           "raw": "germ"
         }
       ],

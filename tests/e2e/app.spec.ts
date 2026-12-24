@@ -35,6 +35,8 @@ test('普通闪卡评分到第 19 张，暂停并刷新后续接', async ({page,
  await expect(statusLight).toHaveText('本机保存');
  expect(await card.boundingBox()).toEqual(cardBox);
  await page.getByRole('button',{name:'结束本轮',exact:true}).click();
+ // 等待本轮结束写入 IndexedDB，再验证刷新后的状态。
+ await expect(page.getByRole('button',{name:'开始复习',exact:true})).toBeEnabled();
  await page.reload();
  await review.click();
  await expect(page.getByRole('button',{name:'开始复习',exact:true})).toBeEnabled();
@@ -226,6 +228,7 @@ for (const {list, total, unfamiliar, first, cue} of [
  {list:18,total:51,unfamiliar:29,first:'artery',cue:'一个人的艺术'},
  {list:19,total:46,unfamiliar:28,first:'acclimatise',cue:'一再地趋向一种气候'},
  {list:20,total:53,unfamiliar:37,first:'belt',cue:'爸爸拿着它'},
+ {list:21,total:43,unfamiliar:25,first:'adjacent',cue:'一再地看杰森'},
 ]) {
  test(`List ${list} 可单独导入，原有复习记录和手写联想保留`, async ({page})=>{
   await seed(page);

@@ -125,6 +125,12 @@ apparently 以「看来、似乎、据说」为常用义。fragrance 的「打�
 
 按原注的中文和图示，将包船、主流媒体、不同步的、火山口分别整理为 charter a boat、mainstream media、asynchronous、crater。flask 的拟声口诀字迹待核对。详见 [List 20 文字笔记](notes/list_20.md)。
 
+## List 21 核对
+
+第 1 页共 43 个词，○ 陌生 25 个、△ 模糊 18 个。○ 词按第 2～9 页手写释义录入，25 条笔记保留联想、词块、搭配或对照词，图示转成文字。△ 词补写常用义。germ 沿用 List 16 的词条和释义，新增 List 21 的 △ 来源，全库净增 42 词。
+
+按首页保留英式 sceptical，详注的 skeptical 列为美式拼写。terrestrial、commission 按首页录入，搭配整理为 dense vegetation、make a sacrifice。第 4 页 flicker 的“磕”和 cord 的“铐”是暂读，需核对原笔迹。详见 [List 21 文字笔记](notes/list_21.md)。
+
 ## 确认方法
 
 - 仅核对图片：修改主表 Transcription 为 reviewed，或在应用预览中确认导入。

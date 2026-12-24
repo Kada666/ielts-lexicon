@@ -844,6 +844,49 @@
 | 20 | patent | uncertain | △ | 专利；专利权；获得专利 |  | needs_review | needs_review |
 | 20 | architect | uncertain | △ | 建筑师；设计者 |  | needs_review | needs_review |
 | 20 | tremendous | uncertain | △ | 巨大的；极大的；极好的 |  | needs_review | needs_review |
+| 21 | binoculars | unknown | ○ | 望远镜 |  | needs_review | needs_review |
+| 21 | spoilage | unknown | ○ | 变质；损坏 |  | needs_review | needs_review |
+| 21 | misconception | unknown | ○ | 误解；错误观念 |  | needs_review | needs_review |
+| 21 | vegetation | unknown | ○ | 植被 |  | needs_review | needs_review |
+| 21 | robust | unknown | ○ | 强健的；强劲的 |  | needs_review | needs_review |
+| 21 | baron | unknown | ○ | 行业巨头；大亨 |  | needs_review | needs_review |
+| 21 | sceptical | unknown | ○ | 怀疑的 | 首页用英式 sceptical，详注用美式 skeptical。 | needs_review | needs_review |
+| 21 | flicker | unknown | ○ | 闪烁 | 第 4 页口诀中间一字暂读作“磕”，原字迹待核对。 | needs_review | needs_review |
+| 21 | cord | unknown | ○ | 细绳；电线 | 第 4 页口诀首字暂读作“铐”，原字迹待核对。 | needs_review | needs_review |
+| 21 | indigenous | unknown | ○ | 本地的；土生土长的 |  | needs_review | needs_review |
+| 21 | terrestrial | unknown | ○ | 陆地的；地球的 | 第 5 页详注写作 terrestial，按首页 terrestrial 录入。 | needs_review | needs_review |
+| 21 | commission | unknown | ○ | 委员会；委托 | 第 6 页详注写作 comission，按首页 commission 录入。 | needs_review | needs_review |
+| 21 | beware | unknown | ○ | 当心；提防 |  | needs_review | needs_review |
+| 21 | finite | unknown | ○ | 有限的 |  | needs_review | needs_review |
+| 21 | curly | unknown | ○ | 卷曲的 |  | needs_review | needs_review |
+| 21 | redress | unknown | ○ | 纠正；补偿 |  | needs_review | needs_review |
+| 21 | geometry | unknown | ○ | 几何学 |  | needs_review | needs_review |
+| 21 | landward | unknown | ○ | 朝向陆地的 |  | needs_review | needs_review |
+| 21 | adjacent | unknown | ○ | 相邻的 |  | needs_review | needs_review |
+| 21 | gorgeous | unknown | ○ | 极美的 |  | needs_review | needs_review |
+| 21 | grim | unknown | ○ | 严峻的；残酷的 |  | needs_review | needs_review |
+| 21 | dome | unknown | ○ | 圆顶；穹顶 |  | needs_review | needs_review |
+| 21 | brew | unknown | ○ | 冲泡；酿造 |  | needs_review | needs_review |
+| 21 | sacrifice | unknown | ○ | 牺牲 |  | needs_review | needs_review |
+| 21 | degenerate | unknown | ○ | 退化 |  | needs_review | needs_review |
+| 21 | welfare | uncertain | △ | 福利；福祉 |  | needs_review | needs_review |
+| 21 | envisage | uncertain | △ | 设想；预想 |  | needs_review | needs_review |
+| 21 | conceptual | uncertain | △ | 概念上的；观念的 |  | needs_review | needs_review |
+| 21 | modification | uncertain | △ | 修改；改动 |  | needs_review | needs_review |
+| 21 | erroneous | uncertain | △ | 错误的；不正确的 |  | needs_review | needs_review |
+| 21 | coincide | uncertain | △ | 同时发生；一致 |  | needs_review | needs_review |
+| 21 | mess | uncertain | △ | 杂乱；困境；弄乱 |  | needs_review | needs_review |
+| 21 | insist | uncertain | △ | 坚持；坚决要求 |  | needs_review | needs_review |
+| 21 | crew | uncertain | △ | 全体机组人员；全体船员；工作队 |  | needs_review | needs_review |
+| 21 | geographical | uncertain | △ | 地理的；地理学的 |  | needs_review | needs_review |
+| 21 | consistent | uncertain | △ | 一致的；一贯的 |  | needs_review | needs_review |
+| 21 | predominate | uncertain | △ | 占主导地位；占大多数 |  | needs_review | needs_review |
+| 21 | subordinate | uncertain | △ | 次要的；下级的；下属 |  | needs_review | needs_review |
+| 21 | farewell | uncertain | △ | 告别；欢送 |  | needs_review | needs_review |
+| 21 | charity | uncertain | △ | 慈善；慈善机构 |  | needs_review | needs_review |
+| 21 | recommend | uncertain | △ | 推荐；建议 |  | needs_review | needs_review |
+| 21 | germ | uncertain | △ | 病菌；微生物；萌芽 |  | needs_review | needs_review |
+| 21 | formal | uncertain | △ | 正式的；正规的 |  | needs_review | needs_review |
 
 ## 词条补充资料
 
@@ -5746,6 +5789,48 @@
   {"word":"attend","phonetic":"/əˈtend/","part_of_speech":["verb"],"collocations":["attend a lecture","attend to a patient"]},
   {"word":"patent","phonetic":"/ˈpeɪ.tənt/","part_of_speech":["noun","verb"],"collocations":["apply for a patent","patent an invention"]},
   {"word":"architect","phonetic":"/ˈɑː.kɪ.tekt/","part_of_speech":["noun"],"collocations":["the architect of a reform"]},
-  {"word":"tremendous","phonetic":"/trɪˈmen.dəs/","part_of_speech":["adjective"],"collocations":["make tremendous progress"]}
+  {"word":"tremendous","phonetic":"/trɪˈmen.dəs/","part_of_speech":["adjective"],"collocations":["make tremendous progress"]},
+  {"word":"binoculars","phonetic":"/bɪˈnɒk.jə.ləz/","part_of_speech":["noun"],"collocations":["a pair of binoculars"]},
+  {"word":"spoilage","phonetic":"/ˈspɔɪ.lɪdʒ/","part_of_speech":["noun"],"collocations":["food spoilage"]},
+  {"word":"misconception","phonetic":"/ˌmɪs.kənˈsep.ʃən/","part_of_speech":["noun"],"collocations":["a common misconception","dispel a misconception"]},
+  {"word":"vegetation","phonetic":"/ˌvedʒ.ɪˈteɪ.ʃən/","part_of_speech":["noun"],"collocations":["dense vegetation"],"example":"Dense vegetation helps prevent soil erosion.","example_zh":"茂密的植被有助于防止水土流失。"},
+  {"word":"robust","phonetic":"/rəʊˈbʌst/","part_of_speech":["adjective"],"collocations":["robust evidence","robust economic growth"],"example":"The findings are supported by robust empirical evidence.","example_zh":"这些研究结果得到了可靠的实证证据的支持。"},
+  {"word":"baron","phonetic":"/ˈbær.ən/","part_of_speech":["noun"],"collocations":["a media baron"]},
+  {"word":"sceptical","phonetic":"/ˈskep.tɪ.kəl/","part_of_speech":["adjective"],"collocations":["be sceptical about","be sceptical of"]},
+  {"word":"flicker","phonetic":"/ˈflɪk.ə/","part_of_speech":["verb","noun"],"collocations":["a flicker of hope"]},
+  {"word":"cord","phonetic":"/kɔːd/","part_of_speech":["noun"],"collocations":["power cord"]},
+  {"word":"indigenous","phonetic":"/ɪnˈdɪdʒ.ɪ.nəs/","part_of_speech":["adjective"],"collocations":["be indigenous to"],"example":"Many plant species are indigenous to New Zealand.","example_zh":"许多植物物种原产于新西兰。"},
+  {"word":"terrestrial","phonetic":"/təˈres.tri.əl/","part_of_speech":["adjective"],"collocations":["terrestrial ecosystems"]},
+  {"word":"commission","phonetic":"/kəˈmɪʃ.ən/","part_of_speech":["noun","verb"],"collocations":["commission a study"]},
+  {"word":"beware","phonetic":"/bɪˈweə/","part_of_speech":["verb"],"collocations":["beware of"],"example":"Consumers should beware of misleading advertisements.","example_zh":"消费者应当提防误导性广告。"},
+  {"word":"finite","phonetic":"/ˈfaɪ.naɪt/","part_of_speech":["adjective"],"collocations":["finite resources"]},
+  {"word":"curly","phonetic":"/ˈkɜː.li/","part_of_speech":["adjective"],"collocations":["curly hair"]},
+  {"word":"redress","phonetic":"/rɪˈdres/","part_of_speech":["verb"],"collocations":["redress the balance"]},
+  {"word":"geometry","phonetic":"/dʒiˈɒm.ə.tri/","part_of_speech":["noun"],"collocations":["plane geometry"]},
+  {"word":"landward","phonetic":"/ˈlænd.wəd/","part_of_speech":["adjective"],"collocations":["the landward side"]},
+  {"word":"adjacent","phonetic":"/əˈdʒeɪ.sənt/","part_of_speech":["adjective"],"collocations":["be adjacent to"]},
+  {"word":"gorgeous","phonetic":"/ˈɡɔː.dʒəs/","part_of_speech":["adjective"],"collocations":["gorgeous scenery"]},
+  {"word":"grim","phonetic":"/ɡrɪm/","part_of_speech":["adjective"],"collocations":["grim reality","grim prospects"]},
+  {"word":"dome","phonetic":"/dəʊm/","part_of_speech":["noun"],"collocations":["a glass dome"]},
+  {"word":"brew","phonetic":"/bruː/","part_of_speech":["verb"],"collocations":["brew beer","cold brew"]},
+  {"word":"sacrifice","phonetic":"/ˈsæk.rɪ.faɪs/","part_of_speech":["verb","noun"],"collocations":["sacrifice A for B","make a sacrifice"]},
+  {"word":"degenerate","phonetic":"/dɪˈdʒen.ə.reɪt/","part_of_speech":["verb"],"collocations":["degenerate into"],"example":"The discussion degenerated into an argument.","example_zh":"讨论最终演变成了一场争吵。"},
+  {"word":"welfare","phonetic":"/ˈwel.feə/","part_of_speech":["noun"],"collocations":["social welfare"]},
+  {"word":"envisage","phonetic":"/ɪnˈvɪz.ɪdʒ/","part_of_speech":["verb"],"collocations":["envisage a future"]},
+  {"word":"conceptual","phonetic":"/kənˈsep.tʃu.əl/","part_of_speech":["adjective"],"collocations":["a conceptual framework"]},
+  {"word":"modification","phonetic":"/ˌmɒd.ɪ.fɪˈkeɪ.ʃən/","part_of_speech":["noun"],"collocations":["make modifications to"]},
+  {"word":"erroneous","phonetic":"/ɪˈrəʊ.ni.əs/","part_of_speech":["adjective"],"collocations":["an erroneous assumption"]},
+  {"word":"coincide","phonetic":"/ˌkəʊ.ɪnˈsaɪd/","part_of_speech":["verb"],"collocations":["coincide with"]},
+  {"word":"mess","phonetic":"/mes/","part_of_speech":["noun","verb"],"collocations":["make a mess","mess up"]},
+  {"word":"insist","phonetic":"/ɪnˈsɪst/","part_of_speech":["verb"],"collocations":["insist on doing something"]},
+  {"word":"crew","phonetic":"/kruː/","part_of_speech":["noun"],"collocations":["cabin crew","a film crew"]},
+  {"word":"geographical","phonetic":"/ˌdʒi.əˈɡræf.ɪ.kəl/","part_of_speech":["adjective"],"collocations":["geographical location"]},
+  {"word":"consistent","phonetic":"/kənˈsɪs.tənt/","part_of_speech":["adjective"],"collocations":["be consistent with"]},
+  {"word":"predominate","phonetic":"/prɪˈdɒm.ɪ.neɪt/","part_of_speech":["verb"],"collocations":["predominate in"]},
+  {"word":"subordinate","phonetic":"/səˈbɔː.dɪ.nət/","part_of_speech":["adjective","noun"],"collocations":["be subordinate to"]},
+  {"word":"farewell","phonetic":"/ˌfeəˈwel/","part_of_speech":["noun"],"collocations":["a farewell party"]},
+  {"word":"charity","phonetic":"/ˈtʃær.ə.ti/","part_of_speech":["noun"],"collocations":["raise money for charity"]},
+  {"word":"recommend","phonetic":"/ˌrek.əˈmend/","part_of_speech":["verb"],"collocations":["recommend doing something"]},
+  {"word":"formal","phonetic":"/ˈfɔː.məl/","part_of_speech":["adjective"],"collocations":["formal education"]}
 ]
 ```

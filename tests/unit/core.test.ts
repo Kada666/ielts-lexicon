@@ -202,7 +202,7 @@ describe('图片转录与 Markdown',()=>{
   expect(list16).toHaveLength(39);
   expect(unfamiliar).toHaveLength(17);
   expect(list16.filter(w=>w.origins[0].symbol==='△')).toHaveLength(22);
-  expect(list16.every(w=>w.list_ids.length===1&&w.content_status==='needs_review')).toBe(true);
+  expect(list16.every(w=>w.list_ids.length===(w.word==='germ'?2:1)&&w.content_status==='needs_review')).toBe(true);
   expect(unfamiliar.every(w=>w.mnemonics.length===1&&w.mnemonics[0].status==='needs_review')).toBe(true);
   expect(list16.find(w=>w.word==='catastrophe')?.meaning).toEqual(['灾难']);
   expect(list16.find(w=>w.word==='filter')?.meaning).toEqual(['过滤','筛选','滤镜']);
@@ -266,6 +266,27 @@ describe('图片转录与 Markdown',()=>{
   expect(list.find(w=>w.word==='crush')?.meaning).toEqual(['压碎','暗恋的对象']);
   expect(list.find(w=>w.word==='rim')?.mnemonics[0].related).toContainEqual({term:'crater',meaning:'火山口、陨石坑'});
   expect(parseVocabulary(JSON.parse(readFileSync('data/vocabulary.list_20.json','utf8'))).words).toEqual(list);
+ });
+ it('List 21 的 43 个词按首页分类，25 条手写笔记带页码，germ 沿用旧词条',()=>{
+  const list=words.filter(w=>w.list_ids.includes(21));
+  const expected='binoculars spoilage misconception vegetation robust baron sceptical flicker cord indigenous terrestrial commission beware finite curly redress geometry landward adjacent gorgeous grim dome brew sacrifice degenerate welfare envisage conceptual modification erroneous coincide mess insist crew geographical consistent predominate subordinate farewell charity recommend germ formal'.split(' ');
+  expect(list.map(w=>w.word).sort()).toEqual([...expected].sort());
+  for(const w of list){
+   const unfamiliar=expected.indexOf(w.word)<25;
+   expect(w.origins.find(o=>o.list===21)?.symbol).toBe(unfamiliar?'○':'△');
+   expect(w.initial_level).toBe(unfamiliar?'unknown':'uncertain');
+   expect(w.content_status).toBe('needs_review');
+   expect(w.transcription_status).toBe('needs_review');
+   expect(w.mnemonics).toHaveLength(unfamiliar?1:0);
+   if(unfamiliar) expect(w.mnemonics[0]).toMatchObject({
+    source:'user',status:'needs_review',reference:expect.stringMatching(/List21\.pdf · 第 [2-9] 页/),
+   });
+  }
+  expect(list.find(w=>w.word==='baron')?.meaning).toEqual(['行业巨头','大亨']);
+  expect(list.find(w=>w.word==='robust')?.mnemonics[0].cue).toBe('把校车扔起来');
+  expect(list.find(w=>w.word==='flicker')?.notes).toContain('原字迹待核对');
+  expect(list.find(w=>w.word==='germ')).toMatchObject({id:'word_germ',list_ids:[16,21]});
+  expect(parseVocabulary(JSON.parse(readFileSync('data/vocabulary.list_21.json','utf8'))).words).toEqual(list);
  });
 });
 describe('复习调度',()=>{
@@ -385,12 +406,12 @@ describe('IndexedDB 持久化与备份',()=>{
   expect(()=>parseBackup({...backup,schema_version:999})).toThrow();
   expect(()=>parseBackup({...backup,progress:[]})).toThrow();
  });
- it('为已学习的 succession 追加 List 18 后保留评分与到期时间',async()=>{
-  const combined=words.find(w=>w.word==='succession')!;
-  await repo.importWords([{...combined,list_ids:[15],origins:combined.origins.filter(origin=>origin.list===15)}]);
+ it.each([['succession',15,18],['germ',16,21]] as const)('为已学习的 %s 追加来源后保留评分与到期时间',async(term,original,added)=>{
+  const combined=words.find(w=>w.word===term)!;
+  await repo.importWords([{...combined,list_ids:[original],origins:combined.origins.filter(origin=>origin.list===original)}]);
   await repo.grade(combined.id,'good',1234000);
   const before=await repo.snapshot();
-  await repo.importWords(words.filter(w=>w.list_ids.includes(18)));
+  await repo.importWords(words.filter(w=>w.list_ids.includes(added)));
   const after=await repo.snapshot();
   expect(after.words.filter(w=>w.id===combined.id)).toEqual([combined]);
   expect(after.reviews).toEqual(before.reviews);
