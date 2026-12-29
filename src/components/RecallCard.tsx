@@ -36,7 +36,7 @@ function MemoryCue({mnemonic,alternatives,onEdit}:{mnemonic?:Mnemonic;alternativ
   <span className="memory-hold-hint">长按这里，快速修改联想</span>
  </section>;
 }
-export default function RecallCard({word,flipped,onFlip,onEditMnemonic,settings}:{word:Word;flipped:boolean;onFlip?:()=>void;onEditMnemonic:()=>void;settings:Settings}){
+export default function RecallCard({word,flipped,onFlip,onEditMnemonic,settings,directPractice}:{word:Word;directPractice?:boolean;flipped:boolean;onFlip?:()=>void;onEditMnemonic:()=>void;settings:Settings}){
  const preferred=word.mnemonics.find(m=>m.preferred)??word.mnemonics[0];
  function flipFromCard(event: MouseEvent<HTMLElement>) {
   if (!onFlip || !(event.target instanceof Element)) return;
@@ -54,7 +54,7 @@ export default function RecallCard({word,flipped,onFlip,onEditMnemonic,settings}
    </>}
    {onFlip&&<button type="button" className={flipped?'card-collapse':'card-recall-prompt'}
     aria-label={flipped?'收起答案':`翻转 ${word.word} 查看答案`} aria-expanded={flipped} onClick={onFlip}>
-    {flipped?<><ChevronUp size={19}/> 轻点卡片收起</>:<><span>先想一想，这个词是什么意思？</span><strong>轻点翻开</strong></>}
+    {flipped?<><ChevronUp size={19}/> 轻点卡片收起</>:<><span>{directPractice?'先试着直接想词义，再用联想核对。':'先想一想，这个词是什么意思？'}</span><strong>轻点翻开</strong></>}
    </button>}
   </div>
  </article>;

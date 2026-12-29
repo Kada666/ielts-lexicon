@@ -21,6 +21,7 @@ export interface Progress {
   word_id: string; state: 'new' | 'learning' | 'review' | 'mastered'; due: number; interval: number;
   streak: number; lapses: number; reviews: number; last_review: number | null;
   algorithm: 'simple-v1' | 'recall-v2'; stability_days?: number; recovery_days?: number;
+  retry_step?: 2 | 3 | 4;
 }
 export type Grade = 'again' | 'hard' | 'good';
 export interface TimedAttempt { version: 'timed-v1'; result: 'correct' | 'incorrect' | 'timeout'; elapsed_ms: number }
@@ -28,7 +29,7 @@ export interface ReviewEvent { id: string; word_id: string; at: number; grade: G
 export interface CardTiming { recall_ms: number; study_ms: number }
 export interface Review extends ReviewEvent {
   before: Progress; after: Progress;
-  card_rule?: 1;
+  card_rule?: 1 | 2;
 }
 export interface MnemonicEdit { at: number; id: string }
 export interface Override { word_id: string; meaning: string[]; example: string; example_zh: string; collocations: string[]; mnemonics: Mnemonic[]; updated_at: number; mnemonic_edit?: MnemonicEdit; mnemonics_only?: boolean }

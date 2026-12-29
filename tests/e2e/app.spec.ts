@@ -56,7 +56,8 @@ test('每日背诵优先重练刚到期的错词，首页更新曲线并记住�
  await page.clock.runFor(10010);
  await expect(page.getByRole('button',{name:'下一题',exact:true})).toBeEnabled();
  await overview.click();
- await expect(page.getByRole('region',{name:'我的遗忘曲线'})).toContainText('已练过的 1 个词');
+ await page.getByRole('button',{name:'未来 7 天到期'}).click();
+ await expect(page.getByRole('region',{name:'回忆与复习'})).toContainText('已练过的 1 个词');
  await page.clock.fastForward(11*60000);
  await page.getByRole('button',{name:'闪卡复习',exact:true}).click();
  await page.getByRole('button',{name:'开始今日背诵'}).click();

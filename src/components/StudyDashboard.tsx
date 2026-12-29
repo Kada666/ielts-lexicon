@@ -14,6 +14,9 @@ interface DashboardProps {
   dueNow: number;
   done: number;
   mastered: number;
+  pendingChecks: number;
+  focus: number;
+  readyRetries: number;
   newWords: number;
   newToday: number;
   total: number;
@@ -36,19 +39,19 @@ export default function StudyDashboard(props: DashboardProps) {
         </button>
       </div>
       <div className="daily-metrics">
-        <div className="metric metric-accent"><div className="metric-label">今日待复习 <Layers3 size={18}/></div><strong>{due}<small>词</small></strong><p>{dueNow} 词现在可练</p></div>
-        <div className="metric"><div className="metric-label">今日已复习 <CheckCheck size={18}/></div><strong>{done}<small>词</small></strong><p>按不同单词计数</p></div>
-        <div className="metric"><div className="metric-label">已掌握 <BookOpen size={18}/></div><strong>{mastered}<small>词</small></strong><p>词库共 {total} 个词</p></div>
+        <div className="metric metric-accent"><div className="metric-label">今日待复习 <Layers3 size={18}/></div><strong>{due}<small>词</small></strong><p>{dueNow} 词可练</p></div>
+        <div className="metric"><div className="metric-label">今日已复习 <CheckCheck size={18}/></div><strong>{done}<small>词</small></strong><p>同词只计一次</p></div>
+        <div className="metric"><div className="metric-label">稳定掌握 <BookOpen size={18}/></div><strong>{mastered}<small>词</small></strong><p>{props.pendingChecks} 词待复核</p></div>
       </div>
       {!!total && <div className="time-target">
         <div className="daily-session-bar"><span>今日闪卡</span>
           <progress aria-label="今日闪卡时长" max={minutes*60000} value={spent}/>
           <span>{formatStudyTime(spent)} / {minutes} 分钟</span>
         </div>
-        <p>{spent>=minutes*60000?'已达标 · ':''}其中回忆 {formatStudyTime(props.recallMs)} · 新词 {newWords} 个 · 今日可学 {newToday} 个</p>
+        <p>{spent>=minutes*60000?'已达标 · ':''}其中回忆 {formatStudyTime(props.recallMs)} · 新词 {newWords} 个 · 今日剩余额度 {newToday} 个</p>
       </div>}
       {!!total && !canStart && <p className="daily-complete">当前没有到期词，下一批到期后会自动出现。</p>}
     </section>
-    <RecallForecast reviews={reviews} progress={progress} now={now}/>
+    <RecallForecast reviews={reviews} progress={progress} now={now} focus={props.focus} readyRetries={props.readyRetries}/>
   </div>;
 }

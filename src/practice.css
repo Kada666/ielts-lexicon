@@ -22,33 +22,31 @@
 /* Recall forecast and observed outcomes */
 .curve-heading, .sync-heading { flex-wrap:wrap; }
 .curve-switch { display:flex; padding:4px; border-radius:10px; background:#edf1e8; }
-.curve-switch button, .forecast-values button {
+.curve-switch button {
   padding:7px 14px; color:#495f4f; font-size:var(--ui-small); border-radius:7px; min-height:40px;
 }
 .curve-switch button[aria-pressed=true] { background:var(--green); color:white; }
 .forecast-panel > p { font-size:var(--ui-small); }
-.forecast-reading { display:flex; gap:12px; margin-top:15px; align-items:baseline; flex-wrap:wrap; color:var(--readable-muted); }
-.forecast-reading strong { font-size:calc(var(--ui-title) - 3px); color:var(--green); }
-.forecast-reading small { font-size:var(--ui-small); }
 .forecast-panel .forecast-chart { margin:12px 10px 20px 0; }
 .curve-plot { flex:1; min-width:0; position:relative; }
 .curve-plot svg { height:100%; display:block; }
-.curve-plot i { position:absolute; width:11px; height:11px; transform:translate(-50%,-50%); background:#fffefa; border:2px solid var(--green); border-radius:50%; }
-.curve-plot .chosen { background:var(--green); box-shadow:0 0 0 5px #225b491c; }
-.forecast-values { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
-.forecast-values button { border:1px solid var(--line); padding:8px 2px; }
-.forecast-values button[aria-pressed=true] { background:#eef4e7; border-color:#87a785; }
-.forecast-values strong { color:#224e38; font-size:var(--ui-text); margin-left:6px; }
+.recall-totals { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:20px; color:var(--readable-muted); font-size:var(--ui-small); }
+.recall-totals strong { display:block; font-size:calc(var(--ui-title) - 7px); margin-top:4px; color:var(--green); }
+.risk-trend, .focus-note { margin-top:16px; padding-top:14px; border-top:1px solid var(--line); font-size:var(--ui-small); }
+.forecast-panel .risk-trend summary { font-size:var(--ui-small); min-height:44px; cursor:pointer; color:var(--green); }
+.risk-axis { display:flex; justify-content:space-between; margin:-14px 8px 12px 3em; }
+.risk-axis, .risk-trend p { font-size:var(--ui-small); color:var(--readable-muted); line-height:1.5; }
 .forecast-panel .chart-note { margin-top:14px; font-size:var(--ui-small); }
-.observed-chart { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; margin:16px 0; }
-.observed-chart button { display:grid; justify-items:center; padding:8px 0; gap:6px; border-radius:8px; font-size:var(--ui-small); }
+.forecast-panel { min-width:0; }
+.observed-chart { display:grid; position:relative; overflow-x:auto; overscroll-behavior-inline:contain; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; margin:16px 0; }
+.observed-chart button, .due-bars > div { display:grid; min-width:0; justify-items:center; padding:8px 0; gap:6px; border-radius:8px; font-size:var(--ui-small); }
 .observed-chart button[aria-pressed=true] { background:#eef2e8; }
 .observed-chart .stack { width:40%; max-width:44px; height:130px; border-radius:5px; overflow:hidden; display:flex; flex-direction:column-reverse; background:#e3e7de; }
 .forecast-panel .good { background:#286349; }
 .forecast-panel .hard { background:#d6a347; }
 .forecast-panel .again { background:#ba6351; }
 .observed-summary { display:flex; gap:8px 20px; align-items:center; flex-wrap:wrap; font-size:var(--ui-small); }
-.observed-summary i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; }
+.recall-totals i, .observed-summary i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; }
 
 /* Preferences */
 main.preferences { max-width:1140px; }
@@ -101,10 +99,10 @@ main.preferences { max-width:1140px; }
   .preferences .setting-row { gap:8px; }
   .cloud-sync form label, .cloud-sync form button, .curve-switch { flex-basis:100%; max-width:none; }
   .curve-switch button { flex:1; padding:5px 2px; }
-  .forecast-reading { gap:4px 10px; }
-  .forecast-reading small { flex-basis:100%; }
-  .forecast-values strong { display:block; margin:0; }
-  .observed-chart button { font-size:clamp(12px,3.5vw,15px); }
+  .curve-switch button:last-child { flex-grow:1.6; }
+  .observed-chart button, .due-bars > div { font-size:clamp(12px,3.5vw,15px); }
+  .recall-totals { font-size:clamp(13px,3.7vw,16px); }
+  .recall-totals i { width:7px; height:7px; margin-right:3px; }
   .observed-summary { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
   .daily-session-bar { gap:6px; }
   .daily-session-bar progress { width:42px; }

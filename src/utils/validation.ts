@@ -104,6 +104,7 @@ function validateProgress(p: unknown, ids: Set<string>): asserts p is Progress {
   assert(['due','interval','streak','lapses','reviews'].every(k => finite(p[k])), '复习数值无效');
   assert(finite(p.lapses) && finite(p.reviews) && finite(p.streak) && ['streak','lapses','reviews'].every(k => Number.isInteger(p[k])) && p.lapses <= p.reviews && p.streak <= p.reviews, '复习计数无效');
   assert(p.recovery_days === undefined || (finite(p.recovery_days) && p.recovery_days <= 3), '短时重练间隔无效');
+  assert(p.retry_step === undefined || [2,3,4].includes(p.retry_step as number), '连续重练次数无效');
   assert(p.last_review === null || finite(p.last_review), '复习时间无效');
   if (p.algorithm === 'recall-v2') {
     assert(finite(p.stability_days) && (p.reviews ? p.stability_days > 0 : p.stability_days === 0), '记忆稳定度无效');

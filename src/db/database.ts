@@ -1,6 +1,6 @@
 import { openDB, type DBSchema } from 'idb';
 import { defaults, type Backup, type CardTiming, type Grade, type Override, type Progress, type Review, type ReviewEvent, type Settings, type Snapshot, type TimedAttempt, type Word } from '../types';
-import { ALGORITHM, freshProgress, manualId, isManual, replayReviews, schedule, upgradeProgress } from '../review/scheduler';
+import { ALGORITHM, freshProgress, manualId, manualRule, replayReviews, schedule, upgradeProgress } from '../review/scheduler';
 import { compareCardRounds, parseCardRound, scoreCardRound, type CardRound } from '../review/cardRound';
 import { mergeNotebookOverride, mergeWords, notebookChanges, parseBackup, parseSyncEvent, validateWords } from '../utils/validation';
 import { correctContinuationOrigins } from '../utils/originCorrections';
@@ -25,7 +25,8 @@ export function connect(name = DATABASE_NAME) {
 
 // A stale offline client might have replayed a new manual event using legacy rules.
 function needsReplay(review: Review) {
-  return isManual(review) && review.card_rule !== 1;
+  const rule = manualRule(review);
+  return !!rule && review.card_rule !== rule;
 }
 
 function legacySchedules(words: Word[], progress: Progress[], reviews: Review[]) {
@@ -133,7 +134,7 @@ export class Repository {
       const before = await progressStore.get(wordId) ?? freshProgress(word);
       const manual = !attempt;
       const event = { id: manual ? manualId() : crypto.randomUUID(),
-        ...(manual ? { card_rule: 1 as const, ...(timing ? { card_timing: timing } : {}) } : {}),
+        ...(manual ? { card_rule: 2 as const, ...(timing ? { card_timing: timing } : {}) } : {}),
         word_id: wordId, at: now, grade, initial_level: word.initial_level, ...(attempt ? { attempt } : {}) };
       if (round) {
         const meta = tx.objectStore('meta');

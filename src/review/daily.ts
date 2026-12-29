@@ -29,25 +29,32 @@ export function dailyPlan(snapshot: Snapshot, words: Word[], now: number) {
     recent.set(r.word_id, last);
   }
   const ranked = rankWords(words,progress,recent,now);
-  const due = [...ranked.retry,...ranked.old,...ranked.regular].map(c=>c.word);
+  const due = [...ranked.urgent,...ranked.retry,...ranked.old,...ranked.verify,...ranked.assisted,...ranked.regular].map(c=>c.word);
   const newWords = ranked.fresh.map(c=>c.word);
   const latest = reviews.reduce<Review|undefined>((a,b)=>!a || b.at>a.at || (b.at===a.at && b.id>a.id) ? b : a,undefined);
-  const previous = latest?.word_id.slice('word_'.length,'word_'.length+1);
+  const previous = latest && now-latest.at < 300000 ? latest.word_id.slice('word_'.length,'word_'.length+1) : '';
   const spare = Math.max(0,batch-due.length);
   const newCount = due.length * pace >= remaining && due.length ? 0 : Math.max(spare,Math.floor(batch*.2));
-  const dailyQueue = mixRound(ranked,batch,Math.min(newSlots,newCount),undefined,previous);
+  // At most one near-due check after 19 regular answers. Never start an
+  // otherwise empty batch for one, or use it during the final ten minutes.
+  const early = reviews.filter(r=>r.before.state==='mastered' && r.before.due>r.at).length;
+  const finishing = remaining > 0 && remaining <= 10*MINUTE;
+  const check = ranked.checks.length>0 && remaining>10*MINUTE && batch>=5 && due.length>=batch
+    && reviews.length+1 >= 20*(early+1) && !ranked.urgent.length;
+  const dailyQueue = mixRound(ranked,batch,Math.min(newSlots,newCount),undefined,previous,finishing,check);
   function practice(list?: number) {
     const matches = (w: Word)=>list===undefined || w.list_ids.includes(list);
     const dueCount = due.filter(matches).length;
     const limit = snapshot.settings.daily_limit;
     return {
       count: dueCount + newWords.filter(matches).length,
-      queue: mixRound(ranked,limit,Math.max(0,limit-dueCount),list,previous),
+      queue: mixRound(ranked,limit,Math.max(0,limit-dueCount),list,previous,finishing),
     };
   }
   const nextRetry = snapshot.progress.filter(p => p.due > now && recent.get(p.word_id)?.[0].grade === 'again')
     .sort((a,b) => a.due-b.due)[0]?.due;
-  return { dailyQueue, practice, reviews, due, newWords, newSlots, spent, recallMs, minutes, remaining, nextRetry };
+  return { dailyQueue, practice, reviews, due, newWords, newSlots, spent, recallMs, minutes, remaining, nextRetry,
+    focus:ranked.focus, pendingChecks:ranked.verify.length, readyRetries:ranked.urgent.length };
 }
 
 export function formatStudyTime(ms: number) {

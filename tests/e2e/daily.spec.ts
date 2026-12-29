@@ -67,6 +67,16 @@ test('普通闪卡静默计时排除失焦和编辑，首次翻开后不重算�
   await expect(page.locator('.observed-summary')).toContainText('联想想起 1');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   await page.screenshot({path:info.outputPath('actual.png'),fullPage:true});
+  for (const n of [14,30]) {
+    await page.getByRole('button',{name:'近 '+n+' 天实测'}).click();
+    await expect(page.locator('.observed-chart button')).toHaveCount(n);
+    await expect(page.locator('.observed-chart [aria-pressed="true"]')).toBeInViewport();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  }
+  await page.getByRole('button',{name:'未来 7 天到期'}).click();
+  await expect(page.locator('.due-bars > div')).toHaveCount(7);
+  await page.locator('.risk-trend summary').click();
+  await expect(page.locator('.curve-plot')).toBeVisible();
 });
 
 test('每日背诵自动接入十分钟后到期的错词，重练不改当天首评',async({page})=>{
