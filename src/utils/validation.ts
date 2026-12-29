@@ -1,5 +1,5 @@
 import { DAY, isManual } from '../review/scheduler';
-import { defaults, type Backup, type Mnemonic, type Override, type Progress, type ReviewEvent, type Snapshot, type VocabularyFile, type Word } from '../types';
+import { DAILY_MINUTES, defaults, type Backup, type Mnemonic, type Override, type Progress, type ReviewEvent, type Snapshot, type VocabularyFile, type Word } from '../types';
 import { correctContinuationOrigins } from './originCorrections';
 export const normalize = (word: string) => word.trim().toLowerCase().normalize('NFKC').replace(/\s+/g, ' ');
 export const stableId = (word: string) => 'word_' + normalize(word).replace(/ /g, '_');
@@ -161,7 +161,7 @@ export function parseBackup(input: unknown): Backup {
   });
   const settings = b.settings;
   assert(record(settings) && ['phonetic','mnemonics','example'].every(k => typeof settings[k] === 'boolean') && Number.isInteger(settings.daily_limit) && Number(settings.daily_limit) >= 1 && Number(settings.daily_limit) <= 500, '设置无效');
-  assert(settings.daily_minutes === undefined || [15,20,30,45,60].includes(Number(settings.daily_minutes)) && typeof settings.daily_minutes === 'number', '背诵时长无效');
+  assert(settings.daily_minutes === undefined || typeof settings.daily_minutes === 'number' && DAILY_MINUTES.includes(settings.daily_minutes), '背诵时长无效');
   assert(settings.text_size === undefined || ['standard','large','extra-large'].includes(String(settings.text_size)), '字号设置无效');
   assert(typeof input.exported_at === 'string' && Number.isFinite(Date.parse(input.exported_at)), '备份时间无效');
   return structuredClone(b) as unknown as Backup;

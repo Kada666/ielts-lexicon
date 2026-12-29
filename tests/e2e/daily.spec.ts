@@ -52,8 +52,8 @@ test('普通闪卡静默计时排除失焦和编辑，首次翻开后不重算�
   expect(reviews[0].card_timing!.study_ms).toBeGreaterThanOrEqual(7300);
   expect(reviews[0].card_timing!.study_ms).toBeLessThan(16000);
   await page.getByRole('button',{name:'学习设置',exact:true}).click();
-  await page.getByLabel('每日闪卡目标').selectOption('20');
-  await expect(page.getByLabel('每日闪卡目标')).toHaveValue('20');
+  await page.getByLabel('每日闪卡目标').selectOption('90');
+  await expect(page.getByLabel('每日闪卡目标')).toHaveValue('90');
   await page.getByLabel('全局字号').selectOption('extra-large');
   await expect(page.getByLabel('全局字号')).toHaveValue('extra-large');
   await page.getByRole('button',{name:'关闭提示'}).click();
@@ -62,7 +62,7 @@ test('普通闪卡静默计时排除失焦和编辑，首次翻开后不重算�
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   expect(await page.locator('nav button span').evaluateAll(els=>els.every(el=>el.clientHeight<30))).toBe(true);
   await page.reload();
-  await expect(page.locator('.daily-session-bar')).toContainText('20 分钟');
+  await expect(page.locator('.daily-session-bar')).toContainText('90 分钟');
   await page.getByRole('button',{name:'近 7 天实测'}).click();
   await expect(page.locator('.observed-summary')).toContainText('联想想起 1');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);

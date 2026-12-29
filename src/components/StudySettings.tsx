@@ -1,5 +1,5 @@
 import { BookOpen, HardDrive, ShieldCheck, SlidersHorizontal, Timer, Volume2 } from 'lucide-react';
-import type { Settings } from '../types';
+import { DAILY_MINUTES, type Settings } from '../types';
 import { DAILY_NEW_LIMIT } from '../review/daily';
 
 interface Props {
@@ -18,15 +18,19 @@ export default function StudySettings({ settings, busy, offlineReady, save, pers
         <div><strong>每日闪卡目标</strong><p>已评分的闪卡时长可跨设备累计。目标分钟数仅在本机设置。</p></div>
         <select aria-label="每日闪卡目标" value={settings.daily_minutes ?? 30} disabled={busy}
           onChange={e=>save({daily_minutes:+e.target.value})}>
-          {[15,20,30,45,60].map(n=><option key={n} value={n}>{n} 分钟</option>)}
+          {DAILY_MINUTES.map(n=><option key={n} value={n}>{n} 分钟</option>)}
         </select>
       </label>
       <label className="setting-row">
-        <div><strong>每轮复习上限</strong><p>每日背诵按最近速度分轮，优先重练到期错词，每天最多加 {DAILY_NEW_LIMIT} 个新词。</p></div>
+        <div><strong>每轮复习上限</strong><p>每日背诵按最近速度分轮，每天最多加 {DAILY_NEW_LIMIT} 个新词。自由练习可限定 List。</p></div>
         <select aria-label="每轮复习上限" value={settings.daily_limit} disabled={busy} onChange={e=>save({daily_limit:+e.target.value})}>
           {[10,20,30,50,100,200,500].map(n=><option key={n} value={n}>{n} 词</option>)}
         </select>
       </label>
+      <details><summary>每轮怎么选词</summary>
+        <p>普通复习和每日背诵都会穿插到期错词、至少两周没见的到期旧词和其他到期词。三组词都充足时，约按 2、4、4 的比例分配。某组不足，其他组补位。</p>
+        <p>已答对的词当天再次到期时会往后排。尽量错开同首字母，暂停后继续原来那一轮。</p>
+      </details>
       <details><summary><BookOpen/>闪卡如何评分</summary>
         <p>想不起来或猜错，10 分钟后重练。靠拆词或口诀想对，选「联想想起」。看到就知道，选「直接想起」，下次间隔更长。</p>
         <p>后台只记录首次翻开前的回忆用时，不按秒数评分。学习时长还包括看答案，切到后台或编辑联想时暂停。开启同步后，两项用时随评分合并。回忆耗时已计入学习时长。</p>

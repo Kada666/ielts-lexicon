@@ -35,6 +35,7 @@ export interface Override { word_id: string; meaning: string[]; example: string;
 export interface Settings { phonetic: boolean; mnemonics: boolean; example: boolean; daily_limit: number; daily_minutes?: number; text_size?: 'standard' | 'large' | 'extra-large' }
 export interface Snapshot { words: Word[]; progress: Progress[]; reviews: Review[]; overrides: Override[]; settings: Settings; card_round?: CardRound; review_cloud_epoch?: string }
 export interface Backup extends Omit<Snapshot, 'card_round' | 'review_cloud_epoch'> { format: 'ielts-lexicon-backup'; schema_version: 2; exported_at: string }
+export const DAILY_MINUTES = [15,20,30,45,60,90];
 export const defaults: Settings = { phonetic: true, mnemonics: true, example: true, daily_limit: 20 };
 export function initialMark(word: Word) {
   if (word.initial_level === 'unknown') return '○';

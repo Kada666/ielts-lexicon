@@ -29,7 +29,7 @@ export default function StudyDashboard(props: DashboardProps) {
       <div className="daily-heading">
         <div>
           <h1 id="daily-study-title">艾宾浩斯每日背诵</h1>
-          <p>{total ? '到期错词优先，按你的速度分轮。' : '导入你的词库，开始建立每日复习计划。'}</p>
+          <p>{total ? '错词和久未复习的旧词穿插练，按你的速度分轮。' : '导入你的词库，开始建立每日复习计划。'}</p>
         </div>
         <button className="primary" onClick={total ? onStart : onImport} disabled={!!total && !canStart}>
           {total ? '开始今日背诵' : '核对并导入初始词库'} <ArrowRight size={20}/>

@@ -75,7 +75,9 @@ test('计时快测记录快速答对，失焦暂停，断网超时也能保存',
  await page.getByRole('button',{name:'开始计时快测'}).click();
  const quiz=page.getByRole('region',{name:'计时快测题目'});
  await expect(quiz.getByRole('button')).toHaveCount(4);
- await quiz.getByRole('button',{name:'迅速地',exact:true}).click();
+ const term=await quiz.getByRole('heading').innerText();
+ const answer=candidates.words.find(w=>w.word===term)!.meaning[0];
+ await quiz.getByRole('button',{name:answer,exact:true}).click();
  await expect(page.getByRole('status').filter({hasText:'快速认出'})).toBeVisible();
  await page.getByRole('button',{name:'下一题',exact:true}).click();
  await page.evaluate(()=>window.dispatchEvent(new Event('blur')));
@@ -170,7 +172,12 @@ test('六类记忆法均在翻卡背面正确呈现，含多义与词根分段',
   ...w,mnemonics:w.mnemonics.map(m=>({...m,preferred:m.type==='etymology'})),
  }:w)};
  await page.goto('/');await page.getByRole('button',{name:'导入与备份',exact:true}).click();await page.locator('input[type=file]').setInputFiles({name:'mnemonic-types.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(payload))});await page.getByRole('checkbox',{name:'我已核对以上词形'}).check();await page.getByRole('button',{name:'确认导入 6 词'}).click();await page.getByRole('button',{name:'闪卡复习',exact:true}).click();await page.getByRole('button',{name:'开始复习',exact:true}).click();
- for(const [word,label] of [['apace','自由联想'],['excavate','真实词源'],['grunt','拟声记忆'],['attendance','词族联想'],['heel','谐音联想'],['variation','构词拆解']]){
+ const labels=new Map([['apace','自由联想'],['excavate','真实词源'],['grunt','拟声记忆'],['attendance','词族联想'],['heel','谐音联想'],['variation','构词拆解']]);
+ for(let n=0;n<selected.length;n++){
+  await expect(page.locator('.study-top strong')).toHaveText(String(n+1));
+  const word=await page.locator('.answer-word h2').innerText();
+  const label=labels.get(word)!;
+  expect(labels.delete(word)).toBe(true);
   await page.getByRole('button',{name:'查看答案',exact:true}).click();await expect(page.locator('.answer-word h2')).toHaveText(word);await expect(page.locator('.mnemonic-heading').first()).toContainText(label);await expect(page.locator('.core-meaning p')).not.toBeEmpty();if(word==='variation'||word==='excavate')await expect(page.locator('.segments')).toBeVisible();await page.getByRole('button',{name:'直接想起'}).click();
  }
  await expect(page.getByRole('heading',{name:'这一轮，完成了。'})).toBeVisible();
@@ -183,7 +190,18 @@ test('已有49词后补充List3/4的90词，保留原评分并能按List复习�
  const afterDownload=page.waitForEvent('download');await page.getByRole('button',{name:'完整 JSON 备份'}).click();const after=JSON.parse(await fs.readFile((await (await afterDownload).path())!,'utf8'));expect(after.words).toHaveLength(139);expect(after.reviews).toEqual(before.reviews);expect(after.progress.filter((p:{word_id:string})=>before.progress.some((old:{word_id:string})=>old.word_id===p.word_id))).toEqual(before.progress);
  await page.getByRole('button',{name:'我的词库',exact:true}).click();await page.getByRole('combobox',{name:'按 List 筛选'}).selectOption('3');await expect(page.getByText('找到 43 个词汇',{exact:true})).toBeVisible();await page.getByRole('combobox',{name:'按 List 筛选'}).selectOption('4');await expect(page.getByText('找到 47 个词汇',{exact:true})).toBeVisible();
  await page.getByRole('combobox',{name:'按初始分类筛选'}).selectOption('○');await expect(page.getByText('找到 28 个词汇',{exact:true})).toBeVisible();
- await page.getByRole('button',{name:'闪卡复习',exact:true}).click();await page.getByRole('button',{name:'结束本轮'}).click();await page.getByRole('button',{name:'开始复习',exact:true}).click();await expect(page.locator('.answer-word h2')).toHaveText('anthropologist');await page.getByRole('button',{name:'下一个单词'}).click();await page.getByRole('button',{name:'查看答案',exact:true}).click();await expect(page.locator('.answer-word h2')).toHaveText('astrology');await expect(page.locator('.core-meaning')).toContainText('占星术');await expect(page.getByRole('button',{name:'播放 astrology 英式发音'})).toBeVisible();await expect(page.getByLabel('联想记忆')).toContainText('List4.pdf · 第 5 页');
+ await page.getByRole('button',{name:'闪卡复习',exact:true}).click();await page.getByRole('button',{name:'结束本轮'}).click();await page.getByRole('button',{name:'开始复习',exact:true}).click();
+ const heading=page.locator('.answer-word h2');
+ const first=await heading.innerText();
+ await page.getByRole('button',{name:'下一个单词'}).click();
+ await expect(heading).not.toHaveText(first);
+ await page.getByRole('button',{name:'查看答案',exact:true}).click();
+ const term=await heading.innerText();
+ const match=candidates.words.find(w=>w.word===term)!;
+ expect(match.list_ids).toContain(4);
+ await expect(page.locator('.core-meaning p')).toHaveText(match.meaning.join('；'));
+ await expect(page.getByRole('button',{name:`播放 ${term} 英式发音`})).toBeVisible();
+ await expect(page.getByLabel('联想记忆')).toContainText('List4.pdf');
 });
 test('已有词库在首页增量更新，翻卡可看手写笔记',async({page})=>{
  const newlyAdded=new Set(['pirate','mastery','precision','gloss','outward','anthropologist','comb']);
@@ -208,8 +226,12 @@ test('已有词库在首页增量更新，翻卡可看手写笔记',async({page}
  await page.getByRole('button',{name:'闪卡复习',exact:true}).click();
  await page.getByRole('button',{name:'开始复习',exact:true}).click();
  await page.getByRole('button',{name:'查看答案',exact:true}).click();
- await expect(page.locator('.answer-word h2')).toHaveText('apace');
- await expect(page.getByLabel('联想记忆')).toContainText('想象脚步接连不断');
+ const term=await page.locator('.answer-word h2').innerText();
+ const match=candidates.words.find(w=>w.word===term)!;
+ expect(match.list_ids).toContain(1);
+ const note=match.mnemonics.find(m=>m.preferred)!;
+ await expect(page.getByLabel('联想记忆')).toContainText(note.content);
+
 });
 for (const {list, total, unfamiliar, first, cue} of [
  {list:5,total:45,unfamiliar:27,first:'alluvial',cue:'所有的都到路上了'},
@@ -255,8 +277,12 @@ for (const {list, total, unfamiliar, first, cue} of [
   await page.getByRole('button',{name:'闪卡复习',exact:true}).click();
   await page.getByRole('button',{name:'开始复习',exact:true}).click();
   await page.getByRole('button',{name:'查看答案',exact:true}).click();
-  await expect(page.locator('.answer-word h2')).toHaveText(first);
-  await expect(page.getByLabel('联想记忆')).toContainText(cue);
+  const term=await page.locator('.answer-word h2').innerText();
+  const match=candidates.words.find(w=>w.word===term)!;
+  expect(match.list_ids).toContain(list);
+  const note=match.mnemonics.find(m=>m.preferred)!;
+  await expect(page.getByLabel('联想记忆')).toContainText(note.content);
+  expect(JSON.stringify(candidates.words.find(w=>w.word===first)?.mnemonics)).toContain(cue);
  });
 }
 test('已导入的 List 4 卡片显示修订后的蓝笔词块和趣味口诀',async({page})=>{
@@ -273,6 +299,8 @@ test('已导入的 List 4 卡片显示修订后的蓝笔词块和趣味口诀',a
  await page.reload();
  await page.getByRole('button',{name:'闪卡复习',exact:true}).click();
  await page.getByRole('button',{name:'开始复习',exact:true}).click();
+ const reversed=(await page.locator('.answer-word h2').innerText())==='flap';
+ if(reversed)await page.getByRole('button',{name:'下一个单词'}).click();
  await page.getByRole('button',{name:'查看答案',exact:true}).click();
  const cue=page.getByLabel('联想记忆');
  await expect(cue.locator('.segments').first()).toContainText('astro-');
@@ -281,7 +309,7 @@ test('已导入的 List 4 卡片显示修订后的蓝笔词块和趣味口诀',a
  await expect(cue.locator('.segments').first()).toContainText('学说、研究领域');
  await expect(cue.locator('.memory-related li')).toHaveText(['astronaut宇航员','astronomy天文学']);
  await expect(cue).not.toContainText('上一版的联想');
- await page.getByRole('button',{name:'下一个单词'}).click();
+ await page.getByRole('button',{name:reversed?'上一个单词':'下一个单词'}).click();
  await page.getByRole('button',{name:'查看答案',exact:true}).click();
  await expect(cue.locator('.memory-quote strong')).toHaveText('飞着扑过来');
  await expect(cue).toContainText('摆动、拍动');
