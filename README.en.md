@@ -1,39 +1,39 @@
 # IELTS Lexicon
 
-**Turn words you recognise into vocabulary you can recall and use.**
+[Open the app](https://kada666.github.io/ielts-lexicon/) · [简体中文](README.md) · [Technical guide in Chinese](docs/technical-guide.zh-CN.md)
 
-[Open the app](https://kada666.github.io/ielts-lexicon/) · [简体中文](README.md) · **English** · [Technical guide, in Chinese](docs/technical-guide.zh-CN.md)
+IELTS Lexicon is a flashcard app for Chinese speakers preparing for IELTS. Save unfamiliar words and your own memory cues, then practise recalling the Chinese meanings. The app schedules each word based on **how you remembered it** and how long it has been since you last saw it. The interface is in Simplified Chinese.
 
-> Unified public edition: application code and Markdown vocabulary notes are public; handwritten source images are excluded. Each user keeps review history, personal edits and settings in their own browser.
+**Lists 1–21 · 873 unique words · 526 transcribed memory cues** · [Browse the notes](data/notes/)
 
-![IELTS Lexicon learning dashboard](docs/screenshots/desktop.png)
+![Dashboard showing the daily study goal, words due and seven days of recall results](docs/screenshots/desktop.png)
 
-> The screenshot uses an isolated test database. The app does not upload personal study records or guarantee an exam score.
+*This screenshot uses simulated reviews. You can study without an account and enable sync when you need it.*
 
-## Purpose
+## Why two correct answers can lead to different review dates
 
-IELTS Lexicon is a local-first, offline-capable vocabulary study system for learners who already recognise much of an English vocabulary book but still need to strengthen unfamiliar words, uncertain recall and less familiar meanings.
+Take **astrology**. Recall the meaning before revealing the card, then rate yourself. On regular flashcards, the app records the time you took and leaves the rating to you.
 
-It starts with a personal screening workflow for a 50-List IELTS vocabulary book: skip words already known, mark unfamiliar words with **○**, mark uncertain words with **△**, and gradually turn handwritten notes into a reviewable personal collection. The original learning context is preparation for IELTS Academic with a target of 6.5. Vocabulary from listening, reading, writing and speaking practice can also be added.
+| What happened before you flipped the card? | Rating | What happens next? |
+| --- | --- | --- |
+| You immediately thought of 占星术. | 直接想起 · Direct recall | Under the same conditions, the next review is further away. |
+| You worked it out from astro- (stars) and -logy (study). | 联想想起 · Assisted recall | The word returns sooner so you can try recalling it directly. |
+| You drew a blank or confused it with astronomy. | 想不起来 · Missed | After a first miss, you can retry in as little as 10 minutes. |
 
-## Problems it addresses
+## A typical study week
 
-| Problem | Approach |
-| --- | --- |
-| Relearning whole lists wastes time when most words are already familiar | Collect personal weak spots and preserve the original List and ○ / △ classification |
-| Recognition after seeing an answer does not ensure independent recall | Show English first, reveal the meaning and memory cue, then record a self-rating |
-| Handwritten lists become scattered and hard to update | Keep source images and an editable Markdown master with repeatable JSON generation |
-| Generic memory tricks do not suit everyone | Edit personal word-part explanations, sound cues, associations and stories |
-| It is unclear when to review again | Schedule reviews from Forgot / Uncertain / Remembered ratings |
-| Imports may overwrite progress or personal notes | Separate base content, personal overrides, scheduling state and history; merge duplicate words across Lists |
-| Long-term use should not require an account or paid backend | Use browser storage, an offline app shell and complete JSON backups |
+- **Fit review into your day.** The daily goal defaults to 30 minutes, with options from 15 to 90 minutes. Short rounds adapt to your pace, mix recent misses with older words and spread out words with the same initial.
+- **Keep your notes on the card.** Press and hold a cue to edit word parts, a mnemonic or related words. In the vocabulary view, reveal hidden meanings one at a time.
+- **Switch devices mid-round.** Once progress has synced, you can rate 18 cards on your computer and continue with card 19 on your phone. Both sessions count towards your daily study time.
+- **Check your progress.** Weekly reports show how many overdue words have gone unseen for two weeks and how often assisted recall turns into direct recall. Browse past weeks or download a Markdown report.
 
-## Features
+<details>
+<summary>Explore scheduling, rating intervals and weekly metrics</summary>
 
-- **Recall-first flashcards:** multiple Chinese meanings, a preferred memory cue, useful collocations and a short example. Touch and keyboard support.
+- **Recall-first flashcards.** Reveal the meaning and your preferred cue, tap the pronunciation or edit your mnemonic. Examples and collocations are available in the word editor.
+- **Optional timed quiz.** Choose from four answers. A correct response under five seconds counts as fast, a correct response from five to under ten seconds counts as hesitant, and ten seconds without a response counts as a timeout. The timer pauses when the window loses focus.
 - **Six memory-cue types:** etymology, morphology, onomatopoeia, phonetic association, free association and word families. Historical claims and creative associations have distinct labels and review states.
 - **Vocabulary preview:** desktop rows show words on the left and meanings on the right. Hover to reveal a meaning, adjust the reading size, or select a word to edit it.
-- **Basic spaced repetition:** shorter initial intervals for unfamiliar words, longer intervals after successful recall and shorter intervals after forgetting. V1 uses a simple tested scheduler, not FSRS.
 - **Daily review** defaults to flashcards with a 30-minute target, adjustable up to 90 minutes on each device. Short batches adapt to your pace and allow up to five new words per day when time permits.
 - **Review order** mixes due retries, long-unseen words, mastery checks, assisted recall and routine reviews within the selected List. The retry weight increases from 20% up to 45% under pressure or 55% near the end of the daily goal. Empty groups yield their places. Saved rounds keep their order.
 - **Manual ratings** use a ten-minute wait for the first two consecutive misses, then 30 and 60 minutes. After a miss the next assisted interval starts at 3, 6, 12, 24 or 48 hours for gaps below 30 minutes, from 30 minutes, 6 hours, one day or three days respectively. Direct recall doubles the base. Repeated misses cap recovery. A mature card retains partial credit after a single lapse.
@@ -44,20 +44,17 @@ It starts with a personal screening workflow for a 50-List IELTS vocabulary book
 - **Portable data:** complete JSON backup and restore, incremental JSON import and CSV vocabulary export.
 - **Offline study:** after caching, reload, reveal cards, rate recall and save progress without a network connection.
 
+</details>
+
 ## Get started
 
-Open **[IELTS Lexicon](https://kada666.github.io/ielts-lexicon/)**. There is one public repository and one shared app URL. The same code can also run locally.
-
-1. Open the initial vocabulary review to preview **873 candidates from Lists 1 to 21**. Merge new words and notes from the dashboard via **更新词库与笔记**, or select List 21 on the import page to review it on its own. The dial covers Lists 1 to 50 and marks lists that are awaiting transcription.
-2. Compare the transcription with the Markdown notes, check spelling and classification, then confirm import. Additional Lists can be checked separately.
-3. Start a session: recall → reveal → read the meaning and cue → rate.
-4. Add personal memory cues and export complete backups regularly.
-
-**Moving from localhost:** export a complete JSON backup from the original local app and restore it on the hosted app. Storage is separate for each website origin, browser and device; it is not automatically synced.
+1. [Open the app](https://kada666.github.io/ielts-lexicon/), choose **核对并导入初始词库** and confirm your selection. ○ marks unfamiliar words and △ marks uncertain ones.
+2. Select **开始今日背诵** to start. To add material later, choose **更新词库与笔记** or pick a single List under **导入与备份**. The dial has 50 slots and marks Lists still awaiting transcription.
+3. To switch devices, sign in to the same account under **学习设置** on both devices and select **同步本机进度** when prompted. Enable **同步个人联想** on both devices to share personal memory cues.
 
 ### Install and use offline
 
-Use a supporting desktop browser's installation option, or Safari's **Add to Home Screen** on iPad / iPhone. The first visit needs connectivity. Wait for the offline-ready indicator before disconnecting. The app requires HTTPS or localhost for offline caching; ordinary LAN HTTP is not an iPad installation solution.
+Use a supporting desktop browser's installation option, or Safari's **Add to Home Screen** on iPad / iPhone. The first visit needs connectivity. Check for **离线缓存已就绪** in **学习设置** before disconnecting. The app requires HTTPS or localhost for offline caching; ordinary LAN HTTP is not an iPad installation solution.
 
 Clearing site data or browser storage eviction can remove records. Installation does not replace backups. See the [technical guide](docs/technical-guide.zh-CN.md) for details.
 
@@ -114,11 +111,17 @@ Text notes → Candidate Markdown → Human review
 
 The schema supports all 50 Lists and other sources without an invented List number. See the [review checklist](data/import_review.md), [master vocabulary](data/vocabulary_master.md) and [external-source example](data/external-source.example.json).
 
-## Data ownership
+## Data and privacy
 
-The active database lives in the current browser's **IndexedDB**. Guests can review offline. Timed review uses four choices and records actual response time with provisional 5 s and 10 s cutoffs. Configured deployments can offer opt-in review synchronization via Firebase. [Firebase setup](docs/firebase-sync.zh-CN.md)
+The repository contains code and transcribed vocabulary notes. Handwritten source images, personal reviews and account details stay out of the public project.
 
-A **complete JSON backup** preserves words, personal overrides, scheduling states, all review events and settings. CSV is for inspection, not restoring history. Restoring replaces current device data, with explicit confirmation and a download of its current backup first. V1 does not merge independently edited histories from multiple devices.
+| Where | What is stored |
+| --- | --- |
+| Current browser | IndexedDB stores your collection, edits, reviews and settings. People sharing a browser profile share its site data. |
+| Optional progress sync | Firebase syncs built-in vocabulary imports, ratings, study and recall times, and your unfinished flashcard round under your account. Each device computes weekly reports from merged reviews without extra cloud reads. |
+| Optional mnemonic sync | Syncs personal memory cues, word parts and related words. Import custom words on each device separately. Personal definitions, daily targets and display settings stay local. |
+
+**Backups and migration.** Export a complete JSON backup under **导入与备份** to preserve words, personal edits, scheduling history and settings. A restore downloads a backup of the current collection and asks for confirmation before replacing local data. Use this process to move from localhost to the hosted app. CSV exports are for inspection only.
 
 ## Technology and validation
 
@@ -130,15 +133,7 @@ npm run build        # Markdown conversion, type checking and production build
 npm run test:e2e     # Isolated Chrome: import, edit, rate, restore and offline
 ```
 
-The app passed **20 unit tests and 12 browser tests**, including timed review, local event reconciliation and offline reload. Live two-device sync is verified after provisioning the Firebase project. [Verification record](docs/verification.md)
-
-GitHub Actions tests, builds and deploys the unified Pages app after a push to `main`. See the [Firebase setup guide](docs/firebase-sync.zh-CN.md) for the build variable and account-scoped security rules.
-
-## One app, independent browser data
-
-Only one public repository and app URL are maintained. App updates never upload or reset browser study data. Importing an updated base vocabulary requires confirmation. Different browser profiles and devices have separate IndexedDB databases; people sharing the same profile also share that site storage.
-
-The public repository starts with clean history, without original handwritten images or previous Git commits. The former private repository is a historical archive, not a second development or deployment target.
+[GitHub Actions](https://github.com/Kada666/ielts-lexicon/actions) runs tests, builds the app and deploys it to GitHub Pages on pushes to `main`. For your own deployment, see the [Firebase setup guide](docs/firebase-sync.zh-CN.md) for the build variable and account access rules.
 
 ## Mobile reading and pronunciation
 
