@@ -1,6 +1,7 @@
 import { ArrowRight, BookOpen, CheckCheck, Layers3 } from 'lucide-react';
 import type { Progress, Review } from '../types';
 import RecallForecast from './RecallForecast';
+import WeeklyCheck from './WeeklyCheck';
 import { formatStudyTime } from '../review/daily';
 
 interface DashboardProps {
@@ -53,5 +54,6 @@ export default function StudyDashboard(props: DashboardProps) {
       {!!total && !canStart && <p className="daily-complete">当前没有到期词，下一批到期后会自动出现。</p>}
     </section>
     <RecallForecast reviews={reviews} progress={progress} now={now} focus={props.focus} readyRetries={props.readyRetries}/>
+    {!!total && <WeeklyCheck reviews={reviews} total={total} now={now}/>}
   </div>;
 }

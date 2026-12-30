@@ -77,6 +77,25 @@ test('普通闪卡静默计时排除失焦和编辑，首次翻开后不重算�
   await expect(page.locator('.due-bars > div')).toHaveCount(7);
   await page.locator('.risk-trend summary').click();
   await expect(page.locator('.curve-plot')).toBeVisible();
+  const report=page.getByRole('region',{name:'每周复习检查'});
+  await report.getByRole('button',{name:'查看 7 项指标'}).click();
+  await expect(report.locator('summary')).toHaveCount(7);
+  await report.locator('summary').first().click();
+  await expect(report).toContainText('全部为新版');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  const saved=page.waitForEvent('download');
+  await report.getByRole('button',{name:'导出周报'}).click();
+  const file=await saved;
+  expect(file.suggestedFilename()).toMatch(/^lexicon-week-.*\.md$/);
+  const md=await readFile(await file.path(),'utf8');
+  expect(md).toContain('联想转直接回忆率');
+  expect(md).not.toContain('card1_');
+  await page.clock.fastForward(4*86400000);
+  await page.reload();
+  await expect(report.locator('.week-nav')).toContainText('上周');
+  await expect(report).toContainText('1 次普通评分');
+  await report.getByRole('button',{name:'查看更新一周'}).click();
+  await expect(report.locator('.week-nav')).toContainText('近 7 天');
 });
 
 test('每日背诵自动接入十分钟后到期的错词，重练不改当天首评',async({page})=>{
